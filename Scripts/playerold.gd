@@ -11,7 +11,6 @@ extends CharacterBody2D
 @export var acceleration : float = 50
 @export var braking : float = 15
 @export var jump_force : float = 300
-@export var action_force : float = 1500
 @export var shoot_speed : float = 300
 @export var gravity : float = 980
 
@@ -39,9 +38,11 @@ func _process(_delta):
 	if velocity.x != 0:
 		body_sprite.flip_h = velocity.x < 0
 		if velocity.x < 0:
-			arm.position.x = -4
+			arm.position.x = -5
+			arm.scale.x = -1
 		else:
-			arm.position.x = 4
+			arm.position.x = 5
+			arm.scale.x = 1
 	
 	if Input.is_action_pressed("Pull") && current_target && priority_action == Action.Pull && !holding_coin:
 		arm.look_at(current_target.global_position)
@@ -49,7 +50,7 @@ func _process(_delta):
 		arm.look_at(current_target.global_position)
 	else:
 		arm.look_at(get_global_mouse_position())
-	arm.rotation += deg_to_rad(315)
+	arm.rotation += deg_to_rad(270)
 	
 	if jump_started:
 		if velocity.y >= 0:
@@ -64,9 +65,6 @@ func _process(_delta):
 	_manage_animation()
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_pressed("Down") && is_on_floor():
-		position.y += 1
-	
 	if Input.is_action_just_released("Pull"):
 		if current_target is CharacterBody2D:
 			if holding_coin:
@@ -120,19 +118,19 @@ func _physics_process(delta: float) -> void:
 			var distance_mult = 1 - (distance / 400)
 			var direction = global_position.direction_to(current_target.global_position)
 			if current_target is CharacterBody2D:
-				moving_self = _colliding_with_wall(current_target.velocity - (direction * action_force * distance_mult * delta), delta, current_target)
+				moving_self = _colliding_with_wall(current_target.velocity - (direction * 1500 * distance_mult * delta), delta, current_target)
 				if moving_self:
 					current_target.set_state(State.Anchoring)
 					anchoring = true
 					current_target.velocity = Vector2.ZERO
-					velocity += direction * action_force * distance_mult * delta
+					velocity += direction * 1500 * distance_mult * delta
 				else:
 					current_target.set_state(State.Moving)
 					allow_movement = true
-					current_target.velocity -= direction * action_force * distance_mult * delta
+					current_target.velocity -= direction * 1500 * distance_mult * delta
 			else:
 				moving_self = true
-				velocity += direction * action_force * distance_mult * delta
+				velocity += direction * 1500 * distance_mult * delta
 	elif Input.is_action_pressed("Push") && current_target && priority_action == Action.Push:
 		# handle push
 		var distance = hand.global_position.distance_to(current_target.global_position)
@@ -141,19 +139,19 @@ func _physics_process(delta: float) -> void:
 			var distance_mult = 1 - (distance / 400)
 			var direction = global_position.direction_to(current_target.global_position)
 			if current_target is CharacterBody2D:
-				moving_self = _colliding_with_wall(current_target.velocity + (direction * action_force * distance_mult * delta), delta, current_target)
+				moving_self = _colliding_with_wall(current_target.velocity + (direction * 1500 * distance_mult * delta), delta, current_target)
 				if moving_self:
 					current_target.set_state(State.Anchoring)
 					anchoring = true
 					current_target.velocity = Vector2.ZERO
-					velocity -= direction * action_force * distance_mult * delta
+					velocity -= direction * 1500 * distance_mult * delta
 				else:
 					current_target.set_state(State.Moving)
 					allow_movement = true
-					current_target.velocity += direction * action_force * distance_mult * delta
+					current_target.velocity += direction * 1500 * distance_mult * delta
 			else:
 				moving_self = true
-				velocity -= direction * action_force * distance_mult * delta
+				velocity -= direction * 1500 * distance_mult * delta
 	else:
 		allow_movement = true
 	
@@ -191,23 +189,22 @@ func _physics_process(delta: float) -> void:
 func _manage_animation():
 	if !is_on_floor():
 		if velocity.y < 0:
-			#if previously_falling && !jump_started:
-				#anim_player.play("start_jump_from_fall")
-			#elif !jump_started:
-				#anim_player.play("start_jump")
-			#else:
+			if previously_falling && !jump_started:
+				anim_player.play("start_jump_from_fall")
+			elif !jump_started:
+				anim_player.play("start_jump")
+			else:
 				anim_player.play("jump")
 		else:
-			#if !fall_started:
-				#anim_player.play("start_fall")
-			#else:
+			if !fall_started:
+				anim_player.play("start_fall")
+			else:
 				anim_player.play("fall")
 	else:
-		#if !land_started:
-			#anim_player.play("land")
-		#elif move_input != 0:
-		if move_input != 0:
-			anim_player.play("run")
+		if !land_started:
+			anim_player.play("land")
+		elif move_input != 0:
+			anim_player.play("walk")
 		else:
 			anim_player.play("idle")
 
