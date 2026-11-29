@@ -20,9 +20,10 @@ const State = Enums.State
 const coin_scene = preload("res://Scenes/coin.tscn")
 
 var move_input : float
-var targets : Array[Node2D] = []
+var targets : Array[TargetData] = []
 var shot_coins : Array[CharacterBody2D] = []
 var current_target : Node2D = null
+var current_level : Area2D = null
 var holding_coin : bool = false
 var priority_action : Action
 var jump_started : bool = false
@@ -30,6 +31,10 @@ var fall_started : bool = false
 var land_started : bool = true
 var is_dropping : bool = false
 var previously_falling : bool = false
+var dying : bool = false
+var hurting : bool = false
+var max_health : int = 3
+var current_health : int = 3
 var _time := 0.0
 
 func _ready() -> void:
@@ -65,6 +70,9 @@ func _process(_delta):
 	_manage_animation()
 
 func _physics_process(delta: float) -> void:
+	if dying:
+		return
+	
 	if Input.is_action_pressed("Down") && is_on_floor() && !is_dropping:
 		handle_drop()
 	
@@ -190,7 +198,11 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _manage_animation():
-	if !is_on_floor():
+	if dying:
+		anim_player.play("die")
+	elif hurting:
+		anim_player.play("hurt")
+	elif !is_on_floor():
 		if velocity.y < 0:
 			#if previously_falling && !jump_started:
 				#anim_player.play("start_jump_from_fall")
@@ -213,13 +225,14 @@ func _manage_animation():
 			anim_player.play("idle")
 
 func _draw_lines() -> void:
-	for target in targets:
+	for tar in targets:
+		var target = tar.target
 		var start := line_drawer.to_local(global_position)
 		var end := line_drawer.to_local(target.global_position)
 		var distance = global_position.distance_to(target.global_position)
 		var color
 		if target == current_target:
-			var transparency : float = 1 - ((distance-280)/20)
+			var transparency : float = 1 - ((distance-(tar.radius-20))/20)
 			transparency = clampf(transparency, 0.2, 0.5)
 			color = Color(1, 1, 1, transparency) #0.5
 			if Input.is_action_pressed("Pull") && priority_action == Action.Pull:
@@ -231,7 +244,7 @@ func _draw_lines() -> void:
 				line_drawer.draw_line(start, end, color, 1.5)
 				continue
 		else:
-			var transparency : float = 1 - (distance/300)
+			var transparency : float = 1 - (distance/tar.radius)
 			transparency = clampf(transparency, 0, 0.1)
 			color = Color(1, 1, 1, transparency) #0.1
 			
@@ -260,7 +273,8 @@ func _get_best_target():
 	var best_alignment = -1
 	var mouse_position = get_global_mouse_position()
 	var mouse_dir_from_player = (mouse_position - global_position).normalized()
-	for target in targets:
+	for tar in targets:
+		var target = tar.target
 		var target_dir_from_player = (target.global_position - global_position).normalized()
 		var alignment = mouse_dir_from_player.dot(target_dir_from_player)
 		if best_target == null || alignment > best_alignment:
@@ -300,27 +314,99 @@ func _launch_coin(coin: CharacterBody2D):
 	var mouse_dir_from_player = (mouse_position - hand.global_position).normalized()
 	coin.velocity = mouse_dir_from_player * shoot_speed
 
+func start_hurt_player():
+	#health -= 1
+	current_health -= 1
+	
+	#update health ui
+	
+	#play animation
+	hurting = true
+	
+
+func end_hurt_player():
+	#check health to see if player should die
+	hurting = false
+	if current_health <= 0:
+		start_kill_player()
+
+func start_kill_player():
+	print("starting kill player")
+	#stop player movement, diable input, play death animation of player
+	velocity = Vector2.ZERO
+	dying = true
+	
+
+
+func end_kill_player():
+	print("ending kill player")
+	#start screen wipe
+	
+	#reset targets ? might be unecessary
+	
+	#get respawn location of current level
+	var respawn_point = current_level.respawn_point
+	var respawn_facing_left = current_level.respawn_facing_left
+	
+	#set player position to respawn location of the current level
+	global_position = respawn_point.global_position
+	
+	#set player to face respawn direction
+	body_sprite.flip_h = respawn_facing_left
+	if respawn_facing_left:
+		arm.position.x = -4
+	else:
+		arm.position.x = 4
+	
+	#reset level (remove coins, set health to max, respawn enemies)
+	current_health = max_health
+	
+	#resume player input and animation
+	dying = false
+	
+	#end screen wipe
+	
+
 func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Level"):
+		#targets.clear()
 		area.update_camera_limits()
+		if current_level && current_level != area:
+			current_level.set_level_targets_active(false)
+		current_level = area
+		area.set_level_targets_active(true)
+		return
+	elif area.is_in_group("Spikes"):
+		#kill the player
+		start_hurt_player()
+		return
+	var radius = area.get_node("Area").shape.radius
+	var parent = area.get_parent()
+	var target
+	if (parent is CharacterBody2D):
+		target = TargetData.new(parent, radius)
+	else:
+		target = TargetData.new(area, radius)
+	targets.append(target)
+
+func _on_detection_hitbox_area_exited(area: Area2D) -> void:
+	if area.is_in_group("Level"):
 		return
 	var parent = area.get_parent()
 	if (parent is CharacterBody2D):
-		targets.append(parent)
-	else:
-		targets.append(area)
-
-func _on_detection_hitbox_area_exited(area: Area2D) -> void:
-	var parent = area.get_parent()
-	if (parent is CharacterBody2D):
-		targets.erase(parent)
+		targets = targets.filter(func(t: TargetData) -> bool:
+			return is_instance_valid(t.target) and t.target != parent
+		)
 		if current_target == parent:
 			current_target.set_state(State.None)
 			current_target = null
 	else:
-		targets.erase(area)
+		targets = targets.filter(func(t: TargetData) -> bool:
+			return is_instance_valid(t.target) and t.target != area
+		)
 		if current_target == area:
 			current_target = null
+	
 
 func _jump_started():
 	jump_started = true

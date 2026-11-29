@@ -4,11 +4,25 @@ extends Area2D
 @export var top_cam_offset : float = 32
 @export var right_cam_offset : float = 48
 @export var bottom_cam_offset : float = 32
+@export var first_level : bool = false
+@export var respawn_facing_left : bool = false
 
+@onready var metal_node : Node2D = $"../Metal"
 @onready var level_area : CollisionShape2D = $AreaShape
+@onready var respawn_point : Marker2D = $"../RespawnPoint"
 
 var transition_time : float = 0.5
 var area_cleared : bool = false
+
+func _ready():
+	if !first_level:
+		set_level_targets_active(false)
+
+func set_level_targets_active(is_active: bool) -> void:
+	#find all nodes and switch their activity
+	for area in metal_node.find_children("*", "Area2D", true, false):
+		area.set_deferred("monitorable", is_active)
+		area.set_deferred("monitoring", is_active)
 
 func update_camera_limits() -> void:
 	var camera := get_viewport().get_camera_2d()
