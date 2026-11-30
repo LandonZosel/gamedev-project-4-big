@@ -6,6 +6,7 @@ extends Area2D
 @export var bottom_cam_offset : float = 32
 @export var first_level : bool = false
 @export var respawn_facing_left : bool = false
+@export var level_name : String = "???"
 
 @onready var metal_node : Node2D = $"../Metal"
 @onready var level_area : CollisionShape2D = $AreaShape

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://clvknaldhwnxw"]
+
+[ext_resource type="Script" uid="uid://c2ycmkfurh345" path="res://Scripts/level_name.gd" id="1_ia21i"]
+
+[node name="LevelName" type="CanvasLayer" unique_id=1124000545]
+script = ExtResource("1_ia21i")
+
+[node name="Name" type="Label" parent="." unique_id=58183951]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 113.0
+grow_vertical = 0
+text = "1-1: First Steps"

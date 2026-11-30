@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var door : StaticBody2D = $"../../Door"
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
 
 var pushed : bool = false
@@ -13,3 +14,4 @@ func _on_press_detection_area_area_entered(area: Area2D) -> void:
 		pushed = true
 		anim_player.play("push")
 		print("Metal entered button")
+		door.check_open_door()

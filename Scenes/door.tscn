@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://p7i7g5tv4e46"]
+
+[ext_resource type="Script" uid="uid://xf65emgyiqjn" path="res://Scripts/door.gd" id="1_p0e35"]
+[ext_resource type="Texture2D" uid="uid://bv8nhdy0ypudm" path="res://Sprites/Custom/door0.png" id="1_w6aom"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
+size = Vector2(32, 80)
+
+[node name="Door" type="StaticBody2D" unique_id=1276864777]
+z_index = -11
+script = ExtResource("1_p0e35")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=698329482]
+texture = ExtResource("1_w6aom")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=120127224]
+shape = SubResource("RectangleShape2D_vs0ra")

@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var screen : ColorRect = $"../ScreenWipe/ColorRect"
 @onready var empty_hearts : HBoxContainer = $"../HealthBar/EmptyHearts"
 @onready var full_hearts : HBoxContainer = $"../HealthBar/FullHearts"
+@onready var level_name : CanvasLayer = $"../LevelName"
 
 @export var move_speed : float = 120
 @export var air_move_speed : float = 20
@@ -383,6 +384,7 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		area.update_camera_limits()
 		if current_level && current_level != area:
 			current_level.set_level_targets_active(false)
+		level_name.update_level_name(area.level_name)
 		current_level = area
 		area.set_level_targets_active(true)
 		return
