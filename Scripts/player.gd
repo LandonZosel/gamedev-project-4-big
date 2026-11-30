@@ -6,6 +6,8 @@ extends CharacterBody2D
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
 @onready var line_drawer: Node2D = $LineDrawer
 @onready var screen : ColorRect = $"../ScreenWipe/ColorRect"
+@onready var empty_hearts : HBoxContainer = $"../HealthBar/EmptyHearts"
+@onready var full_hearts : HBoxContainer = $"../HealthBar/FullHearts"
 
 @export var move_speed : float = 120
 @export var air_move_speed : float = 20
@@ -320,10 +322,10 @@ func start_hurt_player():
 	current_health -= 1
 	
 	#update health ui
+	full_hearts.get_child(current_health).remove_heart()
 	
 	#play animation
 	hurting = true
-	
 
 func end_hurt_player():
 	#check health to see if player should die
@@ -332,15 +334,13 @@ func end_hurt_player():
 		start_kill_player()
 
 func start_kill_player():
-	print("starting kill player")
 	#stop player movement, diable input, play death animation of player
 	velocity = Vector2.ZERO
 	dying = true
-	
-
+	for heart in full_hearts.get_children():
+		heart.remove_heart()
 
 func end_kill_player():
-	print("ending kill player")
 	#start screen wipe
 	await screen.cover_screen(true)
 	
@@ -362,6 +362,8 @@ func end_kill_player():
 	
 	#reset level (remove coins, set health to max, respawn enemies)
 	current_health = max_health
+	for i in current_health:
+		full_hearts.get_child(i).add_heart()
 	
 	#resume player input and animation
 	dying = false

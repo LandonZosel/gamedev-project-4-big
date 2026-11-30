@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cbvow1xftakpy"]
+
+[ext_resource type="Texture2D" uid="uid://o0qorjnuujlw" path="res://Sprites/Custom/heart/heart_full.png" id="1_452e1"]
+[ext_resource type="Script" uid="uid://dprfvahctk0xr" path="res://Scripts/heart.gd" id="2_v4aiu"]
+
+[sub_resource type="Animation" id="Animation_452e1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_v4aiu"]
+resource_name = "remove_heart"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.283185307179586]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.01, 0.01)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jgxw8"]
+_data = {
+&"RESET": SubResource("Animation_452e1"),
+&"remove_heart": SubResource("Animation_v4aiu")
+}
+
+[node name="Heart" type="TextureRect" unique_id=21961411]
+pivot_offset = Vector2(20, 20)
+texture = ExtResource("1_452e1")
+expand_mode = 3
+script = ExtResource("2_v4aiu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=942374575]
+libraries/ = SubResource("AnimationLibrary_jgxw8")

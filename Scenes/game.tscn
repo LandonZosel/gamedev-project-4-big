@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b5ckqnvjv788u" path="res://Scenes/button.tscn" id="5_i6g32"]
 [ext_resource type="PackedScene" uid="uid://d3jx2x0w3losk" path="res://Scenes/player.tscn" id="7_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://c1v32t7qbyxs7" path="res://Scenes/screen_wipe.tscn" id="7_v158k"]
+[ext_resource type="PackedScene" uid="uid://cl37808qvfg5c" path="res://Scenes/health_bar.tscn" id="8_v158k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
 size = Vector2(672, 368)
@@ -356,3 +357,5 @@ position = Vector2(1037, -617)
 
 [node name="ScreenWipe" parent="." unique_id=241428321 instance=ExtResource("7_v158k")]
 layer = 99
+
+[node name="HealthBar" parent="." unique_id=2026910741 instance=ExtResource("8_v158k")]

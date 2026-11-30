@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cl37808qvfg5c"]
+
+[ext_resource type="Texture2D" uid="uid://cw12orqvaxqyg" path="res://Sprites/Custom/heart/heart_empty.png" id="1_m34ix"]
+[ext_resource type="PackedScene" uid="uid://cbvow1xftakpy" path="res://Scenes/heart.tscn" id="2_wjrfg"]
+
+[node name="HealthBar" type="CanvasLayer" unique_id=2026910741]
+
+[node name="EmptyHearts" type="HBoxContainer" parent="." unique_id=1518790783]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Heart1" type="TextureRect" parent="EmptyHearts" unique_id=907022190]
+layout_mode = 2
+texture = ExtResource("1_m34ix")
+expand_mode = 3
+
+[node name="Heart2" type="TextureRect" parent="EmptyHearts" unique_id=1259938856]
+layout_mode = 2
+texture = ExtResource("1_m34ix")
+expand_mode = 3
+
+[node name="Heart3" type="TextureRect" parent="EmptyHearts" unique_id=978103395]
+layout_mode = 2
+texture = ExtResource("1_m34ix")
+expand_mode = 3
+
+[node name="FullHearts" type="HBoxContainer" parent="." unique_id=836170849]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Heart1" parent="FullHearts" unique_id=21961411 instance=ExtResource("2_wjrfg")]
+layout_mode = 2
+
+[node name="Heart2" parent="FullHearts" unique_id=163782973 instance=ExtResource("2_wjrfg")]
+layout_mode = 2
+
+[node name="Heart3" parent="FullHearts" unique_id=767849346 instance=ExtResource("2_wjrfg")]
+layout_mode = 2
