@@ -13,16 +13,23 @@ height = 4.0
 [node name="Coin" type="CharacterBody2D" unique_id=954790266]
 z_index = 2
 collision_layer = 4
+collision_mask = 9
 script = ExtResource("1_jgi06")
 
-[node name="DetectionArea" type="Area2D" parent="." unique_id=1704083702]
+[node name="MetalDetectionArea" type="Area2D" parent="." unique_id=1704083702 groups=["Metal"]]
 
-[node name="Area" type="CollisionShape2D" parent="DetectionArea" unique_id=1150060948]
+[node name="Area" type="CollisionShape2D" parent="MetalDetectionArea" unique_id=1150060948]
 shape = SubResource("CircleShape2D_vs0ra")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=2126405980]
 texture = ExtResource("1_2qo34")
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1632154788]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_vs0ra")
+
+[node name="ButtonDetectionArea" type="Area2D" parent="." unique_id=1303698109 groups=["CanPressButtons"]]
+
+[node name="Hitbox" type="CollisionShape2D" parent="ButtonDetectionArea" unique_id=1204083248]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_vs0ra")

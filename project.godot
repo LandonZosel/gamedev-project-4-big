@@ -26,6 +26,8 @@ Metal=""
 Level=""
 Anchor=""
 Spikes=""
+Button=""
+CanPressButtons=""
 
 [input]
 

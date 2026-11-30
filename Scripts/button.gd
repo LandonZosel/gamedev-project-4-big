@@ -1,0 +1,15 @@
+extends Node2D
+
+@onready var anim_player : AnimationPlayer = $AnimationPlayer
+
+var pushed : bool = false
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+func _on_press_detection_area_area_entered(area: Area2D) -> void:
+	if area.is_in_group("CanPressButtons") && !pushed:
+		pushed = true
+		anim_player.play("push")
+		print("Metal entered button")

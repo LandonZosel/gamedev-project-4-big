@@ -370,6 +370,11 @@ func end_kill_player():
 func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Level"):
 		#targets.clear()
+		for coin in shot_coins:
+			if (current_target == coin):
+				holding_coin = false
+			coin.queue_free()
+		shot_coins.clear()
 		area.update_camera_limits()
 		if current_level && current_level != area:
 			current_level.set_level_targets_active(false)
@@ -378,35 +383,36 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		return
 	elif area.is_in_group("Spikes"):
 		#kill the player
-		start_hurt_player()
+		start_kill_player()
 		return
-	var radius = area.get_node("Area").shape.radius
-	var parent = area.get_parent()
-	var target
-	if (parent is CharacterBody2D):
-		target = TargetData.new(parent, radius)
-	else:
-		target = TargetData.new(area, radius)
-	targets.append(target)
+	elif area.is_in_group("Metal"):
+		var radius = area.get_node("Area").shape.radius
+		var parent = area.get_parent()
+		var target
+		if (parent is CharacterBody2D):
+			target = TargetData.new(parent, radius)
+		else:
+			target = TargetData.new(area, radius)
+		targets.append(target)
 
 func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 	if area.is_in_group("Level"):
 		return
-	var parent = area.get_parent()
-	if (parent is CharacterBody2D):
-		targets = targets.filter(func(t: TargetData) -> bool:
-			return is_instance_valid(t.target) and t.target != parent
-		)
-		if current_target == parent:
-			current_target.set_state(State.None)
-			current_target = null
-	else:
-		targets = targets.filter(func(t: TargetData) -> bool:
-			return is_instance_valid(t.target) and t.target != area
-		)
-		if current_target == area:
-			current_target = null
-	
+	elif area.is_in_group("Metal"):
+		var parent = area.get_parent()
+		if (parent is CharacterBody2D):
+			targets = targets.filter(func(t: TargetData) -> bool:
+				return is_instance_valid(t.target) and t.target != parent
+			)
+			if current_target == parent:
+				current_target.set_state(State.None)
+				current_target = null
+		else:
+			targets = targets.filter(func(t: TargetData) -> bool:
+				return is_instance_valid(t.target) and t.target != area
+			)
+			if current_target == area:
+				current_target = null
 
 func _jump_started():
 	jump_started = true

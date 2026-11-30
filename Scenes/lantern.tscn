@@ -5,7 +5,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_vs0ra"]
 radius = 200.0
 
-[node name="Lantern" type="Area2D" unique_id=1206023494]
+[node name="Lantern" type="Area2D" unique_id=1206023494 groups=["Metal"]]
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1581823617]
 position = Vector2(0, -4)

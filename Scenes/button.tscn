@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://b5ckqnvjv788u"]
+
+[ext_resource type="Texture2D" uid="uid://c76md16ovp7je" path="res://Sprites/Custom/button/button0.png" id="1_1cmwl"]
+[ext_resource type="Script" uid="uid://dxtflgjt78tcn" path="res://Scripts/button.gd" id="1_svtet"]
+[ext_resource type="Texture2D" uid="uid://dmh637tqw3rx4" path="res://Sprites/Custom/button/button1.png" id="3_nrk2b"]
+[ext_resource type="Texture2D" uid="uid://cyarsdqst287q" path="res://Sprites/Custom/button/button2.png" id="4_c4mwi"]
+[ext_resource type="Texture2D" uid="uid://cylfwe7n87dce" path="res://Sprites/Custom/button/button3.png" id="5_ur6nl"]
+[ext_resource type="Texture2D" uid="uid://cf30j5hojen0i" path="res://Sprites/Custom/button/button4.png" id="6_rmklx"]
+
+[sub_resource type="Animation" id="Animation_svtet"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_1cmwl")]
+}
+
+[sub_resource type="Animation" id="Animation_nrk2b"]
+resource_name = "push"
+length = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.01, 0.02, 0.03, 0.04),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_1cmwl"), ExtResource("3_nrk2b"), ExtResource("4_c4mwi"), ExtResource("5_ur6nl"), ExtResource("6_rmklx")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c4mwi"]
+_data = {
+&"RESET": SubResource("Animation_svtet"),
+&"push": SubResource("Animation_nrk2b")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vs0ra"]
+radius = 6.0
+height = 24.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
+size = Vector2(26, 10)
+
+[node name="Button" type="StaticBody2D" unique_id=521493269]
+z_index = -1
+script = ExtResource("1_svtet")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1197876590]
+texture = ExtResource("1_1cmwl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1770310033]
+libraries/ = SubResource("AnimationLibrary_c4mwi")
+
+[node name="PressDetectionArea" type="Area2D" parent="." unique_id=2064225325 groups=["Button"]]
+
+[node name="Area" type="CollisionShape2D" parent="PressDetectionArea" unique_id=1471946332]
+position = Vector2(0, -2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_vs0ra")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=816146383]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_vs0ra")
+
+[connection signal="area_entered" from="PressDetectionArea" to="." method="_on_press_detection_area_area_entered"]
