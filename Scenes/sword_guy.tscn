@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://bcqf173icx0nr"]
+
+[ext_resource type="Texture2D" uid="uid://cguwtydayljct" path="res://Sprites/Custom/sword_guy/idle/tile0.png" id="1_h3qtf"]
+[ext_resource type="Script" uid="uid://3ayi6j0od0hb" path="res://Scripts/sword_guy.gd" id="1_i8hh7"]
+[ext_resource type="Texture2D" uid="uid://chqekq0q6tk7v" path="res://Sprites/Custom/sword_guy/idle/tile1.png" id="2_k01md"]
+[ext_resource type="Texture2D" uid="uid://u3gykpeesn2y" path="res://Sprites/Custom/sword_guy/attack/tile0.png" id="2_nlfwi"]
+[ext_resource type="Texture2D" uid="uid://bct7jgguj3jg5" path="res://Sprites/Custom/sword_guy/attack/tile1.png" id="3_i8hh7"]
+[ext_resource type="Texture2D" uid="uid://q0isc3t211a6" path="res://Sprites/Custom/sword_guy/idle/tile2.png" id="3_jm8pn"]
+[ext_resource type="Texture2D" uid="uid://di5khlt6fbeia" path="res://Sprites/Custom/sword_guy/idle/tile3.png" id="4_1otq5"]
+[ext_resource type="Texture2D" uid="uid://dq22wqhhfn8kx" path="res://Sprites/Custom/sword_guy/attack/tile2.png" id="4_f575u"]
+[ext_resource type="Texture2D" uid="uid://4xfymhrh8tn4" path="res://Sprites/Custom/sword_guy/idle/tile4.png" id="5_2nefx"]
+[ext_resource type="Texture2D" uid="uid://1m5phv58oe4n" path="res://Sprites/Custom/sword_guy/attack/tile3.png" id="5_2timo"]
+[ext_resource type="Texture2D" uid="uid://d1cbmugtapcl5" path="res://Sprites/Custom/sword_guy/idle/tile5.png" id="6_nlfwi"]
+[ext_resource type="Texture2D" uid="uid://5005jps7u8wc" path="res://Sprites/Custom/sword_guy/idle/tile6.png" id="7_i8hh7"]
+[ext_resource type="Texture2D" uid="uid://d31ihnlj74uhf" path="res://Sprites/Custom/sword_guy/idle/tile7.png" id="8_f575u"]
+[ext_resource type="Texture2D" uid="uid://cdtxykjvsauc8" path="res://Sprites/Custom/sword_guy/run/tile0.png" id="9_2timo"]
+[ext_resource type="Texture2D" uid="uid://brxwkyowntag4" path="res://Sprites/Custom/sword_guy/run/tile1.png" id="10_4qom3"]
+[ext_resource type="Texture2D" uid="uid://bh3hhvv55vdje" path="res://Sprites/Custom/sword_guy/run/tile2.png" id="11_41m2v"]
+[ext_resource type="Texture2D" uid="uid://b1gt8idj5y8nh" path="res://Sprites/Custom/sword_guy/run/tile3.png" id="12_amxfk"]
+[ext_resource type="Texture2D" uid="uid://bxjpf4s2w1x8q" path="res://Sprites/Custom/sword_guy/run/tile4.png" id="13_ewhmf"]
+[ext_resource type="Texture2D" uid="uid://cxl4ghgwmyafv" path="res://Sprites/Custom/sword_guy/run/tile5.png" id="14_3627q"]
+[ext_resource type="Texture2D" uid="uid://6bijrgmqg07g" path="res://Sprites/Custom/sword_guy/run/tile6.png" id="15_sjhes"]
+[ext_resource type="Texture2D" uid="uid://cpoepcwske53n" path="res://Sprites/Custom/sword_guy/run/tile7.png" id="16_3cy6u"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h3qtf"]
+radius = 3.0
+height = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7ldla"]
+radius = 200.0
+
+[sub_resource type="Animation" id="Animation_c70or"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_h3qtf")]
+}
+
+[sub_resource type="Animation" id="Animation_4qom3"]
+resource_name = "attack"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_nlfwi"), ExtResource("3_i8hh7"), ExtResource("4_f575u"), ExtResource("5_2timo")]
+}
+
+[sub_resource type="Animation" id="Animation_5e2gm"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_h3qtf"), ExtResource("2_k01md"), ExtResource("3_jm8pn"), ExtResource("4_1otq5"), ExtResource("5_2nefx"), ExtResource("6_nlfwi"), ExtResource("7_i8hh7"), ExtResource("8_f575u")]
+}
+
+[sub_resource type="Animation" id="Animation_p0iqr"]
+resource_name = "run"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("9_2timo"), ExtResource("10_4qom3"), ExtResource("11_41m2v"), ExtResource("12_amxfk"), ExtResource("13_ewhmf"), ExtResource("14_3627q"), ExtResource("15_sjhes"), ExtResource("16_3cy6u")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_725tx"]
+_data = {
+&"RESET": SubResource("Animation_c70or"),
+&"attack": SubResource("Animation_4qom3"),
+&"idle": SubResource("Animation_5e2gm"),
+&"run": SubResource("Animation_p0iqr")
+}
+
+[node name="SwordGuy" type="CharacterBody2D" unique_id=2042926190]
+script = ExtResource("1_i8hh7")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=2098758877]
+texture = ExtResource("1_h3qtf")
+
+[node name="Body Hitbox" type="CollisionShape2D" parent="." unique_id=1043265340]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_h3qtf")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=188503038]
+z_index = -11
+
+[node name="Area" type="CollisionShape2D" parent="DetectionArea" unique_id=120127224]
+shape = SubResource("CircleShape2D_7ldla")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=378701060]
+libraries/ = SubResource("AnimationLibrary_725tx")
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

@@ -28,6 +28,7 @@ Anchor=""
 Spikes=""
 Button=""
 CanPressButtons=""
+Player=""
 
 [input]
 

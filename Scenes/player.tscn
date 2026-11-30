@@ -21,21 +21,13 @@
 [ext_resource type="Texture2D" uid="uid://dfphjbeadmeio" path="res://Sprites/Custom/player/die/die6.png" id="10_ie7r7"]
 [ext_resource type="Texture2D" uid="uid://ylnnx5orpl5x" path="res://Sprites/Custom/player/idle/idle3.png" id="10_v1skv"]
 [ext_resource type="Texture2D" uid="uid://beg10g5mrqsxk" path="res://Sprites/Custom/player/idle/idle4.png" id="11_ksxdy"]
-[ext_resource type="Texture2D" uid="uid://dog6bg7uu7y7k" path="res://Sprites/Custom/cape_guy_land/cape_guy_land_1.png" id="11_v1skv"]
 [ext_resource type="Texture2D" uid="uid://bldk68u161olp" path="res://Sprites/Custom/player/die/die7.png" id="11_vq3lt"]
 [ext_resource type="Texture2D" uid="uid://buy71neosw3v7" path="res://Sprites/Custom/player/idle/idle5.png" id="12_0s1ld"]
-[ext_resource type="Texture2D" uid="uid://dvl4ldspq37u2" path="res://Sprites/Custom/cape_guy_land/cape_guy_land_2.png" id="12_ksxdy"]
 [ext_resource type="Texture2D" uid="uid://btxwvtmc57o35" path="res://Sprites/Custom/player/die/die8.png" id="12_pukcj"]
-[ext_resource type="Texture2D" uid="uid://bic5mmyj2pbnm" path="res://Sprites/Custom/cape_guy_start_fall/cape_guy_start_fall_1.png" id="13_0s1ld"]
 [ext_resource type="Texture2D" uid="uid://cd2xyjmblsnku" path="res://Sprites/Custom/player/die/die9.png" id="13_1htnp"]
-[ext_resource type="Texture2D" uid="uid://0sabrhoejpys" path="res://Sprites/Custom/cape_guy_start_fall/cape_guy_start_fall_2.png" id="14_mt4ys"]
-[ext_resource type="Texture2D" uid="uid://jmo40kgueur0" path="res://Sprites/Custom/cape_guy_start_fall/cape_guy_start_fall_3.png" id="15_pqrgm"]
 [ext_resource type="Texture2D" uid="uid://yhrrofi12dfe" path="res://Sprites/Custom/player/jump/jump0.png" id="16_36s28"]
-[ext_resource type="Texture2D" uid="uid://doch4sjkfqlfd" path="res://Sprites/Custom/cape_guy_start_fall/cape_guy_start_fall_4.png" id="16_ox5d6"]
 [ext_resource type="Texture2D" uid="uid://b1y3bu5xrghhg" path="res://Sprites/Custom/player/jump/jump1.png" id="17_7rsvx"]
-[ext_resource type="Texture2D" uid="uid://b730mmjk0j5qf" path="res://Sprites/Custom/cape_guy_start_fall/cape_guy_start_fall_5.png" id="17_sxsm7"]
 [ext_resource type="Texture2D" uid="uid://qtyg7hhds32j" path="res://Sprites/Custom/player/jump/jump2.png" id="18_hvwhs"]
-[ext_resource type="Texture2D" uid="uid://7gauew7nkumq" path="res://Sprites/Custom/cape_guy_start_jump/cape_guy_start_jump_1.png" id="18_x4sy1"]
 [ext_resource type="Texture2D" uid="uid://p5708a5cibxr" path="res://Sprites/Custom/player/run/run0.png" id="19_0s1ld"]
 [ext_resource type="Texture2D" uid="uid://cde55eqo8lwwg" path="res://Sprites/Custom/player/jump/jump3.png" id="19_sxkba"]
 [ext_resource type="Texture2D" uid="uid://bqqlxfrbl4tiq" path="res://Sprites/Custom/player/hurt/hurt0.png" id="20_e6mvm"]
@@ -189,6 +181,12 @@ tracks/0/keys = {
 "values": [ExtResource("16_36s28"), ExtResource("17_7rsvx"), ExtResource("18_hvwhs"), ExtResource("19_sxkba"), ExtResource("20_gs8kp"), ExtResource("21_6huqt")]
 }
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7ldla"]
+load_path = "res://.godot/imported/cape_guy_land_1.png-c9ca472078fd8e34e4d158ebbee17ad8.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_r7t2e"]
+load_path = "res://.godot/imported/cape_guy_land_2.png-f03a06958355a1b76497ef2295c653ac.ctex"
+
 [sub_resource type="Animation" id="Animation_8gxox"]
 resource_name = "land"
 length = 0.2
@@ -202,7 +200,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("11_v1skv"), ExtResource("12_ksxdy")]
+"values": [SubResource("CompressedTexture2D_7ldla"), SubResource("CompressedTexture2D_r7t2e")]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -236,6 +234,21 @@ tracks/0/keys = {
 "values": [ExtResource("19_0s1ld"), ExtResource("20_mt4ys"), ExtResource("21_pqrgm"), ExtResource("22_ox5d6"), ExtResource("23_sxsm7"), ExtResource("24_x4sy1"), ExtResource("25_l45i8"), ExtResource("26_qxy6d")]
 }
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nmr2m"]
+load_path = "res://.godot/imported/cape_guy_start_fall_1.png-07b0ae319c755a9b3114ca591c3b93cd.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ax3m3"]
+load_path = "res://.godot/imported/cape_guy_start_fall_2.png-71bf4e27cad977f3cb14d1025c5e2fe2.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3vlem"]
+load_path = "res://.godot/imported/cape_guy_start_fall_3.png-9347cf9083c503cc2bf4cf08ca098ba2.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8eeqe"]
+load_path = "res://.godot/imported/cape_guy_start_fall_4.png-de187c587c998922febb6dc48ab9690c.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5x828"]
+load_path = "res://.godot/imported/cape_guy_start_fall_5.png-80d26963b6ddbff3989ff62a7caa5f16.ctex"
+
 [sub_resource type="Animation" id="Animation_11gg7"]
 resource_name = "start_fall"
 length = 0.5
@@ -249,7 +262,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("13_0s1ld"), ExtResource("14_mt4ys"), ExtResource("15_pqrgm"), ExtResource("16_ox5d6"), ExtResource("17_sxsm7")]
+"values": [SubResource("CompressedTexture2D_nmr2m"), SubResource("CompressedTexture2D_ax3m3"), SubResource("CompressedTexture2D_3vlem"), SubResource("CompressedTexture2D_8eeqe"), SubResource("CompressedTexture2D_5x828")]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -266,6 +279,9 @@ tracks/1/keys = {
 }]
 }
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_c1k8q"]
+load_path = "res://.godot/imported/cape_guy_start_jump_1.png-7340e694970f4676f151694f0311ec63.ctex"
+
 [sub_resource type="Animation" id="Animation_qpa8y"]
 resource_name = "start_jump"
 length = 0.1
@@ -279,7 +295,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("18_x4sy1")]
+"values": [SubResource("CompressedTexture2D_c1k8q")]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -309,7 +325,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("16_ox5d6"), ExtResource("15_pqrgm"), ExtResource("14_mt4ys"), ExtResource("13_0s1ld")]
+"values": [SubResource("CompressedTexture2D_8eeqe"), SubResource("CompressedTexture2D_3vlem"), SubResource("CompressedTexture2D_ax3m3"), SubResource("CompressedTexture2D_nmr2m")]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -341,7 +357,7 @@ _data = {
 &"start_jump_from_fall": SubResource("Animation_l6n3p")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=987815235]
+[node name="Player" type="CharacterBody2D" unique_id=987815235 groups=["Player"]]
 z_index = 1
 scale = Vector2(1.5, 1.5)
 collision_layer = 2
