@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var hand : Marker2D = $Arm/Hand
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
 @onready var line_drawer: Node2D = $LineDrawer
+@onready var screen : ColorRect = $"../ScreenWipe/ColorRect"
 
 @export var move_speed : float = 120
 @export var air_move_speed : float = 20
@@ -341,6 +342,7 @@ func start_kill_player():
 func end_kill_player():
 	print("ending kill player")
 	#start screen wipe
+	await screen.cover_screen(true)
 	
 	#reset targets ? might be unecessary
 	
@@ -365,6 +367,7 @@ func end_kill_player():
 	dying = false
 	
 	#end screen wipe
+	await screen.cover_screen(false)
 	
 
 func _on_detection_hitbox_area_entered(area: Area2D) -> void:

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://buwvo873e5ia3" path="res://Scenes/lantern.tscn" id="4_3dryh"]
 [ext_resource type="PackedScene" uid="uid://b5ckqnvjv788u" path="res://Scenes/button.tscn" id="5_i6g32"]
 [ext_resource type="PackedScene" uid="uid://d3jx2x0w3losk" path="res://Scenes/player.tscn" id="7_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://c1v32t7qbyxs7" path="res://Scenes/screen_wipe.tscn" id="7_v158k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
 size = Vector2(672, 368)
@@ -100,7 +101,6 @@ right_cam_offset = 8.0
 shape = SubResource("RectangleShape2D_i6g32")
 
 [node name="Metal" type="Node2D" parent="1-2" unique_id=1360508918]
-visible = false
 
 [node name="Lantern" parent="1-2/Metal" unique_id=449712892 instance=ExtResource("4_3dryh")]
 position = Vector2(-240, 20)
@@ -127,7 +127,6 @@ right_cam_offset = 8.0
 shape = SubResource("RectangleShape2D_i6g32")
 
 [node name="Metal" type="Node2D" parent="1-3" unique_id=863510566]
-visible = false
 
 [node name="Lantern" parent="1-3/Metal" unique_id=236886252 instance=ExtResource("4_3dryh")]
 
@@ -155,7 +154,6 @@ right_cam_offset = 8.0
 shape = SubResource("RectangleShape2D_i6g32")
 
 [node name="Metal" type="Node2D" parent="1-4" unique_id=401027963]
-visible = false
 
 [node name="Lantern" parent="1-4/Metal" unique_id=947406469 instance=ExtResource("4_3dryh")]
 position = Vector2(-192, 0)
@@ -354,4 +352,7 @@ shape = SubResource("RectangleShape2D_i6g32")
 position = Vector2(-129, 91)
 
 [node name="Player" parent="." unique_id=987815235 instance=ExtResource("7_1l0tm")]
-position = Vector2(-128, 126)
+position = Vector2(1037, -617)
+
+[node name="ScreenWipe" parent="." unique_id=241428321 instance=ExtResource("7_v158k")]
+layer = 99
