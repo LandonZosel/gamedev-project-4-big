@@ -31,3 +31,5 @@ shape = SubResource("CircleShape2D_8o1l4")
 [node name="Area" type="CollisionShape2D" parent="ButtonDetectionArea" unique_id=1920614744]
 rotation = 1.5707964
 shape = SubResource("CircleShape2D_8o1l4")
+
+[node name="HandMarker" type="Marker2D" parent="." unique_id=341941405]

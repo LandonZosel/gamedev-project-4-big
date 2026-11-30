@@ -118,7 +118,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Pull") && current_target && priority_action == Action.Pull:
 		# handle pull
 		var distance = hand.global_position.distance_to(current_target.global_position)
-		if holding_coin:
+		if holding_coin && current_target && current_target is CharacterBody2D:
 			allow_movement = true
 			current_target.velocity = Vector2.ZERO
 			current_target.global_position = hand.global_position

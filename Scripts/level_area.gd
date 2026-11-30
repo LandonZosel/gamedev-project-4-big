@@ -9,6 +9,7 @@ extends Area2D
 @export var level_name : String = "???"
 
 @onready var metal_node : Node2D = $"../Metal"
+@onready var enemy_node : Node2D = $"../Enemies"
 @onready var level_area : CollisionShape2D = $AreaShape
 @onready var respawn_point : Marker2D = $"../RespawnPoint"
 
@@ -24,6 +25,11 @@ func set_level_targets_active(is_active: bool) -> void:
 	for area in metal_node.find_children("*", "Area2D", true, false):
 		area.set_deferred("monitorable", is_active)
 		area.set_deferred("monitoring", is_active)
+	
+	if enemy_node != null:
+		for enemy in enemy_node.find_children("*", "CharacterBody2D", true, false):
+			enemy.set_deferred("monitorable", is_active)
+			enemy.set_deferred("monitoring", is_active)
 
 func update_camera_limits() -> void:
 	var camera := get_viewport().get_camera_2d()

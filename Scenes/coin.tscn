@@ -33,3 +33,5 @@ shape = SubResource("CapsuleShape2D_vs0ra")
 [node name="Hitbox" type="CollisionShape2D" parent="ButtonDetectionArea" unique_id=1204083248]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_vs0ra")
+
+[node name="HandMarker" type="Marker2D" parent="." unique_id=1158808637]

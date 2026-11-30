@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cxpvwb07hxbu2" path="res://Sprites/Custom/lantern2.png" id="1_q5ajm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vs0ra"]
-radius = 200.0
+radius = 250.0
 
 [node name="Lantern" type="Area2D" unique_id=1206023494 groups=["Metal"]]
 

@@ -5,7 +5,7 @@ extends CharacterBody2D
 
 const State = Enums.State
 
-var current_state : State
+var current_state : State = State.None
 
 func _process(_delta):
 	if current_state == State.Moving:

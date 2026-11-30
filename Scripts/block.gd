@@ -5,7 +5,7 @@ extends CharacterBody2D
 
 const State = Enums.State
 
-var current_state : State
+var current_state : State = State.None
 
 func _process(_delta):
 	if current_state == State.Moving:
@@ -13,7 +13,6 @@ func _process(_delta):
 	elif current_state == State.Anchoring:
 		global_rotation = 0
 	elif current_state == State.Holding:
-	#if current_state == State.Holding:
 		look_at(get_global_mouse_position())
 	
 
