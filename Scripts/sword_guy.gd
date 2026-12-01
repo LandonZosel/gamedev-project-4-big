@@ -1,16 +1,24 @@
 extends CharacterBody2D
 
+@export var enemy_scene: PackedScene
+
 @onready var body_sprite : Sprite2D = $Body
 @onready var sword_node : Node2D = $"SwordNode"
 @onready var sword : CharacterBody2D = $"SwordNode/Sword"
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
-@onready var metal_node: Node2D = $"../../Metal"
+@onready var metal_node : Node2D = $"../../Metal"
+@onready var player : CharacterBody2D = $"../../../Player"
 
 const State = Enums.State
 
 var target : CharacterBody2D = null
 var attacking : bool = false
 var has_sword : bool = true
+var spawn_point : Vector2
+
+func _ready():
+	spawn_point = global_position
+	
 
 func _process(_delta: float) -> void:
 	# flip sprite to face movement direction
@@ -26,11 +34,11 @@ func _process(_delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if sword.current_state != State.Enemy && has_sword:
-		await remove_sword(sword.current_state)
-	
+		await remove_sword()
 	if attacking:
-		var direction = global_position.direction_to(target.global_position)
-		velocity.x = 60 * direction.x
+		if target:
+			var direction = global_position.direction_to(target.global_position)
+			velocity.x = 60 * direction.x
 	else:
 		if target:
 			if global_position.distance_to(target.global_position) < 20:
@@ -48,47 +56,62 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
-func remove_sword(sword_state : State):
+func remove_sword():
 	anim_player.stop()
+	var old_state = sword.current_state
+	var old_velocity = sword.velocity
+	var old_current_target = player.current_target
+	var old_priority_action = player.priority_action
 	sword.reparent(metal_node)
-	remove_node_from_animation("attack", sword.name)
-	remove_node_from_animation("run", sword.name)
-	remove_node_from_animation("idle", sword.name)
-	remove_node_from_animation("RESET", sword.name)
 	#somehow carry over stats from sword to sword here and make it so player knows what the thing it
-	sword.set_state(sword_state)
+	sword.detection_area.remove_from_group("CanDamage")
+	sword.detection_area.add_to_group("CanDamageEnemy")
+	sword.set_state(old_state)
+	sword.velocity = old_velocity
+	player.current_target = old_current_target
+	player.priority_action = old_priority_action
 	has_sword = false
-
-func remove_node_from_animation(anim_name: String, node_name: String) -> void:
-	var anim: Animation = anim_player.get_animation(anim_name)
-	if not anim:
-		return
-		
-	# Loop backwards so removing tracks doesn't mess up the index numbers
-	for i in range(anim.get_track_count() - 1, -1, -1):
-		var track_path: String = str(anim.track_get_path(i))
-		if node_name in track_path:
-			anim.remove_track(i)
 
 
 func _manage_animation():
 	#if dying:
 		#anim_player.play("die")
-	if attacking:
-		anim_player.play("attack")
-	elif is_on_floor():
-		if velocity.x != 0:
-			anim_player.play("run")
-		else:
-			anim_player.play("idle")
+	if has_sword:
+		if attacking:
+			anim_player.play("attack")
+		elif is_on_floor():
+			if velocity.x != 0:
+				anim_player.play("run")
+			else:
+				anim_player.play("idle")
+	else:
+		if is_on_floor():
+			if velocity.x != 0:
+				anim_player.play("run_no_sword")
+			else:
+				anim_player.play("idle_no_sword")
 
 func end_attack():
 	attacking = false
 
-func _on_detection_area_body_entered(body: Node2D) -> void:
+func kill_enemy():
+	#play animation
+	
+	#check open door
+	print("Kill!!!")
+	#remove eventually?
+	queue_free()
+
+func _on_player_detection_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		target = body
 
-func _on_detection_area_body_exited(body: Node2D) -> void:
+func _on_player_detection_area_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		target = null
+
+func _on_damage_detection_area_area_entered(area: Area2D) -> void:
+	if area.is_in_group("CanDamageEnemy"):
+		kill_enemy()
+	else:
+		print("not in group!")

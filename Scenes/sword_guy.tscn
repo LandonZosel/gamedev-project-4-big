@@ -25,6 +25,10 @@ height = 14.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_7ldla"]
 radius = 100.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6wdhb"]
+radius = 3.0
+height = 14.0
+
 [sub_resource type="Animation" id="Animation_c70or"]
 length = 0.001
 tracks/0/type = "value"
@@ -38,30 +42,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [ExtResource("2_f575u")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("SwordNode/Sword:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [-2.356194490192345]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("SwordNode/Sword:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(0, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_4qom3"]
@@ -159,6 +139,23 @@ tracks/2/keys = {
 "values": [-2.356194490192345]
 }
 
+[sub_resource type="Animation" id="Animation_jm8pn"]
+resource_name = "idle_no_sword"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_f575u"), ExtResource("8_jm8pn"), ExtResource("9_1otq5"), ExtResource("8_jm8pn"), ExtResource("9_1otq5")]
+}
+
 [sub_resource type="Animation" id="Animation_p0iqr"]
 resource_name = "run"
 length = 0.8
@@ -200,12 +197,31 @@ tracks/2/keys = {
 "values": [-2.356194490192345]
 }
 
+[sub_resource type="Animation" id="Animation_1otq5"]
+resource_name = "run_no_sword"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("10_jm8pn"), ExtResource("11_1otq5"), ExtResource("12_2nefx"), ExtResource("13_nlfwi"), ExtResource("14_i8hh7"), ExtResource("15_f575u"), ExtResource("16_2timo"), ExtResource("17_4qom3")]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_725tx"]
 _data = {
 &"RESET": SubResource("Animation_c70or"),
 &"attack": SubResource("Animation_4qom3"),
 &"idle": SubResource("Animation_5e2gm"),
-&"run": SubResource("Animation_p0iqr")
+&"idle_no_sword": SubResource("Animation_jm8pn"),
+&"run": SubResource("Animation_p0iqr"),
+&"run_no_sword": SubResource("Animation_1otq5")
 }
 
 [node name="SwordGuy" type="CharacterBody2D" unique_id=2042926190]
@@ -218,7 +234,6 @@ script = ExtResource("1_i8hh7")
 texture = ExtResource("2_f575u")
 
 [node name="Body Hitbox" type="CollisionShape2D" parent="." unique_id=1043265340]
-visible = false
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_h3qtf")
 
@@ -229,15 +244,24 @@ z_index = -1
 position = Vector2(0, 1)
 rotation = -2.3561945
 
-[node name="DetectionArea" type="Area2D" parent="." unique_id=188503038]
+[node name="PlayerDetectionArea" type="Area2D" parent="." unique_id=188503038]
 z_index = -11
 collision_mask = 3
 
-[node name="Area" type="CollisionShape2D" parent="DetectionArea" unique_id=120127224]
+[node name="Area" type="CollisionShape2D" parent="PlayerDetectionArea" unique_id=120127224]
 shape = SubResource("CircleShape2D_7ldla")
+
+[node name="DamageDetectionArea" type="Area2D" parent="." unique_id=809972374]
+z_index = -11
+collision_mask = 3
+
+[node name="Area" type="CollisionShape2D" parent="DamageDetectionArea" unique_id=654137029]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_6wdhb")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=378701060]
 libraries/ = SubResource("AnimationLibrary_725tx")
 
-[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
-[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_entered"]
+[connection signal="body_exited" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_exited"]
+[connection signal="area_entered" from="DamageDetectionArea" to="." method="_on_damage_detection_area_area_entered"]

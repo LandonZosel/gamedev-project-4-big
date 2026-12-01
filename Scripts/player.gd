@@ -9,6 +9,7 @@ extends CharacterBody2D
 @onready var empty_hearts : HBoxContainer = $"../HealthBar/EmptyHearts"
 @onready var full_hearts : HBoxContainer = $"../HealthBar/FullHearts"
 @onready var level_name : CanvasLayer = $"../LevelName"
+@onready var immunity_timer : Timer = $ImmunityTimer
 
 @export var move_speed : float = 120
 @export var air_move_speed : float = 20
@@ -37,12 +38,16 @@ var is_dropping : bool = false
 var previously_falling : bool = false
 var dying : bool = false
 var hurting : bool = false
+var in_danger : bool = false
+var immune : bool = false
 var max_health : int = 3
 var current_health : int = 3
 var _time := 0.0
 
+
 func _ready() -> void:
 	line_drawer.draw.connect(_draw_lines)
+	immunity_timer.timeout.connect(_on_immunity_ends)
 
 func _process(_delta):
 	# flip sprite to face movement direction
@@ -76,6 +81,10 @@ func _process(_delta):
 func _physics_process(delta: float) -> void:
 	if dying:
 		return
+	
+	if in_danger && !immune:
+		immune = true
+		start_hurt_player()
 	
 	if Input.is_action_pressed("Down") && is_on_floor() && !is_dropping:
 		handle_drop()
@@ -332,12 +341,22 @@ func end_hurt_player():
 	#check health to see if player should die
 	hurting = false
 	if current_health <= 0:
+		immune = false
+		in_danger = false
 		start_kill_player()
+		return
+	else:
+		immunity_timer.start()
+
+func _on_immunity_ends() -> void:
+	immune = false
 
 func start_kill_player():
 	#stop player movement, diable input, play death animation of player
 	velocity = Vector2.ZERO
 	dying = true
+	holding_coin = false
+	current_target.set_state(State.None)
 	for heart in full_hearts.get_children():
 		heart.remove_heart()
 
@@ -346,6 +365,7 @@ func end_kill_player():
 	await screen.cover_screen(true)
 	
 	#reset targets ? might be unecessary
+	
 	
 	#get respawn location of current level
 	var respawn_point = current_level.respawn_point
@@ -362,6 +382,11 @@ func end_kill_player():
 		arm.position.x = 4
 	
 	#reset level (remove coins, set health to max, respawn enemies)
+	current_level.respawn_enemies()
+	hurting = false
+	immune = false
+	in_danger = false
+	clear_coins()
 	current_health = max_health
 	for i in current_health:
 		full_hearts.get_child(i).add_heart()
@@ -376,10 +401,7 @@ func end_kill_player():
 func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Level"):
 		#targets.clear()
-		for coin in shot_coins:
-			if (current_target == coin):
-				holding_coin = false
-			coin.queue_free()
+		clear_coins()
 		shot_coins.clear()
 		area.update_camera_limits()
 		if current_level && current_level != area:
@@ -401,6 +423,10 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		else:
 			target = TargetData.new(area, radius)
 		targets.append(target)
+	elif area.is_in_group("CanDamage"):
+		in_danger = true
+	else:
+		print(area)
 
 func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 	if area.is_in_group("Level"):
@@ -412,7 +438,8 @@ func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 				return is_instance_valid(t.target) and t.target != parent
 			)
 			if current_target == parent:
-				current_target.set_state(State.None)
+				if current_target.current_state != State.Enemy:
+					current_target.set_state(State.None)
 				current_target = null
 		else:
 			targets = targets.filter(func(t: TargetData) -> bool:
@@ -420,6 +447,14 @@ func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 			)
 			if current_target == area:
 				current_target = null
+	elif area.is_in_group("CanDamage"):
+		in_danger = false
+
+func clear_coins():
+	for coin in shot_coins:
+		if (current_target == coin):
+			holding_coin = false
+		coin.queue_free()
 
 func _jump_started():
 	jump_started = true

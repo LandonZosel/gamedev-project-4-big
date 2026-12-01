@@ -23,6 +23,7 @@ script = ExtResource("1_6wdhb")
 shape = SubResource("CircleShape2D_6wdhb")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=69484723]
+z_index = 2
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("1_goa0h")
@@ -33,9 +34,9 @@ position = Vector2(7, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_d6wag")
 
-[node name="ButtonDetectionArea" type="Area2D" parent="." unique_id=1973692872 groups=["CanPressButtons"]]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1973692872 groups=["CanDamage", "CanPressButtons"]]
 position = Vector2(7, 0)
 
-[node name="Hitbox" type="CollisionShape2D" parent="ButtonDetectionArea" unique_id=1493333673]
+[node name="Hitbox" type="CollisionShape2D" parent="DetectionArea" unique_id=1493333673]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_d6wag")

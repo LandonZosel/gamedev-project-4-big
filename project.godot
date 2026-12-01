@@ -29,6 +29,8 @@ Spikes=""
 Button=""
 CanPressButtons=""
 Player=""
+CanDamage=""
+CanDamageEnemy=""
 
 [input]
 

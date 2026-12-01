@@ -1,0 +1,243 @@
+[gd_scene format=3 uid="uid://bcqf173icx0nr"]
+
+[ext_resource type="Script" uid="uid://3ayi6j0od0hb" path="res://Scripts/sword_guy.gd" id="1_i8hh7"]
+[ext_resource type="Texture2D" uid="uid://dq2dlpjhyfyyk" path="res://Sprites/Custom/sword_guy/idle_no_sword/idle0.png" id="2_f575u"]
+[ext_resource type="PackedScene" uid="uid://dwoxmp7r718ig" path="res://Scenes/sword.tscn" id="3_f575u"]
+[ext_resource type="Texture2D" uid="uid://idxfwnq17hwm" path="res://Sprites/Custom/sword_guy/attack_no_sword/attack0.png" id="4_2timo"]
+[ext_resource type="Texture2D" uid="uid://hyjop4tsbdt1" path="res://Sprites/Custom/sword_guy/attack_no_sword/attack1.png" id="5_4qom3"]
+[ext_resource type="Texture2D" uid="uid://7kpdxj8n3k5n" path="res://Sprites/Custom/sword_guy/attack_no_sword/attack2.png" id="6_41m2v"]
+[ext_resource type="Texture2D" uid="uid://cjhbpq1lj61a5" path="res://Sprites/Custom/sword_guy/attack_no_sword/attack3.png" id="7_amxfk"]
+[ext_resource type="Texture2D" uid="uid://cey388f2q8irr" path="res://Sprites/Custom/sword_guy/idle_no_sword/idle1,4,5.png" id="8_jm8pn"]
+[ext_resource type="Texture2D" uid="uid://hf0e6jc02qyi" path="res://Sprites/Custom/sword_guy/idle_no_sword/idle2,3,6,7.png" id="9_1otq5"]
+[ext_resource type="Texture2D" uid="uid://b4clht3skdup4" path="res://Sprites/Custom/sword_guy/run_no_sword/run0.png" id="10_jm8pn"]
+[ext_resource type="Texture2D" uid="uid://b54xjjpfu1x5u" path="res://Sprites/Custom/sword_guy/run_no_sword/run1.png" id="11_1otq5"]
+[ext_resource type="Texture2D" uid="uid://b8a5jhgrxntf8" path="res://Sprites/Custom/sword_guy/run_no_sword/run2.png" id="12_2nefx"]
+[ext_resource type="Texture2D" uid="uid://deiaglepdahsr" path="res://Sprites/Custom/sword_guy/run_no_sword/run3.png" id="13_nlfwi"]
+[ext_resource type="Texture2D" uid="uid://r7jxu5wkqkox" path="res://Sprites/Custom/sword_guy/run_no_sword/run4.png" id="14_i8hh7"]
+[ext_resource type="Texture2D" uid="uid://ddnw2wk7qb02j" path="res://Sprites/Custom/sword_guy/run_no_sword/run5.png" id="15_f575u"]
+[ext_resource type="Texture2D" uid="uid://ctt2tuj2nux0b" path="res://Sprites/Custom/sword_guy/run_no_sword/run6.png" id="16_2timo"]
+[ext_resource type="Texture2D" uid="uid://cfy352yw8irmq" path="res://Sprites/Custom/sword_guy/run_no_sword/run7.png" id="17_4qom3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h3qtf"]
+radius = 3.0
+height = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7ldla"]
+radius = 100.0
+
+[sub_resource type="Animation" id="Animation_c70or"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_f575u")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwordNode/Sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-2.356194490192345]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwordNode/Sword:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4qom3"]
+resource_name = "attack"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_2timo"), ExtResource("5_4qom3"), ExtResource("6_41m2v"), ExtResource("7_amxfk")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"end_attack"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwordNode/Sword:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [-2.356194490192345, -0.7853981633974483, -0.4363323129985824]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwordNode/Sword:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5e2gm"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_f575u"), ExtResource("8_jm8pn"), ExtResource("9_1otq5"), ExtResource("8_jm8pn"), ExtResource("9_1otq5")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwordNode/Sword:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwordNode/Sword:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-2.356194490192345]
+}
+
+[sub_resource type="Animation" id="Animation_p0iqr"]
+resource_name = "run"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("10_jm8pn"), ExtResource("11_1otq5"), ExtResource("12_2nefx"), ExtResource("13_nlfwi"), ExtResource("14_i8hh7"), ExtResource("15_f575u"), ExtResource("16_2timo"), ExtResource("17_4qom3")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwordNode/Sword:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwordNode/Sword:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-2.356194490192345]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_725tx"]
+_data = {
+&"RESET": SubResource("Animation_c70or"),
+&"attack": SubResource("Animation_4qom3"),
+&"idle": SubResource("Animation_5e2gm"),
+&"run": SubResource("Animation_p0iqr")
+}
+
+[node name="SwordGuy" type="CharacterBody2D" unique_id=2042926190]
+scale = Vector2(2, 2)
+collision_layer = 16
+collision_mask = 9
+script = ExtResource("1_i8hh7")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=2098758877]
+texture = ExtResource("2_f575u")
+
+[node name="Body Hitbox" type="CollisionShape2D" parent="." unique_id=1043265340]
+visible = false
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_h3qtf")
+
+[node name="SwordNode" type="Node2D" parent="." unique_id=1705402968]
+
+[node name="Sword" parent="SwordNode" unique_id=1655709590 instance=ExtResource("3_f575u")]
+z_index = -1
+position = Vector2(0, 1)
+rotation = -2.3561945
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=188503038]
+z_index = -11
+collision_mask = 3
+
+[node name="Area" type="CollisionShape2D" parent="DetectionArea" unique_id=120127224]
+shape = SubResource("CircleShape2D_7ldla")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=378701060]
+libraries/ = SubResource("AnimationLibrary_725tx")
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

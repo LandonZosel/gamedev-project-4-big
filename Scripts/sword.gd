@@ -38,6 +38,8 @@
 
 extends CharacterBody2D
 
+@onready var detection_area : Area2D = $DetectionArea
+
 @export var turn_speed : float = 0.1
 @export var braking : float = 10.0
 @export var tip_speed : float = 10.0
@@ -84,7 +86,6 @@ func _physics_process(delta: float) -> void:
 	
 	velocity = velocity.limit_length(500.0)
 	move_and_slide()
-
 
 func set_state(state: State) -> void:
 	floored = false
