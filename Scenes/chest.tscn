@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://co181756vx7yr"]
+
+[ext_resource type="Script" uid="uid://6rjfix1jaogu" path="res://Scripts/chest.gd" id="1_25pds"]
+[ext_resource type="Texture2D" uid="uid://cfifad60rjr17" path="res://Sprites/Custom/chest/chest0.png" id="1_j6qf6"]
+[ext_resource type="Texture2D" uid="uid://c0maxpkiwv5f7" path="res://Sprites/Custom/chest/chest1.png" id="2_25pds"]
+[ext_resource type="Texture2D" uid="uid://d2obu05wc4ui6" path="res://Sprites/Custom/chest/chest2.png" id="3_uovm1"]
+[ext_resource type="Texture2D" uid="uid://dm18ra54j3657" path="res://Sprites/Custom/chest/chest3.png" id="4_mrmno"]
+[ext_resource type="Texture2D" uid="uid://q6hw167lelpb" path="res://Sprites/Custom/chest/chest4.png" id="5_k15qg"]
+[ext_resource type="Texture2D" uid="uid://ceakcusti4bwe" path="res://Sprites/Custom/chest/chest5.png" id="6_1puaa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
+size = Vector2(150, 156)
+
+[sub_resource type="Animation" id="Animation_ed36l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_j6qf6")]
+}
+
+[sub_resource type="Animation" id="Animation_un233"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_j6qf6"), ExtResource("2_25pds"), ExtResource("3_uovm1"), ExtResource("4_mrmno"), ExtResource("5_k15qg"), ExtResource("6_1puaa")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"launch_item"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a0i6c"]
+_data = {
+&"RESET": SubResource("Animation_ed36l"),
+&"open": SubResource("Animation_un233")
+}
+
+[node name="Chest" type="Area2D" unique_id=721551308]
+z_as_relative = false
+script = ExtResource("1_25pds")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1173831971]
+texture = ExtResource("1_j6qf6")
+
+[node name="Area" type="CollisionShape2D" parent="." unique_id=1922798927]
+position = Vector2(-65, 3)
+shape = SubResource("RectangleShape2D_vs0ra")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=198981428]
+libraries/ = SubResource("AnimationLibrary_a0i6c")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -358,7 +358,6 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=987815235 groups=["Player"]]
-z_index = 1
 scale = Vector2(1.5, 1.5)
 collision_layer = 2
 collision_mask = 9
@@ -387,7 +386,7 @@ shape = SubResource("CircleShape2D_vs0ra")
 [node name="Body Hitbox" type="CollisionShape2D" parent="." unique_id=1073410532]
 shape = SubResource("CapsuleShape2D_vs0ra")
 
-[node name="Detection Hitbox" type="Area2D" parent="." unique_id=2104603253]
+[node name="Detection Hitbox" type="Area2D" parent="." unique_id=2104603253 groups=["Player"]]
 visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detection Hitbox" unique_id=431773279]
@@ -399,7 +398,6 @@ libraries/ = SubResource("AnimationLibrary_ukyrk")
 
 [node name="LineDrawer" type="Node2D" parent="." unique_id=731503900]
 z_index = -1
-z_as_relative = false
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=44468680]
 zoom = Vector2(1.5, 1.5)

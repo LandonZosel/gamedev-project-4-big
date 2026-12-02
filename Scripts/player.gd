@@ -45,6 +45,9 @@ var max_health : int = 3
 var current_health : int = 3
 var _time := 0.0
 
+@export var unlocked_push : bool = false
+@export var unlocked_coins : bool = false
+
 
 func _ready() -> void:
 	line_drawer.draw.connect(_draw_lines)
@@ -61,7 +64,7 @@ func _process(_delta):
 	
 	if Input.is_action_pressed("Pull") && current_target && priority_action == Action.Pull && !holding_coin:
 		arm.look_at(current_target.global_position)
-	elif Input.is_action_pressed("Push") && current_target && priority_action == Action.Push:
+	elif Input.is_action_pressed("Push") && current_target && priority_action == Action.Push && unlocked_push:
 		arm.look_at(current_target.global_position)
 	else:
 		arm.look_at(get_global_mouse_position())
@@ -105,7 +108,7 @@ func _physics_process(delta: float) -> void:
 				current_target.set_state(State.None)
 			else:
 				holding_coin = false
-		if Input.is_action_just_released("Push"):
+		if Input.is_action_just_released("Push") && unlocked_push:
 			if current_target is CharacterBody2D:
 				if !holding_coin:
 					current_target.set_state(State.None)
@@ -119,7 +122,7 @@ func _physics_process(delta: float) -> void:
 			priority_action = Action.Pull
 			if current_target is CharacterBody2D:
 				current_target.set_state(State.None)
-		if Input.is_action_just_pressed("Push"):
+		if Input.is_action_just_pressed("Push") && unlocked_push:
 			priority_action = Action.Push
 			if current_target is CharacterBody2D:
 				if holding_coin:
@@ -218,7 +221,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y += 980 * delta
 	
 	# handle shoot coin
-	if Input.is_action_just_pressed("Shoot"):
+	if Input.is_action_just_pressed("Shoot") && unlocked_coins:
 		_shoot_coin();
 	
 	move_and_collide(Vector2.ZERO)
@@ -454,6 +457,10 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 			holding_coin = false
 		if current_target is CharacterBody2D:
 			current_target.set_state(State.None)
+	elif area.is_in_group("OrangeVial"):
+		unlocked_push = true
+		var parent = area.get_parent()
+		parent.queue_free()
 
 func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 	if area.is_in_group("Level"):

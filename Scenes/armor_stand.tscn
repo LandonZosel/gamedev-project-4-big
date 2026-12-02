@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bcy0yat2pq0mx"]
+
+[ext_resource type="Texture2D" uid="uid://be7i536xymun" path="res://Sprites/Custom/test/armor_stand.png" id="1_fqump"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_su5v2"]
+radius = 250.0
+
+[node name="ArmorStand" type="Area2D" unique_id=1368593252 groups=["Metal"]]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=827160237]
+texture = ExtResource("1_fqump")
+
+[node name="Area" type="CollisionShape2D" parent="." unique_id=777520978]
+shape = SubResource("CircleShape2D_su5v2")
