@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="Gamedev Project 4 Big"
+config/name="Push & Pull"
+config/version="0.1"
 run/main_scene="uid://0yvwx7yk8cu4"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://mcmgb8jutr35"
 
 [display]
 

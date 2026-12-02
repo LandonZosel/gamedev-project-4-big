@@ -36,7 +36,6 @@ func _physics_process(delta: float) -> void:
 		position.y += 1
 		rotate(turn_speed)
 		if position.y > 300:
-			print("hit bottom! freeing enemy")
 			queue_free()
 		return
 		#if position.y out of screen, queue free
@@ -117,7 +116,6 @@ func kill_enemy():
 	hitbox.set_deferred("disabled", true)
 	#check open door
 	door.check_open_door()
-	print("Kill!!!")
 	#remove eventually?
 	#queue_free()
 

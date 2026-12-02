@@ -28,11 +28,12 @@ func _ready():
 					"transform": enemy.transform
 				})
 	if door:
-		print(door.position)
 		door_spawn_point = door.position
 	
 	if !first_level:
 		set_level_targets_active(false)
+	else:
+		area_cleared = true
 	
 
 func set_level_targets_active(is_active: bool) -> void:

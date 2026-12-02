@@ -371,7 +371,8 @@ func start_kill_player():
 	velocity = Vector2.ZERO
 	dying = true
 	holding_coin = false
-	current_target.set_state(State.None)
+	if current_target is CharacterBody2D:
+		current_target.set_state(State.None)
 	for heart in full_hearts.get_children():
 		heart.remove_heart()
 
@@ -423,8 +424,6 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 			shot_coins.clear()
 			area.update_camera_limits()
 			if current_level:
-				if !area.area_cleared:
-					current_level.area_cleared = true
 				current_level.set_level_targets_active(false)
 			level_name.update_level_name(area.level_name)
 			current_level = area

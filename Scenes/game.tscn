@@ -479,7 +479,7 @@ position = Vector2(-287, 156)
 [node name="Enemies" type="Node2D" parent="1-9" unique_id=2095761579]
 
 [node name="Player" parent="." unique_id=987815235 groups=["Block"] instance=ExtResource("7_1l0tm")]
-position = Vector2(2196, -1045)
+position = Vector2(-129, 149)
 
 [node name="ScreenWipe" parent="." unique_id=241428321 instance=ExtResource("7_v158k")]
 layer = 99
