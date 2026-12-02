@@ -40,6 +40,7 @@ var dying : bool = false
 var hurting : bool = false
 var in_danger : Array[CharacterBody2D] = []
 var immune : bool = false
+var no_power : bool = false
 var max_health : int = 3
 var current_health : int = 3
 var _time := 0.0
@@ -95,33 +96,40 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Down") && is_on_floor() && !is_dropping:
 		handle_drop()
 	
-	if Input.is_action_just_released("Pull"):
-		if current_target is CharacterBody2D:
-			if holding_coin:
-				holding_coin = false
-				_launch_coin(current_target)
-			current_target.set_state(State.None)
-	if Input.is_action_just_released("Push"):
-		if current_target is CharacterBody2D:
-			if !holding_coin:
+	if !no_power:
+		if Input.is_action_just_released("Pull"):
+			if current_target is CharacterBody2D:
+				if holding_coin:
+					holding_coin = false
+					_launch_coin(current_target)
 				current_target.set_state(State.None)
-	
-	# set current target
-	if (!Input.is_action_pressed("Pull") || priority_action != Action.Pull) && (!Input.is_action_pressed("Push") || priority_action != Action.Push):
-		current_target = _get_best_target()
-	
-	# set priority
-	if Input.is_action_just_pressed("Pull"):
-		priority_action = Action.Pull
-		if current_target is CharacterBody2D:
-			current_target.set_state(State.None)
-	if Input.is_action_just_pressed("Push"):
-		priority_action = Action.Push
-		if current_target is CharacterBody2D:
-			if holding_coin:
+			else:
 				holding_coin = false
-				_launch_coin(current_target)
-			current_target.set_state(State.None)
+		if Input.is_action_just_released("Push"):
+			if current_target is CharacterBody2D:
+				if !holding_coin:
+					current_target.set_state(State.None)
+		
+		# set current target
+		if (!Input.is_action_pressed("Pull") || priority_action != Action.Pull) && (!Input.is_action_pressed("Push") || priority_action != Action.Push):
+			current_target = _get_best_target()
+		
+		# set priority
+		if Input.is_action_just_pressed("Pull"):
+			priority_action = Action.Pull
+			if current_target is CharacterBody2D:
+				current_target.set_state(State.None)
+		if Input.is_action_just_pressed("Push"):
+			priority_action = Action.Push
+			if current_target is CharacterBody2D:
+				if holding_coin:
+					holding_coin = false
+					_launch_coin(current_target)
+				current_target.set_state(State.None)
+			else:
+				holding_coin = false
+	else:
+		current_target = null
 	
 	move_input = Input.get_axis("Left", "Right")
 	
@@ -130,7 +138,7 @@ func _physics_process(delta: float) -> void:
 	var anchoring = false
 	
 	#handle pull, push, and regular movement
-	if Input.is_action_pressed("Pull") && current_target && priority_action == Action.Pull:
+	if Input.is_action_pressed("Pull") && current_target && priority_action == Action.Pull && !no_power:
 		# handle pull
 		var distance = hand.global_position.distance_to(current_target.global_position)
 		if holding_coin && current_target && current_target is CharacterBody2D:
@@ -161,7 +169,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				moving_self = true
 				velocity += direction * action_force * distance_mult * delta
-	elif Input.is_action_pressed("Push") && current_target && priority_action == Action.Push:
+	elif Input.is_action_pressed("Push") && current_target && priority_action == Action.Push && !no_power:
 		# handle push
 		var distance = hand.global_position.distance_to(current_target.global_position)
 		if distance < 500:
@@ -244,41 +252,42 @@ func _manage_animation():
 			anim_player.play("idle")
 
 func _draw_lines() -> void:
-	for tar in targets:
-		var target = tar.target
-		var start := line_drawer.to_local(global_position)
-		var end := line_drawer.to_local(target.global_position)
-		var distance = global_position.distance_to(target.global_position)
-		var color
-		if target == current_target:
-			var transparency : float = 1 - ((distance-(tar.radius-20))/20)
-			transparency = clampf(transparency, 0.2, 0.5)
-			color = Color(1, 1, 1, transparency) #0.5
-			if Input.is_action_pressed("Pull") && priority_action == Action.Pull:
-				color = Color(0, 0, 1, transparency)
-				line_drawer.draw_line(start, end, color, 1.5)
-				continue
-			elif Input.is_action_pressed("Push") && priority_action == Action.Push:
-				color = Color(1, 0.5, 0, transparency)
-				line_drawer.draw_line(start, end, color, 1.5)
-				continue
-		else:
-			var transparency : float = 1 - (distance/tar.radius)
-			transparency = clampf(transparency, 0, 0.1)
-			color = Color(1, 1, 1, transparency) #0.1
+	if !no_power:
+		for tar in targets:
+			var target = tar.target
+			var start := line_drawer.to_local(global_position)
+			var end := line_drawer.to_local(target.global_position)
+			var distance = global_position.distance_to(target.global_position)
+			var color
+			if target == current_target:
+				var transparency : float = 1 - ((distance-(tar.radius-20))/20)
+				transparency = clampf(transparency, 0.2, 0.5)
+				color = Color(1, 1, 1, transparency) #0.5
+				if Input.is_action_pressed("Pull") && priority_action == Action.Pull:
+					color = Color(0, 0, 1, transparency)
+					line_drawer.draw_line(start, end, color, 1.5)
+					continue
+				elif Input.is_action_pressed("Push") && priority_action == Action.Push:
+					color = Color(1, 0.5, 0, transparency)
+					line_drawer.draw_line(start, end, color, 1.5)
+					continue
+			else:
+				var transparency : float = 1 - (distance/tar.radius)
+				transparency = clampf(transparency, 0, 0.1)
+				color = Color(1, 1, 1, transparency) #0.1
+				
+			var points := PackedVector2Array()
+			var delta_vec := end - start
+			var normal := Vector2(-delta_vec.y, delta_vec.x).normalized()
 			
-		var points := PackedVector2Array()
-		var delta_vec := end - start
-		var normal := Vector2(-delta_vec.y, delta_vec.x).normalized()
-		
-		for i in range(80 + 1):
-			var t := float(i) / float(80)
-			var base_pt := start.lerp(end, t)
-			var taper := sin(t * PI)
-			var offset := sin(t * TAU * 3 - _time) * 2 * taper
-			points.append(base_pt + normal * offset)
-		
-		line_drawer.draw_polyline(points, color, 1.5, true)
+			for i in range(80 + 1):
+				var t := float(i) / float(80)
+				var base_pt := start.lerp(end, t)
+				var taper := sin(t * PI)
+				var offset := sin(t * TAU * 3 - _time) * 2 * taper
+				points.append(base_pt + normal * offset)
+			
+			line_drawer.draw_polyline(points, color, 1.5, true)
 
 func handle_drop():
 	is_dropping = true
@@ -406,20 +415,20 @@ func end_kill_player():
 
 func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Level"):
-		#targets.clear()
-		clear_coins()
-		current_health = max_health
-		for i in current_health:
-			full_hearts.get_child(i).add_heart()
-		shot_coins.clear()
-		area.update_camera_limits()
-		if current_level && current_level != area:
-			if !area.area_cleared:
-				current_level.area_cleared = true
-			current_level.set_level_targets_active(false)
-		level_name.update_level_name(area.level_name)
-		current_level = area
-		area.set_level_targets_active(true)
+		if current_level != area:
+			clear_coins()
+			current_health = max_health
+			for i in current_health:
+				full_hearts.get_child(i).add_heart()
+			shot_coins.clear()
+			area.update_camera_limits()
+			if current_level:
+				if !area.area_cleared:
+					current_level.area_cleared = true
+				current_level.set_level_targets_active(false)
+			level_name.update_level_name(area.level_name)
+			current_level = area
+			area.set_level_targets_active(true)
 		return
 	elif area.is_in_group("Spikes"):
 		#kill the player
@@ -432,8 +441,6 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		if (parent is CharacterBody2D):
 			if parent.scale.x != 1:
 				radius *= parent.scale.x
-			print(parent)
-			print(radius)
 			target = TargetData.new(parent, radius)
 		else:
 			target = TargetData.new(area, radius)
@@ -442,6 +449,12 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		var parent = area.get_parent()
 		if parent:
 			in_danger.append(parent)
+	elif area.is_in_group("MetalWall"):
+		no_power = true
+		if holding_coin:
+			holding_coin = false
+		if current_target is CharacterBody2D:
+			current_target.set_state(State.None)
 
 func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 	if area.is_in_group("Level"):
@@ -466,6 +479,8 @@ func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 		var parent = area.get_parent()
 		if parent:
 			in_danger.erase(parent)
+	elif area.is_in_group("MetalWall"):
+		no_power = false
 
 func clear_coins():
 	for coin in shot_coins:

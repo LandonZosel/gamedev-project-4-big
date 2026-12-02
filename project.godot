@@ -32,6 +32,7 @@ Player=""
 CanDamage=""
 CanDamageEnemy=""
 Block=""
+MetalWall=""
 
 [input]
 
@@ -78,6 +79,7 @@ Down={
 2d_physics/layer_3="Coin"
 2d_physics/layer_4="One Way Platforms"
 2d_physics/layer_5="Enemy"
+2d_physics/layer_6="MetalWall"
 
 [physics]
 

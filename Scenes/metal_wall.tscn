@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://7oy6b3pqr252"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
+size = Vector2(96, 90)
+
+[node name="MetalWall" type="StaticBody2D" unique_id=1710959336]
+z_index = -98
+collision_layer = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=460147624]
+shape = SubResource("RectangleShape2D_vs0ra")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=537171863]
+offset_left = -48.0
+offset_top = -40.0
+offset_right = 48.0
+offset_bottom = 40.0
+color = Color(0, 0, 1, 0.078431375)
+
+[node name="Area" type="Area2D" parent="." unique_id=1197170418 groups=["MetalWall"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=1010305163]
+shape = SubResource("RectangleShape2D_vs0ra")
