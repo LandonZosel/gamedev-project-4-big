@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://hyjop4tsbdt1" path="res://Sprites/Custom/sword_guy/attack_no_sword/attack1.png" id="5_4qom3"]
 [ext_resource type="Texture2D" uid="uid://7kpdxj8n3k5n" path="res://Sprites/Custom/sword_guy/attack_no_sword/attack2.png" id="6_41m2v"]
 [ext_resource type="Texture2D" uid="uid://cjhbpq1lj61a5" path="res://Sprites/Custom/sword_guy/attack_no_sword/attack3.png" id="7_amxfk"]
+[ext_resource type="Texture2D" uid="uid://b2c20xr8a63vi" path="res://Sprites/Custom/sword_guy/die/die0.png" id="8_1otq5"]
 [ext_resource type="Texture2D" uid="uid://cey388f2q8irr" path="res://Sprites/Custom/sword_guy/idle_no_sword/idle1,4,5.png" id="8_jm8pn"]
 [ext_resource type="Texture2D" uid="uid://hf0e6jc02qyi" path="res://Sprites/Custom/sword_guy/idle_no_sword/idle2,3,6,7.png" id="9_1otq5"]
 [ext_resource type="Texture2D" uid="uid://b4clht3skdup4" path="res://Sprites/Custom/sword_guy/run_no_sword/run0.png" id="10_jm8pn"]
@@ -19,15 +20,15 @@
 [ext_resource type="Texture2D" uid="uid://cfy352yw8irmq" path="res://Sprites/Custom/sword_guy/run_no_sword/run7.png" id="17_4qom3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h3qtf"]
-radius = 3.0
-height = 14.0
+radius = 4.0
+height = 28.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7ldla"]
-radius = 100.0
+radius = 250.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6wdhb"]
-radius = 3.0
-height = 14.0
+radius = 4.0
+height = 28.0
 
 [sub_resource type="Animation" id="Animation_c70or"]
 length = 0.001
@@ -96,6 +97,22 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [Vector2(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2nefx"]
+resource_name = "die"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_1otq5")]
 }
 
 [sub_resource type="Animation" id="Animation_5e2gm"]
@@ -218,6 +235,7 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_c70or"),
 &"attack": SubResource("Animation_4qom3"),
+&"die": SubResource("Animation_2nefx"),
 &"idle": SubResource("Animation_5e2gm"),
 &"idle_no_sword": SubResource("Animation_jm8pn"),
 &"run": SubResource("Animation_p0iqr"),
@@ -225,16 +243,16 @@ _data = {
 }
 
 [node name="SwordGuy" type="CharacterBody2D" unique_id=2042926190]
-scale = Vector2(2, 2)
 collision_layer = 16
 collision_mask = 9
 script = ExtResource("1_i8hh7")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=2098758877]
+scale = Vector2(2, 2)
 texture = ExtResource("2_f575u")
 
-[node name="Body Hitbox" type="CollisionShape2D" parent="." unique_id=1043265340]
-position = Vector2(0, 1)
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1043265340]
+position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_h3qtf")
 
 [node name="SwordNode" type="Node2D" parent="." unique_id=1705402968]
@@ -256,7 +274,7 @@ z_index = -11
 collision_mask = 3
 
 [node name="Area" type="CollisionShape2D" parent="DamageDetectionArea" unique_id=654137029]
-position = Vector2(0, 1)
+position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_6wdhb")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=378701060]

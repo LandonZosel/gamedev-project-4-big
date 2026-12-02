@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://br54pqlnu8x4q" path="res://Scripts/sword.gd" id="1_6wdhb"]
 [ext_resource type="Texture2D" uid="uid://ykl3abyx37uk" path="res://Sprites/Custom/sword/sword.png" id="1_goa0h"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_6wdhb"]
-radius = 100.0
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d6wag"]
-radius = 1.4142137
-height = 16.0
+radius = 3.0
+height = 34.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6wdhb"]
+radius = 250.0
 
 [node name="Sword" type="CharacterBody2D" unique_id=1106392730]
 z_index = 2
@@ -17,25 +17,26 @@ collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_6wdhb")
 
-[node name="MetalDetectionArea" type="Area2D" parent="." unique_id=435306989 groups=["Metal"]]
-
-[node name="Area" type="CollisionShape2D" parent="MetalDetectionArea" unique_id=633313184]
-shape = SubResource("CircleShape2D_6wdhb")
-
 [node name="Sprite" type="Sprite2D" parent="." unique_id=69484723]
 z_index = 2
 rotation = 0.7853982
-scale = Vector2(0.99999994, 0.99999994)
+scale = Vector2(2, 2)
 texture = ExtResource("1_goa0h")
 offset = Vector2(5, -5)
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1260810518]
-position = Vector2(7, 0)
+position = Vector2(14, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_d6wag")
 
+[node name="MetalDetectionArea" type="Area2D" parent="." unique_id=435306989 groups=["Metal"]]
+position = Vector2(14, 0)
+
+[node name="Area" type="CollisionShape2D" parent="MetalDetectionArea" unique_id=633313184]
+shape = SubResource("CircleShape2D_6wdhb")
+
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1973692872 groups=["CanDamage", "CanPressButtons"]]
-position = Vector2(7, 0)
+position = Vector2(14, 0)
 
 [node name="Hitbox" type="CollisionShape2D" parent="DetectionArea" unique_id=1493333673]
 rotation = 1.5707964

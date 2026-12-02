@@ -1,27 +1,43 @@
 extends StaticBody2D
 
 @onready var buttons_node : Node2D = $"../Buttons"
+@onready var enemies_node : Node2D = $"../Enemies"
 
 @export var transition_time : float = 1
+@export var sideways : bool = false
 
+var spawn_position : Vector2
 var open : bool = false
+var open_offset : float
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	spawn_position = position
 
 func check_open_door():
-	print("lets check")
 	if open:
 		return
-	print("its not open")
+	
 	var open_door = true
 	for button in buttons_node.get_children():
 		if !button.pushed:
 			open_door = false
 	
+	for enemy in enemies_node.get_children():
+		if enemy != null && !enemy.dying:
+			open_door = false
+	
 	if open_door:
-		print("lets open it!")
-		open = true
-		var tween := create_tween()
-		tween.tween_property(self, "position:y", 80, transition_time)
+		set_open()
+
+func set_open():
+	open = true
+	var tween := create_tween()
+	if sideways:
+		if !open_offset:
+			open_offset = position.x+64
+		tween.tween_property(self, "position:x", open_offset, transition_time)
+	else:
+		if !open_offset:
+			open_offset = position.y-64
+		tween.tween_property(self, "position:y", open_offset, transition_time)

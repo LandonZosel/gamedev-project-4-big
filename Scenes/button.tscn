@@ -49,7 +49,7 @@ radius = 6.0
 height = 24.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
-size = Vector2(26, 10)
+size = Vector2(26, 6)
 
 [node name="Button" type="StaticBody2D" unique_id=521493269]
 z_index = -1
@@ -69,7 +69,7 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_vs0ra")
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=816146383]
-position = Vector2(0, 4)
+position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_vs0ra")
 
 [connection signal="area_entered" from="PressDetectionArea" to="." method="_on_press_detection_area_area_entered"]

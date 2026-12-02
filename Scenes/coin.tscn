@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dl0ji0ul40aup" path="res://Scripts/coin.gd" id="1_jgi06"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vs0ra"]
-radius = 300.0
+radius = 250.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vs0ra"]
 radius = 2.0

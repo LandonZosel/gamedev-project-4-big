@@ -9,7 +9,7 @@ radius = 300.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_8o1l4"]
 radius = 8.0
 
-[node name="Block" type="CharacterBody2D" unique_id=954790266]
+[node name="Block" type="CharacterBody2D" unique_id=954790266 groups=["Block"]]
 z_index = 2
 collision_layer = 4
 script = ExtResource("1_8o1l4")

@@ -9,11 +9,13 @@ extends Area2D
 @export var level_name : String = "???"
 
 @onready var metal_node : Node2D = $"../Metal"
-@onready var enemy_node : Node2D = $"../Enemies"
+@onready var enemy_node : Node2D = get_node_or_null("../Enemies")
 @onready var level_area : CollisionShape2D = $AreaShape
 @onready var respawn_point : Marker2D = $"../RespawnPoint"
+@onready var door : StaticBody2D = get_node_or_null("../Door")
 
-var spawn_data: Array[Dictionary] = []
+var spawn_data : Array[Dictionary] = []
+var door_spawn_point : Vector2
 var transition_time : float = 0.5
 var area_cleared : bool = false
 
@@ -25,22 +27,35 @@ func _ready():
 					"scene": load(enemy.scene_file_path),
 					"transform": enemy.transform
 				})
+	if door:
+		print(door.position)
+		door_spawn_point = door.position
+	
 	if !first_level:
 		set_level_targets_active(false)
+	
 
 func set_level_targets_active(is_active: bool) -> void:
 	#find all character bodys (swords) and remove them
-	for body in metal_node.find_children("*", "CharacterBody2D", false, false):
-		if !is_active:
-			body.queue_free()
+	if !area_cleared:
+		for body in metal_node.find_children("*", "CharacterBody2D", false, false):
+			if !is_active && !body.is_in_group("Block"):
+				body.queue_free()
+		
+		#reset door
+		if door && !area_cleared:
+			door.position = door_spawn_point
+			door.open = false
+	else:
+		if door:
+			door.set_open()
 	
 	#find all nodes and switch their activity
 	for area in metal_node.find_children("*", "Area2D", true, false):
 		area.set_deferred("monitorable", is_active)
 		area.set_deferred("monitoring", is_active)
 	
-	if enemy_node != null:
-		#for enemy in enemy_node.find_children("*", "CharacterBody2D", false, false):
+	if !area_cleared && enemy_node != null:
 		if is_active:
 			if enemy_node.get_child_count() > 0:
 				return

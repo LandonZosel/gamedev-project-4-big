@@ -38,7 +38,7 @@ var is_dropping : bool = false
 var previously_falling : bool = false
 var dying : bool = false
 var hurting : bool = false
-var in_danger : bool = false
+var in_danger : Array[CharacterBody2D] = []
 var immune : bool = false
 var max_health : int = 3
 var current_health : int = 3
@@ -82,9 +82,15 @@ func _physics_process(delta: float) -> void:
 	if dying:
 		return
 	
-	if in_danger && !immune:
-		immune = true
-		start_hurt_player()
+	if !immune:
+		for dangerous_object in in_danger:
+			if dangerous_object == null:
+				in_danger.erase(dangerous_object)
+				continue
+			if dangerous_object.current_state == State.Enemy:
+				immune = true
+				start_hurt_player()
+				break
 	
 	if Input.is_action_pressed("Down") && is_on_floor() && !is_dropping:
 		handle_drop()
@@ -342,7 +348,7 @@ func end_hurt_player():
 	hurting = false
 	if current_health <= 0:
 		immune = false
-		in_danger = false
+		in_danger = []
 		start_kill_player()
 		return
 	else:
@@ -385,7 +391,7 @@ func end_kill_player():
 	current_level.respawn_enemies()
 	hurting = false
 	immune = false
-	in_danger = false
+	in_danger = []
 	clear_coins()
 	current_health = max_health
 	for i in current_health:
@@ -402,9 +408,14 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Level"):
 		#targets.clear()
 		clear_coins()
+		current_health = max_health
+		for i in current_health:
+			full_hearts.get_child(i).add_heart()
 		shot_coins.clear()
 		area.update_camera_limits()
 		if current_level && current_level != area:
+			if !area.area_cleared:
+				current_level.area_cleared = true
 			current_level.set_level_targets_active(false)
 		level_name.update_level_name(area.level_name)
 		current_level = area
@@ -419,14 +430,18 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		var parent = area.get_parent()
 		var target
 		if (parent is CharacterBody2D):
+			if parent.scale.x != 1:
+				radius *= parent.scale.x
+			print(parent)
+			print(radius)
 			target = TargetData.new(parent, radius)
 		else:
 			target = TargetData.new(area, radius)
 		targets.append(target)
 	elif area.is_in_group("CanDamage"):
-		in_danger = true
-	else:
-		print(area)
+		var parent = area.get_parent()
+		if parent:
+			in_danger.append(parent)
 
 func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 	if area.is_in_group("Level"):
@@ -448,7 +463,9 @@ func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 			if current_target == area:
 				current_target = null
 	elif area.is_in_group("CanDamage"):
-		in_danger = false
+		var parent = area.get_parent()
+		if parent:
+			in_danger.erase(parent)
 
 func clear_coins():
 	for coin in shot_coins:

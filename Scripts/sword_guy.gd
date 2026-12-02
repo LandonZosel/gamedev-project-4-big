@@ -1,24 +1,23 @@
 extends CharacterBody2D
 
 @export var enemy_scene: PackedScene
+@export var turn_speed : float = 0.1
 
 @onready var body_sprite : Sprite2D = $Body
+@onready var hitbox : CollisionShape2D = $Hitbox
 @onready var sword_node : Node2D = $"SwordNode"
 @onready var sword : CharacterBody2D = $"SwordNode/Sword"
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
 @onready var metal_node : Node2D = $"../../Metal"
 @onready var player : CharacterBody2D = $"../../../Player"
+@onready var door : StaticBody2D = $"../../Door"
 
 const State = Enums.State
 
 var target : CharacterBody2D = null
 var attacking : bool = false
 var has_sword : bool = true
-var spawn_point : Vector2
-
-func _ready():
-	spawn_point = global_position
-	
+var dying : bool = false
 
 func _process(_delta: float) -> void:
 	# flip sprite to face movement direction
@@ -33,8 +32,17 @@ func _process(_delta: float) -> void:
 	_manage_animation()
 
 func _physics_process(delta: float) -> void:
+	if dying:
+		position.y += 1
+		rotate(turn_speed)
+		if position.y > 300:
+			print("hit bottom! freeing enemy")
+			queue_free()
+		return
+		#if position.y out of screen, queue free
+	
 	if sword.current_state != State.Enemy && has_sword:
-		await remove_sword()
+		await remove_sword(false)
 	if attacking:
 		if target:
 			var direction = global_position.direction_to(target.global_position)
@@ -56,17 +64,23 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
-func remove_sword():
+func remove_sword(defer_call : bool):
 	anim_player.stop()
 	var old_state = sword.current_state
 	var old_velocity = sword.velocity
 	var old_current_target = player.current_target
 	var old_priority_action = player.priority_action
-	sword.reparent(metal_node)
+	if defer_call:
+		sword.call_deferred("reparent", metal_node)
+	else:
+		sword.reparent(metal_node)
 	#somehow carry over stats from sword to sword here and make it so player knows what the thing it
 	sword.detection_area.remove_from_group("CanDamage")
 	sword.detection_area.add_to_group("CanDamageEnemy")
-	sword.set_state(old_state)
+	if old_state == State.Enemy:
+		sword.set_state(State.None)
+	else:
+		sword.set_state(old_state)
 	sword.velocity = old_velocity
 	player.current_target = old_current_target
 	player.priority_action = old_priority_action
@@ -74,8 +88,8 @@ func remove_sword():
 
 
 func _manage_animation():
-	#if dying:
-		#anim_player.play("die")
+	if dying:
+		anim_player.play("die")
 	if has_sword:
 		if attacking:
 			anim_player.play("attack")
@@ -95,12 +109,17 @@ func end_attack():
 	attacking = false
 
 func kill_enemy():
-	#play animation
+	if has_sword:
+		remove_sword(true)
 	
+	#play animation
+	dying = true
+	hitbox.set_deferred("disabled", true)
 	#check open door
+	door.check_open_door()
 	print("Kill!!!")
 	#remove eventually?
-	queue_free()
+	#queue_free()
 
 func _on_player_detection_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
@@ -112,6 +131,7 @@ func _on_player_detection_area_body_exited(body: Node2D) -> void:
 
 func _on_damage_detection_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("CanDamageEnemy"):
-		kill_enemy()
-	else:
-		print("not in group!")
+		if !dying:
+			var body = area.get_parent()
+			if (body is CharacterBody2D) && (body.current_state == State.Moving || body.current_state == State.Holding):
+				kill_enemy()

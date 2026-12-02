@@ -67,7 +67,10 @@ func _physics_process(delta: float) -> void:
 		if not is_on_floor() && !floored:
 			# Add gravity and spin in the air
 			velocity.y += 980.0 * delta
-			rotate(turn_speed)
+			if velocity.x < 0:
+				rotate(-turn_speed)
+			elif velocity.x > 0:
+				rotate(turn_speed)
 		else:
 			floored = true
 			velocity.y += 980.0 * delta
