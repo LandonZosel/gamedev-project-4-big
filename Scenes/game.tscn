@@ -53,6 +53,12 @@ size = Vector2(31.999939, 9)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1l0tm"]
 size = Vector2(752, 1232)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22asu"]
+size = Vector2(752, 800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkdbe"]
+size = Vector2(1504, 368)
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fkdbe"]
 particle_flag_disable_z = true
 emission_shape_offset = Vector3(-147.67, 0, 0)
@@ -515,20 +521,29 @@ position = Vector2(2208, -2072)
 script = ExtResource("2_1l0tm")
 left_cam_offset = 8.0
 right_cam_offset = 8.0
-level_name = "2-1: ???"
+level_name = "2-1: Hurdles"
 
 [node name="AreaShape" type="CollisionShape2D" parent="2-1/LevelArea" unique_id=1291245877]
 shape = SubResource("RectangleShape2D_i6g32")
 
 [node name="Metal" type="Node2D" parent="2-1" unique_id=1474134295]
 
+[node name="ArmorStand" parent="2-1/Metal" unique_id=980914930 instance=ExtResource("12_nnt18")]
+position = Vector2(-288, 168)
+
+[node name="ArmorStand2" parent="2-1/Metal" unique_id=139523466 instance=ExtResource("12_nnt18")]
+position = Vector2(-80, 168)
+
+[node name="ArmorStand3" parent="2-1/Metal" unique_id=1471553091 instance=ExtResource("12_nnt18")]
+position = Vector2(81, 168)
+
+[node name="ArmorStand4" parent="2-1/Metal" unique_id=1848982832 instance=ExtResource("12_nnt18")]
+position = Vector2(289, 168)
+
 [node name="RespawnPoint" type="Marker2D" parent="2-1" unique_id=1884905674]
-position = Vector2(0, 156)
+position = Vector2(-288, 173)
 
 [node name="Buttons" type="Node2D" parent="2-1" unique_id=1817705374]
-
-[node name="Door" parent="2-1" unique_id=392400872 instance=ExtResource("6_ldgsr")]
-position = Vector2(352, 144)
 
 [node name="Enemies" type="Node2D" parent="2-1" unique_id=386774184]
 
@@ -538,21 +553,28 @@ position = Vector2(352, 144)
 position = Vector2(384, 144)
 
 [node name="2-2" type="Node2D" parent="." unique_id=755728275]
-position = Vector2(1440, -2072)
+position = Vector2(2976, -2072)
 
 [node name="LevelArea" type="Area2D" parent="2-2" unique_id=1321324747 groups=["Level"]]
 script = ExtResource("2_1l0tm")
 left_cam_offset = 8.0
 right_cam_offset = 8.0
-level_name = "2-1: ???"
+level_name = "2-2: Rise And Launch"
 
 [node name="AreaShape" type="CollisionShape2D" parent="2-2/LevelArea" unique_id=1734724776]
-shape = SubResource("RectangleShape2D_i6g32")
+position = Vector2(0, -216)
+shape = SubResource("RectangleShape2D_22asu")
 
 [node name="Metal" type="Node2D" parent="2-2" unique_id=483702696]
 
+[node name="Lantern" parent="2-2/Metal" unique_id=39502978 instance=ExtResource("4_3dryh")]
+position = Vector2(-144, 0)
+
+[node name="Lantern2" parent="2-2/Metal" unique_id=1480136904 instance=ExtResource("4_3dryh")]
+position = Vector2(144, -432)
+
 [node name="RespawnPoint" type="Marker2D" parent="2-2" unique_id=501952520]
-position = Vector2(0, 156)
+position = Vector2(-291, 162)
 
 [node name="Buttons" type="Node2D" parent="2-2" unique_id=439390256]
 
@@ -560,11 +582,187 @@ position = Vector2(0, 156)
 
 [node name="Borders" type="Node2D" parent="2-2" unique_id=2039443106]
 
-[node name="MetalWall" parent="2-2/Borders" unique_id=1604550044 instance=ExtResource("8_rku1e")]
+[node name="2-3" type="Node2D" parent="." unique_id=337300893]
+position = Vector2(3744, -2504)
+
+[node name="LevelArea" type="Area2D" parent="2-3" unique_id=1739163958 groups=["Level"]]
+script = ExtResource("2_1l0tm")
+left_cam_offset = 8.0
+right_cam_offset = 8.0
+level_name = "2-3: Launching Swords"
+
+[node name="AreaShape" type="CollisionShape2D" parent="2-3/LevelArea" unique_id=1713266756]
+shape = SubResource("RectangleShape2D_i6g32")
+
+[node name="Metal" type="Node2D" parent="2-3" unique_id=1408345326]
+
+[node name="RespawnPoint" type="Marker2D" parent="2-3" unique_id=1927579199]
+position = Vector2(-288, 173)
+
+[node name="Buttons" type="Node2D" parent="2-3" unique_id=345789491]
+
+[node name="Enemies" type="Node2D" parent="2-3" unique_id=793715588]
+
+[node name="Borders" type="Node2D" parent="2-3" unique_id=1272065044]
+
+[node name="MetalWall" parent="2-3/Borders" unique_id=1011286633 instance=ExtResource("8_rku1e")]
 position = Vector2(384, 144)
 
+[node name="2-4" type="Node2D" parent="." unique_id=1249910988]
+position = Vector2(4512, -2504)
+
+[node name="LevelArea" type="Area2D" parent="2-4" unique_id=1694624689 groups=["Level"]]
+script = ExtResource("2_1l0tm")
+left_cam_offset = 8.0
+right_cam_offset = 8.0
+level_name = "2-4: Swingin' Around"
+
+[node name="AreaShape" type="CollisionShape2D" parent="2-4/LevelArea" unique_id=1792890660]
+position = Vector2(0, -216)
+shape = SubResource("RectangleShape2D_22asu")
+
+[node name="Metal" type="Node2D" parent="2-4" unique_id=701456877]
+
+[node name="RespawnPoint" type="Marker2D" parent="2-4" unique_id=90052006]
+position = Vector2(-291, 162)
+
+[node name="Buttons" type="Node2D" parent="2-4" unique_id=757232881]
+
+[node name="Enemies" type="Node2D" parent="2-4" unique_id=353283378]
+
+[node name="Borders" type="Node2D" parent="2-4" unique_id=1415683205]
+
+[node name="2-5" type="Node2D" parent="." unique_id=1796183381]
+position = Vector2(3368, -2936)
+
+[node name="LevelArea" type="Area2D" parent="2-5" unique_id=1179273191 groups=["Level"]]
+script = ExtResource("2_1l0tm")
+left_cam_offset = 8.0
+right_cam_offset = 8.0
+respawn_facing_left = true
+level_name = "2-5: Across The Gap"
+
+[node name="AreaShape" type="CollisionShape2D" parent="2-5/LevelArea" unique_id=979305387]
+shape = SubResource("RectangleShape2D_fkdbe")
+
+[node name="Metal" type="Node2D" parent="2-5" unique_id=47145023]
+
+[node name="RespawnPoint" type="Marker2D" parent="2-5" unique_id=1653697423]
+position = Vector2(-288, 173)
+
+[node name="Buttons" type="Node2D" parent="2-5" unique_id=426777025]
+
+[node name="Enemies" type="Node2D" parent="2-5" unique_id=309989029]
+
+[node name="Borders" type="Node2D" parent="2-5" unique_id=1904142844]
+
+[node name="MetalWall" parent="2-5/Borders" unique_id=1078102152 instance=ExtResource("8_rku1e")]
+position = Vector2(384, 144)
+
+[node name="2-6" type="Node2D" parent="." unique_id=1733999059]
+position = Vector2(2208, -2936)
+
+[node name="LevelArea" type="Area2D" parent="2-6" unique_id=1484475911 groups=["Level"]]
+script = ExtResource("2_1l0tm")
+left_cam_offset = 8.0
+right_cam_offset = 8.0
+respawn_facing_left = true
+level_name = "2-6: Setting An Anchor"
+
+[node name="AreaShape" type="CollisionShape2D" parent="2-6/LevelArea" unique_id=745808142]
+shape = SubResource("RectangleShape2D_i6g32")
+
+[node name="Metal" type="Node2D" parent="2-6" unique_id=710420718]
+
+[node name="RespawnPoint" type="Marker2D" parent="2-6" unique_id=1812834066]
+position = Vector2(-288, 173)
+
+[node name="Buttons" type="Node2D" parent="2-6" unique_id=672687190]
+
+[node name="Enemies" type="Node2D" parent="2-6" unique_id=623819669]
+
+[node name="Borders" type="Node2D" parent="2-6" unique_id=165749532]
+
+[node name="MetalWall" parent="2-6/Borders" unique_id=245979909 instance=ExtResource("8_rku1e")]
+position = Vector2(384, 144)
+
+[node name="2-7" type="Node2D" parent="." unique_id=2047803418]
+position = Vector2(2208, -3368)
+
+[node name="LevelArea" type="Area2D" parent="2-7" unique_id=888835561 groups=["Level"]]
+script = ExtResource("2_1l0tm")
+left_cam_offset = 8.0
+right_cam_offset = 8.0
+level_name = "2-7: Gun Guys"
+
+[node name="AreaShape" type="CollisionShape2D" parent="2-7/LevelArea" unique_id=1712755041]
+shape = SubResource("RectangleShape2D_i6g32")
+
+[node name="Metal" type="Node2D" parent="2-7" unique_id=1872219622]
+
+[node name="RespawnPoint" type="Marker2D" parent="2-7" unique_id=289297835]
+position = Vector2(-288, 173)
+
+[node name="Buttons" type="Node2D" parent="2-7" unique_id=102822500]
+
+[node name="Enemies" type="Node2D" parent="2-7" unique_id=1638070306]
+
+[node name="Borders" type="Node2D" parent="2-7" unique_id=973117284]
+
+[node name="MetalWall" parent="2-7/Borders" unique_id=1157986834 instance=ExtResource("8_rku1e")]
+position = Vector2(384, 144)
+
+[node name="2-8" type="Node2D" parent="." unique_id=773657828]
+position = Vector2(3368, -3368)
+
+[node name="LevelArea" type="Area2D" parent="2-8" unique_id=1030548483 groups=["Level"]]
+script = ExtResource("2_1l0tm")
+left_cam_offset = 8.0
+right_cam_offset = 8.0
+level_name = "2-8: Guns And Swords"
+
+[node name="AreaShape" type="CollisionShape2D" parent="2-8/LevelArea" unique_id=1638952856]
+shape = SubResource("RectangleShape2D_fkdbe")
+
+[node name="Metal" type="Node2D" parent="2-8" unique_id=2086845784]
+
+[node name="RespawnPoint" type="Marker2D" parent="2-8" unique_id=342961129]
+position = Vector2(-288, 173)
+
+[node name="Buttons" type="Node2D" parent="2-8" unique_id=1624895394]
+
+[node name="Enemies" type="Node2D" parent="2-8" unique_id=161794712]
+
+[node name="Borders" type="Node2D" parent="2-8" unique_id=1554711111]
+
+[node name="MetalWall" parent="2-8/Borders" unique_id=929074936 instance=ExtResource("8_rku1e")]
+position = Vector2(384, 144)
+
+[node name="2-9" type="Node2D" parent="." unique_id=2098492895]
+position = Vector2(4512, -3368)
+
+[node name="LevelArea" type="Area2D" parent="2-9" unique_id=1843222887 groups=["Level"]]
+script = ExtResource("2_1l0tm")
+left_cam_offset = 8.0
+right_cam_offset = 8.0
+level_name = "2-9: Bag O' Coins"
+
+[node name="AreaShape" type="CollisionShape2D" parent="2-9/LevelArea" unique_id=1318088882]
+shape = SubResource("RectangleShape2D_i6g32")
+
+[node name="Metal" type="Node2D" parent="2-9" unique_id=956616225]
+
+[node name="RespawnPoint" type="Marker2D" parent="2-9" unique_id=1288749065]
+position = Vector2(-288, 173)
+
+[node name="Buttons" type="Node2D" parent="2-9" unique_id=1534676162]
+
+[node name="Enemies" type="Node2D" parent="2-9" unique_id=1318825896]
+
+[node name="Borders" type="Node2D" parent="2-9" unique_id=1727766107]
+
 [node name="Player" parent="." unique_id=987815235 groups=["Block"] instance=ExtResource("7_1l0tm")]
-position = Vector2(1917.0001, -1905)
+position = Vector2(1919.0001, -1935.0001)
 unlocked_push = true
 unlocked_coins = true
 
