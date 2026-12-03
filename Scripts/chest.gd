@@ -10,7 +10,8 @@ func open():
 	anim_player.play("open")
 
 func launch_item():
-	item.launch = true
+	if item:
+		item.launch = true
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Player"):
