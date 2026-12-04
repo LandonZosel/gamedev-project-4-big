@@ -779,8 +779,8 @@ shape = SubResource("RectangleShape2D_i6g32")
 
 [node name="Metal" type="Node2D" parent="2-6" unique_id=710420718]
 
-[node name="Lantern" parent="2-6/Metal" unique_id=1367318096 instance=ExtResource("4_3dryh")]
-position = Vector2(-192, -182)
+[node name="Block" parent="2-6/Metal" unique_id=357718437 instance=ExtResource("2_wowpa")]
+position = Vector2(242, -145)
 
 [node name="RespawnPoint" type="Marker2D" parent="2-6" unique_id=1812834066]
 position = Vector2(288, 173)
@@ -790,9 +790,6 @@ position = Vector2(288, 173)
 [node name="Enemies" type="Node2D" parent="2-6" unique_id=623819669]
 
 [node name="Borders" type="Node2D" parent="2-6" unique_id=165749532]
-
-[node name="MetalWall" parent="2-6/Borders" unique_id=245979909 instance=ExtResource("8_rku1e")]
-position = Vector2(384, 144)
 
 [node name="2-7" type="Node2D" parent="." unique_id=2047803418]
 position = Vector2(2208, -3368)
@@ -865,7 +862,7 @@ position = Vector2(-288, 173)
 [node name="Borders" type="Node2D" parent="2-9" unique_id=1727766107]
 
 [node name="Player" parent="." unique_id=987815235 groups=["Block"] instance=ExtResource("7_1l0tm")]
-position = Vector2(-127, 135.99988)
+position = Vector2(2489, -2773)
 unlocked_push = true
 unlocked_coins = true
 
