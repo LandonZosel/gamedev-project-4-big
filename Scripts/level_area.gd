@@ -1,9 +1,9 @@
 extends Area2D
 
-@export var left_cam_offset : float = 48
-@export var top_cam_offset : float = 32
-@export var right_cam_offset : float = 48
-@export var bottom_cam_offset : float = 32
+@export var left_cam_offset : int = 8 #48
+@export var top_cam_offset : int = 32
+@export var right_cam_offset : int = 8 #48
+@export var bottom_cam_offset : int = 32
 @export var first_level : bool = false
 @export var respawn_facing_left : bool = false
 @export var level_name : String = "???"
@@ -81,27 +81,63 @@ func respawn_enemies():
 	set_level_targets_active(false)
 	set_level_targets_active(true)
 
+#func update_camera_limits() -> void:
+	#var camera := get_viewport().get_camera_2d()
+	#if not camera:
+		#return
+	#
+	#var rect: RectangleShape2D = level_area.shape
+	#var center := level_area.global_position
+	#var half_size := rect.size * 0.5
+	#
+	#var left := int(center.x - half_size.x) - left_cam_offset
+	#var right := int(center.x + half_size.x) + right_cam_offset
+	#var top := int(center.y - half_size.y) - top_cam_offset
+	#var bottom := int(center.y + half_size.y) + bottom_cam_offset
+	#
+	##smoothly change room boundaries
+	#var tween := create_tween()
+	#tween.set_parallel(true)
+	#tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	#tween.set_trans(Tween.TRANS_CUBIC)
+	#tween.set_ease(Tween.EASE_OUT)
+	#
+	#tween.tween_property(camera, "limit_left", left, transition_time)
+	#tween.tween_property(camera, "limit_right", right, transition_time)
+	#tween.tween_property(camera, "limit_top", top, transition_time)
+	#tween.tween_property(camera, "limit_bottom", bottom, transition_time)
+
 func update_camera_limits() -> void:
 	var camera := get_viewport().get_camera_2d()
 	if not camera:
 		return
 	
+	if camera.has_meta("limit_tween"):
+		var active_tween: Tween = camera.get_meta("limit_tween")
+		if active_tween and active_tween.is_valid():
+			active_tween.kill()
+	
+	var old_screen_center := camera.get_screen_center_position()
+	
 	var rect: RectangleShape2D = level_area.shape
 	var center := level_area.global_position
 	var half_size := rect.size * 0.5
 
-	var left := int(center.x - half_size.x) - left_cam_offset
-	var right := int(center.x + half_size.x) + right_cam_offset
-	var top := int(center.y - half_size.y) - top_cam_offset
-	var bottom := int(center.y + half_size.y) + bottom_cam_offset
-
-	#smoothly change room boundaries
-	var tween := create_tween()
-	tween.set_parallel(true)
+	camera.limit_left = int(center.x - half_size.x) - left_cam_offset
+	camera.limit_right = int(center.x + half_size.x) + right_cam_offset
+	camera.limit_top = int(center.y - half_size.y) - top_cam_offset
+	camera.limit_bottom = int(center.y + half_size.y) + bottom_cam_offset
+	
+	camera.offset = Vector2.ZERO
+	camera.force_update_scroll()
+	var target_screen_center := camera.get_screen_center_position()
+	
+	camera.offset = old_screen_center - target_screen_center
+	
+	var tween = create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_trans(Tween.TRANS_CUBIC)
 	tween.set_ease(Tween.EASE_OUT)
-
-	tween.tween_property(camera, "limit_top", top, transition_time)
-	tween.tween_property(camera, "limit_bottom", bottom, transition_time)
-	tween.tween_property(camera, "limit_left", left, transition_time)
-	tween.tween_property(camera, "limit_right", right, transition_time)
+	tween.tween_property(camera, "offset", Vector2.ZERO, transition_time)
+	
+	camera.set_meta("limit_tween", tween)

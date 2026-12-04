@@ -401,11 +401,12 @@ z_index = -1
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=44468680]
 zoom = Vector2(1.5, 1.5)
+process_callback = 0
 limit_left = -384
 limit_top = -208
 limit_right = 384
 limit_bottom = 224
-position_smoothing_enabled = true
+position_smoothing_speed = 1000.0
 
 [node name="ImmunityTimer" type="Timer" parent="." unique_id=1294116687]
 wait_time = 0.5
