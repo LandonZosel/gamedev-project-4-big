@@ -36,7 +36,7 @@ radius = 260.0
 size = Vector2(752, 368)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pimxd"]
-size = Vector2(320, 8)
+size = Vector2(461, 9)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ldgsr"]
 radius = 200.0
@@ -55,6 +55,15 @@ size = Vector2(752, 1232)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_22asu"]
 size = Vector2(752, 800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81klo"]
+size = Vector2(413, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tgy6u"]
+size = Vector2(301, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cwurv"]
+size = Vector2(381.00012, 9)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fkdbe"]
 size = Vector2(1504, 368)
@@ -518,6 +527,7 @@ rotation = 1.5707964
 position = Vector2(2208, -2072)
 
 [node name="LevelArea" type="Area2D" parent="2-1" unique_id=1023153722 groups=["Level"]]
+visible = false
 script = ExtResource("2_1l0tm")
 left_cam_offset = 8.0
 right_cam_offset = 8.0
@@ -556,6 +566,7 @@ position = Vector2(384, 144)
 position = Vector2(2976, -2072)
 
 [node name="LevelArea" type="Area2D" parent="2-2" unique_id=1321324747 groups=["Level"]]
+visible = false
 script = ExtResource("2_1l0tm")
 left_cam_offset = 8.0
 right_cam_offset = 8.0
@@ -586,6 +597,7 @@ position = Vector2(-291, 162)
 position = Vector2(3744, -2504)
 
 [node name="LevelArea" type="Area2D" parent="2-3" unique_id=1739163958 groups=["Level"]]
+visible = false
 script = ExtResource("2_1l0tm")
 left_cam_offset = 8.0
 right_cam_offset = 8.0
@@ -601,7 +613,31 @@ position = Vector2(-288, 173)
 
 [node name="Buttons" type="Node2D" parent="2-3" unique_id=345789491]
 
+[node name="Button" parent="2-3/Buttons" unique_id=1596393391 instance=ExtResource("5_i6g32")]
+position = Vector2(144, -48)
+rotation = 3.1415927
+
+[node name="Button2" parent="2-3/Buttons" unique_id=901161753 instance=ExtResource("5_i6g32")]
+position = Vector2(-145, -48)
+
+[node name="Button3" parent="2-3/Buttons" unique_id=962918523 instance=ExtResource("5_i6g32")]
+position = Vector2(-327, 20)
+rotation = 1.5707964
+
+[node name="Button4" parent="2-3/Buttons" unique_id=241185042 instance=ExtResource("5_i6g32")]
+position = Vector2(327, -20)
+rotation = -1.5707964
+
+[node name="Door" parent="2-3" unique_id=981593776 instance=ExtResource("6_ldgsr")]
+position = Vector2(352, 144)
+
 [node name="Enemies" type="Node2D" parent="2-3" unique_id=793715588]
+
+[node name="SwordGuy" parent="2-3/Enemies" unique_id=729777536 instance=ExtResource("7_o5yvi")]
+position = Vector2(-96, 168)
+
+[node name="SwordGuy2" parent="2-3/Enemies" unique_id=30841576 instance=ExtResource("7_o5yvi")]
+position = Vector2(106, 168)
 
 [node name="Borders" type="Node2D" parent="2-3" unique_id=1272065044]
 
@@ -612,6 +648,7 @@ position = Vector2(384, 144)
 position = Vector2(4512, -2504)
 
 [node name="LevelArea" type="Area2D" parent="2-4" unique_id=1694624689 groups=["Level"]]
+visible = false
 script = ExtResource("2_1l0tm")
 left_cam_offset = 8.0
 right_cam_offset = 8.0
@@ -623,10 +660,84 @@ shape = SubResource("RectangleShape2D_22asu")
 
 [node name="Metal" type="Node2D" parent="2-4" unique_id=701456877]
 
+[node name="Lantern" parent="2-4/Metal" unique_id=698839751 instance=ExtResource("4_3dryh")]
+position = Vector2(48, 24)
+
+[node name="Lantern2" parent="2-4/Metal" unique_id=506639966 instance=ExtResource("4_3dryh")]
+position = Vector2(-96, 24)
+
+[node name="Lantern3" parent="2-4/Metal" unique_id=2101253043 instance=ExtResource("4_3dryh")]
+position = Vector2(-240, 24)
+
+[node name="Lantern7" parent="2-4/Metal" unique_id=170183121 instance=ExtResource("4_3dryh")]
+position = Vector2(48, -356)
+
+[node name="Lantern8" parent="2-4/Metal" unique_id=1765079528 instance=ExtResource("4_3dryh")]
+position = Vector2(-96, -356)
+
+[node name="Lantern9" parent="2-4/Metal" unique_id=994786304 instance=ExtResource("4_3dryh")]
+position = Vector2(-240, -356)
+
+[node name="Lantern4" parent="2-4/Metal" unique_id=302703371 instance=ExtResource("4_3dryh")]
+position = Vector2(192, -168)
+
+[node name="Lantern5" parent="2-4/Metal" unique_id=335608304 instance=ExtResource("4_3dryh")]
+position = Vector2(48, -168)
+
+[node name="Lantern6" parent="2-4/Metal" unique_id=332273550 instance=ExtResource("4_3dryh")]
+position = Vector2(-96, -168)
+
 [node name="RespawnPoint" type="Marker2D" parent="2-4" unique_id=90052006]
 position = Vector2(-291, 162)
 
 [node name="Buttons" type="Node2D" parent="2-4" unique_id=757232881]
+
+[node name="Spikes" type="Node2D" parent="2-4" unique_id=124971464]
+
+[node name="SpikeArea" type="Area2D" parent="2-4/Spikes" unique_id=1951941607 groups=["Spikes"]]
+position = Vector2(103.5, 179.5)
+
+[node name="Shape" type="CollisionShape2D" parent="2-4/Spikes/SpikeArea" unique_id=1557030324]
+shape = SubResource("RectangleShape2D_pimxd")
+
+[node name="SpikeArea2" type="Area2D" parent="2-4/Spikes" unique_id=1196201018 groups=["Spikes"]]
+position = Vector2(-128.5, -12.5)
+
+[node name="Shape" type="CollisionShape2D" parent="2-4/Spikes/SpikeArea2" unique_id=668362332]
+shape = SubResource("RectangleShape2D_81klo")
+
+[node name="SpikeArea3" type="Area2D" parent="2-4/Spikes" unique_id=872904566 groups=["Spikes"]]
+position = Vector2(103.5, -204.5)
+
+[node name="Shape" type="CollisionShape2D" parent="2-4/Spikes/SpikeArea3" unique_id=1146497973]
+shape = SubResource("RectangleShape2D_pimxd")
+
+[node name="SpikeArea4" type="Area2D" parent="2-4/Spikes" unique_id=315093296 groups=["Spikes"]]
+position = Vector2(-128.5, -396.5)
+
+[node name="Shape" type="CollisionShape2D" parent="2-4/Spikes/SpikeArea4" unique_id=551210170]
+shape = SubResource("RectangleShape2D_81klo")
+
+[node name="SpikeArea5" type="Area2D" parent="2-4/Spikes" unique_id=181288270 groups=["Spikes"]]
+position = Vector2(331.5, 16.5)
+rotation = 1.5707964
+
+[node name="Shape" type="CollisionShape2D" parent="2-4/Spikes/SpikeArea5" unique_id=2002277590]
+shape = SubResource("RectangleShape2D_tgy6u")
+
+[node name="SpikeArea6" type="Area2D" parent="2-4/Spikes" unique_id=2073178312 groups=["Spikes"]]
+position = Vector2(-331.5, -176.5)
+rotation = 1.5707964
+
+[node name="Shape" type="CollisionShape2D" parent="2-4/Spikes/SpikeArea6" unique_id=216745912]
+shape = SubResource("RectangleShape2D_tgy6u")
+
+[node name="SpikeArea7" type="Area2D" parent="2-4/Spikes" unique_id=26375824 groups=["Spikes"]]
+position = Vector2(331.5, -407.5)
+rotation = 1.5707964
+
+[node name="Shape" type="CollisionShape2D" parent="2-4/Spikes/SpikeArea7" unique_id=695968274]
+shape = SubResource("RectangleShape2D_cwurv")
 
 [node name="Enemies" type="Node2D" parent="2-4" unique_id=353283378]
 
@@ -636,6 +747,7 @@ position = Vector2(-291, 162)
 position = Vector2(3368, -2936)
 
 [node name="LevelArea" type="Area2D" parent="2-5" unique_id=1179273191 groups=["Level"]]
+visible = false
 script = ExtResource("2_1l0tm")
 left_cam_offset = 8.0
 right_cam_offset = 8.0
@@ -648,7 +760,7 @@ shape = SubResource("RectangleShape2D_fkdbe")
 [node name="Metal" type="Node2D" parent="2-5" unique_id=47145023]
 
 [node name="RespawnPoint" type="Marker2D" parent="2-5" unique_id=1653697423]
-position = Vector2(-288, 173)
+position = Vector2(664, 173)
 
 [node name="Buttons" type="Node2D" parent="2-5" unique_id=426777025]
 
@@ -657,12 +769,13 @@ position = Vector2(-288, 173)
 [node name="Borders" type="Node2D" parent="2-5" unique_id=1904142844]
 
 [node name="MetalWall" parent="2-5/Borders" unique_id=1078102152 instance=ExtResource("8_rku1e")]
-position = Vector2(384, 144)
+position = Vector2(760, -144)
 
 [node name="2-6" type="Node2D" parent="." unique_id=1733999059]
 position = Vector2(2208, -2936)
 
 [node name="LevelArea" type="Area2D" parent="2-6" unique_id=1484475911 groups=["Level"]]
+visible = false
 script = ExtResource("2_1l0tm")
 left_cam_offset = 8.0
 right_cam_offset = 8.0
@@ -675,7 +788,7 @@ shape = SubResource("RectangleShape2D_i6g32")
 [node name="Metal" type="Node2D" parent="2-6" unique_id=710420718]
 
 [node name="RespawnPoint" type="Marker2D" parent="2-6" unique_id=1812834066]
-position = Vector2(-288, 173)
+position = Vector2(288, 173)
 
 [node name="Buttons" type="Node2D" parent="2-6" unique_id=672687190]
 
@@ -690,6 +803,7 @@ position = Vector2(384, 144)
 position = Vector2(2208, -3368)
 
 [node name="LevelArea" type="Area2D" parent="2-7" unique_id=888835561 groups=["Level"]]
+visible = false
 script = ExtResource("2_1l0tm")
 left_cam_offset = 8.0
 right_cam_offset = 8.0
@@ -701,7 +815,7 @@ shape = SubResource("RectangleShape2D_i6g32")
 [node name="Metal" type="Node2D" parent="2-7" unique_id=1872219622]
 
 [node name="RespawnPoint" type="Marker2D" parent="2-7" unique_id=289297835]
-position = Vector2(-288, 173)
+position = Vector2(-192, 173)
 
 [node name="Buttons" type="Node2D" parent="2-7" unique_id=102822500]
 
@@ -716,6 +830,7 @@ position = Vector2(384, 144)
 position = Vector2(3368, -3368)
 
 [node name="LevelArea" type="Area2D" parent="2-8" unique_id=1030548483 groups=["Level"]]
+visible = false
 script = ExtResource("2_1l0tm")
 left_cam_offset = 8.0
 right_cam_offset = 8.0
@@ -727,7 +842,7 @@ shape = SubResource("RectangleShape2D_fkdbe")
 [node name="Metal" type="Node2D" parent="2-8" unique_id=2086845784]
 
 [node name="RespawnPoint" type="Marker2D" parent="2-8" unique_id=342961129]
-position = Vector2(-288, 173)
+position = Vector2(664, 173)
 
 [node name="Buttons" type="Node2D" parent="2-8" unique_id=1624895394]
 
@@ -736,12 +851,13 @@ position = Vector2(-288, 173)
 [node name="Borders" type="Node2D" parent="2-8" unique_id=1554711111]
 
 [node name="MetalWall" parent="2-8/Borders" unique_id=929074936 instance=ExtResource("8_rku1e")]
-position = Vector2(384, 144)
+position = Vector2(760, 144)
 
 [node name="2-9" type="Node2D" parent="." unique_id=2098492895]
 position = Vector2(4512, -3368)
 
 [node name="LevelArea" type="Area2D" parent="2-9" unique_id=1843222887 groups=["Level"]]
+visible = false
 script = ExtResource("2_1l0tm")
 left_cam_offset = 8.0
 right_cam_offset = 8.0
@@ -762,7 +878,7 @@ position = Vector2(-288, 173)
 [node name="Borders" type="Node2D" parent="2-9" unique_id=1727766107]
 
 [node name="Player" parent="." unique_id=987815235 groups=["Block"] instance=ExtResource("7_1l0tm")]
-position = Vector2(1919.0001, -1935.0001)
+position = Vector2(4222, -2347)
 unlocked_push = true
 unlocked_coins = true
 

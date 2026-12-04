@@ -104,7 +104,7 @@ func _physics_process(delta: float) -> void:
 			if current_target is CharacterBody2D:
 				if holding_coin:
 					holding_coin = false
-					_launch_coin(current_target)
+					_launch_coin_from_spawn(current_target)
 				current_target.set_state(State.None)
 			else:
 				holding_coin = false
@@ -121,14 +121,14 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("Pull"):
 			priority_action = Action.Pull
 			if current_target is CharacterBody2D:
-				current_target.set_state(State.None)
+				current_target.set_state(State.Moving)
 		if Input.is_action_just_pressed("Push") && unlocked_push:
 			priority_action = Action.Push
 			if current_target is CharacterBody2D:
 				if holding_coin:
 					holding_coin = false
-					_launch_coin(current_target)
-				current_target.set_state(State.None)
+					_launch_coin_from_hold(current_target)
+				current_target.set_state(State.Moving)
 			else:
 				holding_coin = false
 	else:
@@ -337,12 +337,18 @@ func _shoot_coin():
 		coin_to_remove.queue_free()
 		shot_coins.append(coin)
 	coin.global_position = hand.global_position
-	_launch_coin(coin)
+	_launch_coin_from_spawn(coin)
 	get_tree().current_scene.add_child(coin)
 
-func _launch_coin(coin: CharacterBody2D):
+func _launch_coin_from_spawn(coin: CharacterBody2D):
 	var mouse_position = get_global_mouse_position()
-	var mouse_dir_from_player = (mouse_position - hand.global_position).normalized()
+	var mouse_dir_from_player = (mouse_position - coin.global_position).normalized()
+	coin.velocity = mouse_dir_from_player * shoot_speed
+
+func _launch_coin_from_hold(coin: CharacterBody2D):
+	var mouse_position = get_global_mouse_position()
+	coin.global_position = global_position
+	var mouse_dir_from_player = (mouse_position - coin.global_position).normalized()
 	coin.velocity = mouse_dir_from_player * shoot_speed
 
 func start_hurt_player():

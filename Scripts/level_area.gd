@@ -10,6 +10,7 @@ extends Area2D
 
 @onready var metal_node : Node2D = $"../Metal"
 @onready var enemy_node : Node2D = get_node_or_null("../Enemies")
+@onready var button_node : Node2D = get_node_or_null("../Buttons")
 @onready var level_area : CollisionShape2D = $AreaShape
 @onready var respawn_point : Marker2D = $"../RespawnPoint"
 @onready var door : StaticBody2D = get_node_or_null("../Door")
@@ -47,6 +48,11 @@ func set_level_targets_active(is_active: bool) -> void:
 		if door && !area_cleared:
 			door.position = door_spawn_point
 			door.open = false
+		
+		#reset buttons
+		if button_node && !area_cleared:
+			for button in button_node.get_children():
+				button.reset()
 	else:
 		if door:
 			door.set_open()

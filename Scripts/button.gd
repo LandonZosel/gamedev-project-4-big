@@ -14,3 +14,8 @@ func _on_press_detection_area_area_entered(area: Area2D) -> void:
 		pushed = true
 		anim_player.play("push")
 		door.check_open_door()
+
+func reset():
+	if pushed:
+		pushed = false
+		anim_player.play("RESET")
