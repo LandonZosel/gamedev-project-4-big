@@ -30,6 +30,7 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_d6wag")
 
 [node name="MetalDetectionArea" type="Area2D" parent="." unique_id=435306989 groups=["Metal"]]
+visible = false
 position = Vector2(14, 0)
 
 [node name="Area" type="CollisionShape2D" parent="MetalDetectionArea" unique_id=633313184]

@@ -37,5 +37,5 @@ shape = SubResource("CapsuleShape2D_ycag2")
 [node name="HandMarker" type="Marker2D" parent="." unique_id=748062782]
 
 [node name="LifetimeTimer" type="Timer" parent="." unique_id=1373846380]
-wait_time = 5.0
+wait_time = 2.0
 one_shot = true

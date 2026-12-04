@@ -70,6 +70,7 @@ texture = ExtResource("1_4rb72")
 shape = SubResource("CapsuleShape2D_2bag8")
 
 [node name="PlayerDetectionArea" type="Area2D" parent="." unique_id=1372208237]
+visible = false
 z_index = -11
 collision_mask = 3
 
@@ -99,6 +100,10 @@ offset = Vector2(-4, -1)
 position = Vector2(6.835366, 5.421152)
 rotation = 0.7853982
 scale = Vector2(0.75, 0.75)
+
+[node name="LineDrawer" type="Node2D" parent="GunNode" unique_id=567728557]
+z_index = -1
+position = Vector2(11.5, 8)
 
 [node name="ShootCooldown" type="Timer" parent="." unique_id=1868747971]
 wait_time = 3.0

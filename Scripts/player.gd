@@ -6,12 +6,14 @@ extends CharacterBody2D
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
 @onready var line_drawer: Node2D = $LineDrawer
 @onready var screen : ColorRect = $"../ScreenWipe/ColorRect"
+@onready var coins_ui : CanvasLayer = $"../CoinsUi"
+@onready var coins_ui_label : Label = $"../CoinsUi/HBoxContainer/Label"
 @onready var empty_hearts : HBoxContainer = $"../HealthBar/EmptyHearts"
 @onready var full_hearts : HBoxContainer = $"../HealthBar/FullHearts"
 @onready var level_name : CanvasLayer = $"../LevelName"
 @onready var immunity_timer : Timer = $ImmunityTimer
 
-@export var move_speed : float = 120
+@export var move_speed : float = 160
 @export var air_move_speed : float = 20
 @export var acceleration : float = 50
 @export var braking : float = 15
@@ -27,6 +29,7 @@ const coin_scene = preload("res://Scenes/coin.tscn")
 var move_input : float
 var targets : Array[TargetData] = []
 var shot_coins : Array[CharacterBody2D] = []
+var max_coins : int = 3
 var current_target : Node2D = null
 var current_level : Area2D = null
 var holding_coin : bool = false
@@ -48,8 +51,9 @@ var _time := 0.0
 @export var unlocked_push : bool = false
 @export var unlocked_coins : bool = false
 
-
 func _ready() -> void:
+	if unlocked_coins:
+		coins_ui.visible = true
 	line_drawer.draw.connect(_draw_lines)
 	immunity_timer.timeout.connect(_on_immunity_ends)
 
@@ -327,14 +331,17 @@ func _colliding_with_wall(test_velocity: Vector2, delta: float, target: Characte
 func _shoot_coin():
 	# spawn coin
 	var coin = coin_scene.instantiate()
-	if (shot_coins.size() < 3):
+	if (shot_coins.size() < max_coins):
 		shot_coins.append(coin)
+		var coins_left := max_coins - shot_coins.size()
+		coins_ui_label.text = "x" + str(coins_left)
 	else:
-		var coin_to_remove = shot_coins.pop_at(0)
-		if (current_target == coin_to_remove):
-			holding_coin = false
-		coin_to_remove.queue_free()
-		shot_coins.append(coin)
+		return
+		#var coin_to_remove = shot_coins.pop_at(0)
+		#if (current_target == coin_to_remove):
+			#holding_coin = false
+		#coin_to_remove.queue_free()
+		#shot_coins.append(coin)
 	coin.global_position = hand.global_position
 	_launch_coin_from_spawn(coin)
 	get_tree().current_scene.add_child(coin)
@@ -466,6 +473,11 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		unlocked_push = true
 		var parent = area.get_parent()
 		parent.queue_free()
+	elif area.is_in_group("BagOCoins"):
+		unlocked_coins = true
+		coins_ui.visible = true
+		var parent = area.get_parent()
+		parent.queue_free()
 
 func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 	if area.is_in_group("Level"):
@@ -494,10 +506,12 @@ func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 		no_power = false
 
 func clear_coins():
+	coins_ui_label.text = "x" + str(max_coins)
 	for coin in shot_coins:
 		if (current_target == coin):
 			holding_coin = false
 		coin.queue_free()
+	shot_coins = []
 
 func _jump_started():
 	jump_started = true

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ckod0ak8n2hs1"]
+
+[ext_resource type="Script" uid="uid://dtline8x0jijs" path="res://Scripts/orange_vial.gd" id="1_r06mf"]
+[ext_resource type="Texture2D" uid="uid://dlcpksl8q4gm7" path="res://Sprites/Custom/test/bag_o_coins.png" id="2_r06mf"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2jhku"]
+radius = 3.0
+height = 6.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xj38m"]
+radius = 3.0
+height = 6.0
+
+[node name="BagOCoins" type="CharacterBody2D" unique_id=690663398]
+z_index = -1
+scale = Vector2(2, 2)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_r06mf")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1342375181]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_r06mf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2069052012]
+shape = SubResource("CapsuleShape2D_2jhku")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=863595999 groups=["BagOCoins"]]
+position = Vector2(14, 0)
+
+[node name="Hitbox" type="CollisionShape2D" parent="DetectionArea" unique_id=31724671]
+position = Vector2(-14, 0)
+shape = SubResource("CapsuleShape2D_xj38m")

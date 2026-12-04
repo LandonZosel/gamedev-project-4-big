@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var turn_speed : float = 0.1
+@export var facing_left : bool = false
 
 @onready var body_sprite : Sprite2D = $Body
 @onready var hitbox : CollisionShape2D = $Hitbox
@@ -8,17 +8,30 @@ extends CharacterBody2D
 @onready var shoot_cooldown : Timer = $ShootCooldown
 @onready var aim_time : Timer = $AimTime
 @onready var gun : Node2D = $"GunNode/Gun"
+@onready var line_drawer: Node2D = $"GunNode/LineDrawer"
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
 @onready var door : StaticBody2D = $"../../Door"
 
 const State = Enums.State
 
+var turn_speed : float = 0.1
 var target : CharacterBody2D = null
 var aiming : bool = false
 var cooldown : bool = false
 var dying : bool = false
 
 func _ready():
+	if facing_left:
+		body_sprite.flip_h = true
+		gun_node.position = Vector2(-4, 1)
+		gun_node.scale = Vector2(-1, 1)
+		gun_node.rotation += deg_to_rad(90)
+	else:
+		body_sprite.flip_h = false
+		gun_node.position = Vector2(4, 1)
+		gun_node.scale = Vector2(1, 1)
+	
+	line_drawer.draw.connect(_draw_aim_lines)
 	aim_time.timeout.connect(_finish_aim)
 	shoot_cooldown.timeout.connect(_finish_cooldown)
 
@@ -39,7 +52,8 @@ func _process(_delta: float) -> void:
 			gun_node.scale = Vector2(1, 1)
 			gun_node.rotation += deg_to_rad(315)
 		
-		
+	
+	line_drawer.queue_redraw()
 	_manage_animation()
 
 func _physics_process(delta: float) -> void:
@@ -79,31 +93,23 @@ func _finish_cooldown():
 
 func _manage_animation():
 	anim_player.play("idle")
-	#if dying:
-		#anim_player.play("idle")
-	#if has_sword:
-		#if attacking:
-			#anim_player.play("attack")
-		#elif is_on_floor():
-			#if velocity.x != 0:
-				#anim_player.play("run")
-			#else:
-				#anim_player.play("idle")
-	#else:
-		#if is_on_floor():
-			#if velocity.x != 0:
-				#anim_player.play("run_no_sword")
-			#else:
-				#anim_player.play("idle_no_sword")
 
 func kill_enemy():
 	#play animation
 	aim_time.stop()
 	shoot_cooldown.stop()
+	aiming = false
 	dying = true
 	hitbox.set_deferred("disabled", true)
 	#check open door
 	door.check_open_door()
+
+func _draw_aim_lines() -> void:
+	if aiming && target:
+		var start = line_drawer.to_local(line_drawer.global_position)
+		var end = line_drawer.to_local(target.global_position)
+		var color = Color(1.0, 0.0, 0.0, 0.2)
+		line_drawer.draw_line(start, end, color, 1.5)
 
 func _on_player_detection_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
@@ -120,5 +126,5 @@ func _on_damage_detection_area_area_entered(area: Area2D) -> void:
 			if (body is CharacterBody2D):
 				if area.is_in_group("Coin") && body.velocity.length() > 300:
 					kill_enemy()
-				elif area.is_in_group("Sword") && (body.current_state == State.Moving || body.current_state == State.Holding):
+				elif area.is_in_group("Sword") && (body.velocity.length() > 300 || body.current_state == State.Holding):
 					kill_enemy()

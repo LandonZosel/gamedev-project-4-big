@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cmfgfix8f0s3a"]
+
+[ext_resource type="Texture2D" uid="uid://dlcpksl8q4gm7" path="res://Sprites/Custom/test/bag_o_coins.png" id="1_t1v4l"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cwurv"]
+font_size = 32
+
+[node name="CoinsUi" type="CanvasLayer" unique_id=1413829077]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1104723041]
+offset_top = 48.0
+offset_right = 62.0
+offset_bottom = 88.0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=171849452]
+layout_mode = 2
+texture = ExtResource("1_t1v4l")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=609234840]
+layout_mode = 2
+text = "x3"
+label_settings = SubResource("LabelSettings_cwurv")

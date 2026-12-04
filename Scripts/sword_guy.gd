@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var turn_speed : float = 0.1
+@export var facing_left : bool = false
 
 @onready var body_sprite : Sprite2D = $Body
 @onready var hitbox : CollisionShape2D = $Hitbox
@@ -13,10 +13,19 @@ extends CharacterBody2D
 
 const State = Enums.State
 
+var turn_speed : float = 0.1
 var target : CharacterBody2D = null
 var attacking : bool = false
 var has_sword : bool = true
 var dying : bool = false
+
+func _ready():
+	if facing_left:
+		body_sprite.flip_h = true
+		sword_node.scale = Vector2(-1, 1)
+	else:
+		body_sprite.flip_h = false
+		sword_node.scale = Vector2(1, 1)
 
 func _process(_delta: float) -> void:
 	# flip sprite to face movement direction
@@ -130,5 +139,8 @@ func _on_damage_detection_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("CanDamageEnemy"):
 		if !dying:
 			var body = area.get_parent()
-			if (body is CharacterBody2D) && (body.current_state == State.Moving || body.current_state == State.Holding):
-				kill_enemy()
+			if (body is CharacterBody2D):
+				if area.is_in_group("Coin") && body.velocity.length() > 300:
+					kill_enemy()
+				elif area.is_in_group("Sword") && (body.velocity.length() > 100 || body.current_state == State.Holding):
+					kill_enemy()

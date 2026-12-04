@@ -263,6 +263,7 @@ position = Vector2(0, 1)
 rotation = -2.3561945
 
 [node name="PlayerDetectionArea" type="Area2D" parent="." unique_id=188503038]
+visible = false
 z_index = -11
 collision_mask = 3
 
