@@ -10,7 +10,7 @@ height = 34.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_6wdhb"]
 radius = 250.0
 
-[node name="Sword" type="CharacterBody2D" unique_id=1106392730]
+[node name="Sword" type="CharacterBody2D" unique_id=1106392730 groups=["Sword"]]
 z_index = 99
 z_as_relative = false
 collision_layer = 4
@@ -35,7 +35,7 @@ position = Vector2(14, 0)
 [node name="Area" type="CollisionShape2D" parent="MetalDetectionArea" unique_id=633313184]
 shape = SubResource("CircleShape2D_6wdhb")
 
-[node name="DetectionArea" type="Area2D" parent="." unique_id=1973692872 groups=["CanDamage", "CanPressButtons"]]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1973692872 groups=["CanDamage", "CanPressButtons", "Sword"]]
 position = Vector2(14, 0)
 
 [node name="Hitbox" type="CollisionShape2D" parent="DetectionArea" unique_id=1493333673]

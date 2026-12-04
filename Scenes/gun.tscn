@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dhuq81chr2csn"]
+
+[ext_resource type="Texture2D" uid="uid://cib0swcfr6he4" path="res://Sprites/Custom/gun_guy/gun/gun.png" id="1_bsipy"]
+[ext_resource type="Script" uid="uid://5r8ibsihbnow" path="res://Scripts/gun.gd" id="1_ftlo2"]
+[ext_resource type="Texture2D" uid="uid://cllk4xvbix260" path="res://Sprites/Custom/gun_guy/shoot/shoot5.png" id="2_ftlo2"]
+[ext_resource type="Texture2D" uid="uid://cc04moo3v0utl" path="res://Sprites/Custom/gun_guy/shoot/shoot0.png" id="3_xlq0n"]
+[ext_resource type="Texture2D" uid="uid://cnlllnrhnhy1f" path="res://Sprites/Custom/gun_guy/shoot/shoot1.png" id="4_ae81u"]
+[ext_resource type="Texture2D" uid="uid://db55vlaxu6sfy" path="res://Sprites/Custom/gun_guy/shoot/shoot2.png" id="5_h2uwv"]
+[ext_resource type="Texture2D" uid="uid://b220xnop3ywes" path="res://Sprites/Custom/gun_guy/shoot/shoot3.png" id="6_dhky3"]
+[ext_resource type="Texture2D" uid="uid://cx2sd8mr10u54" path="res://Sprites/Custom/gun_guy/shoot/shoot4.png" id="7_ypay4"]
+
+[sub_resource type="Animation" id="Animation_c6jym"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shoot:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_ftlo2")]
+}
+
+[sub_resource type="Animation" id="Animation_323k8"]
+resource_name = "shoot"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shoot:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_xlq0n"), ExtResource("4_ae81u"), ExtResource("5_h2uwv"), ExtResource("6_dhky3"), ExtResource("7_ypay4"), ExtResource("2_ftlo2")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ev2qy"]
+_data = {
+&"RESET": SubResource("Animation_c6jym"),
+&"shoot": SubResource("Animation_323k8")
+}
+
+[node name="Gun" type="Node2D" unique_id=121776419]
+script = ExtResource("1_ftlo2")
+
+[node name="Gun" type="Sprite2D" parent="." unique_id=1202655352]
+texture = ExtResource("1_bsipy")
+
+[node name="Shoot" type="Sprite2D" parent="." unique_id=1365843687]
+position = Vector2(8, -2)
+texture = ExtResource("2_ftlo2")
+
+[node name="BulletSpawnPoint" type="Marker2D" parent="." unique_id=77058649]
+position = Vector2(8, -2)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1146162516]
+libraries/ = SubResource("AnimationLibrary_ev2qy")

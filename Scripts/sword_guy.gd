@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-@export var enemy_scene: PackedScene
 @export var turn_speed : float = 0.1
 
 @onready var body_sprite : Sprite2D = $Body

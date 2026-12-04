@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://b4qn2ve8ad4q6" path="res://Sprites/Clouds 8/4.png" id="20_fkdbe"]
 [ext_resource type="Texture2D" uid="uid://cm2bi8no4nqc6" path="res://Sprites/Clouds 8/5.png" id="21_81klo"]
 [ext_resource type="Texture2D" uid="uid://d3nw8lqre31ak" path="res://Sprites/Clouds 8/6.png" id="22_tgy6u"]
+[ext_resource type="PackedScene" uid="uid://mi8plusq0vnx" path="res://Scenes/gun_guy.tscn" id="26_fkdbe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
 size = Vector2(672, 368)
@@ -722,6 +723,7 @@ shape = SubResource("RectangleShape2D_cwurv")
 [node name="Borders" type="Node2D" parent="2-4" unique_id=1415683205]
 
 [node name="2-5" type="Node2D" parent="." unique_id=1796183381]
+visible = false
 position = Vector2(3360, -2936)
 
 [node name="LevelArea" type="Area2D" parent="2-5" unique_id=1179273191 groups=["Level"]]
@@ -767,6 +769,7 @@ shape = SubResource("RectangleShape2D_8m3t6")
 position = Vector2(768, -144)
 
 [node name="2-6" type="Node2D" parent="." unique_id=1733999059]
+visible = false
 position = Vector2(2208, -2936)
 
 [node name="LevelArea" type="Area2D" parent="2-6" unique_id=1484475911 groups=["Level"]]
@@ -795,6 +798,7 @@ position = Vector2(288, 173)
 position = Vector2(2208, -3368)
 
 [node name="LevelArea" type="Area2D" parent="2-7" unique_id=888835561 groups=["Level"]]
+visible = false
 script = ExtResource("2_1l0tm")
 level_name = "2-7: Gun Guys"
 
@@ -804,11 +808,23 @@ shape = SubResource("RectangleShape2D_i6g32")
 [node name="Metal" type="Node2D" parent="2-7" unique_id=1872219622]
 
 [node name="RespawnPoint" type="Marker2D" parent="2-7" unique_id=289297835]
-position = Vector2(-192, 173)
+position = Vector2(-287, 173)
 
 [node name="Buttons" type="Node2D" parent="2-7" unique_id=102822500]
 
 [node name="Enemies" type="Node2D" parent="2-7" unique_id=1638070306]
+
+[node name="GunGuy" parent="2-7/Enemies" unique_id=927306732 instance=ExtResource("26_fkdbe")]
+position = Vector2(312, 59)
+
+[node name="GunGuy2" parent="2-7/Enemies" unique_id=2130933165 instance=ExtResource("26_fkdbe")]
+position = Vector2(312, -37)
+
+[node name="GunGuy3" parent="2-7/Enemies" unique_id=1515960033 instance=ExtResource("26_fkdbe")]
+position = Vector2(312, -133)
+
+[node name="Door" parent="2-7" unique_id=1971980323 instance=ExtResource("6_ldgsr")]
+position = Vector2(352, 144)
 
 [node name="Borders" type="Node2D" parent="2-7" unique_id=973117284]
 
@@ -862,7 +878,7 @@ position = Vector2(-288, 173)
 [node name="Borders" type="Node2D" parent="2-9" unique_id=1727766107]
 
 [node name="Player" parent="." unique_id=987815235 groups=["Block"] instance=ExtResource("7_1l0tm")]
-position = Vector2(2489, -2773)
+position = Vector2(1921, -3195.0002)
 unlocked_push = true
 unlocked_coins = true
 

@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://mi8plusq0vnx"]
+
+[ext_resource type="Texture2D" uid="uid://ytp3v0uuorun" path="res://Sprites/Custom/gun_guy/idle/idle0.png" id="1_4rb72"]
+[ext_resource type="Script" uid="uid://csjt3qvstkpcl" path="res://Scripts/gun_guy.gd" id="1_5mni7"]
+[ext_resource type="Texture2D" uid="uid://bjrmkt8kvbt6x" path="res://Sprites/Custom/gun_guy/idle/idle1.png" id="2_wwt4d"]
+[ext_resource type="Texture2D" uid="uid://dx6yr8evi8d8n" path="res://Sprites/Custom/gun_guy/idle/idle2.png" id="3_5netv"]
+[ext_resource type="Texture2D" uid="uid://tvd57i14feaw" path="res://Sprites/Custom/gun_guy/gun/gun_hand.png" id="4_5netv"]
+[ext_resource type="PackedScene" uid="uid://dhuq81chr2csn" path="res://Scenes/gun.tscn" id="5_5mni7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2bag8"]
+radius = 5.0
+height = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wtx00"]
+radius = 250.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d62tc"]
+radius = 5.0
+height = 18.0
+
+[sub_resource type="Animation" id="Animation_5mni7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_4rb72")]
+}
+
+[sub_resource type="Animation" id="Animation_gt76u"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_4rb72"), ExtResource("2_wwt4d"), ExtResource("3_5netv")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pl52x"]
+_data = {
+&"RESET": SubResource("Animation_5mni7"),
+&"idle": SubResource("Animation_gt76u")
+}
+
+[node name="GunGuy" type="CharacterBody2D" unique_id=927306732]
+scale = Vector2(1.5, 1.5)
+collision_layer = 16
+collision_mask = 9
+script = ExtResource("1_5mni7")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=1453206395]
+position = Vector2(0, -7)
+texture = ExtResource("1_4rb72")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1508265795]
+shape = SubResource("CapsuleShape2D_2bag8")
+
+[node name="PlayerDetectionArea" type="Area2D" parent="." unique_id=1372208237]
+z_index = -11
+collision_mask = 3
+
+[node name="Area" type="CollisionShape2D" parent="PlayerDetectionArea" unique_id=387739675]
+shape = SubResource("CircleShape2D_wtx00")
+
+[node name="DamageDetectionArea" type="Area2D" parent="." unique_id=409820558]
+z_index = -11
+collision_mask = 3
+
+[node name="Area" type="CollisionShape2D" parent="DamageDetectionArea" unique_id=208220805]
+shape = SubResource("CapsuleShape2D_d62tc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1682767283]
+libraries/ = SubResource("AnimationLibrary_pl52x")
+
+[node name="GunNode" type="Node2D" parent="." unique_id=917082813]
+position = Vector2(4, 1)
+rotation = -0.7853982
+
+[node name="ArmSprite" type="Sprite2D" parent="GunNode" unique_id=694485634]
+position = Vector2(7, 5)
+texture = ExtResource("4_5netv")
+offset = Vector2(-4, -1)
+
+[node name="Gun" parent="GunNode" unique_id=121776419 instance=ExtResource("5_5mni7")]
+position = Vector2(6.835366, 5.421152)
+rotation = 0.7853982
+scale = Vector2(0.75, 0.75)
+
+[node name="ShootCooldown" type="Timer" parent="." unique_id=1868747971]
+wait_time = 3.0
+one_shot = true
+
+[node name="AimTime" type="Timer" parent="." unique_id=2145165648]
+one_shot = true
+
+[connection signal="body_entered" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_entered"]
+[connection signal="body_exited" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_exited"]
+[connection signal="area_entered" from="DamageDetectionArea" to="." method="_on_damage_detection_area_area_entered"]

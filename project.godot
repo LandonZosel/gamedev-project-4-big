@@ -35,6 +35,8 @@ CanDamageEnemy=""
 Block=""
 MetalWall=""
 OrangeVial=""
+Coin=""
+Sword=""
 
 [input]
 

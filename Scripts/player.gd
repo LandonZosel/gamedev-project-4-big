@@ -87,10 +87,9 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	if !immune:
+		in_danger = in_danger.filter(func(obj): return is_instance_valid(obj))
+		
 		for dangerous_object in in_danger:
-			if dangerous_object == null:
-				in_danger.erase(dangerous_object)
-				continue
 			if dangerous_object.current_state == State.Enemy:
 				immune = true
 				start_hurt_player()

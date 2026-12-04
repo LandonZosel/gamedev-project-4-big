@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://6dtm3bey7xww"]
+
+[ext_resource type="Script" uid="uid://brqqnntmxe5cj" path="res://Scripts/bullet.gd" id="1_oduel"]
+[ext_resource type="Texture2D" uid="uid://gq1anh4nprvv" path="res://Sprites/Custom/gun_guy/gun/bullet.png" id="2_oduel"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oduel"]
+radius = 250.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ycag2"]
+radius = 2.0
+height = 4.0
+
+[node name="Bullet" type="CharacterBody2D" unique_id=1652433652 groups=["Coin"]]
+z_index = 2
+collision_layer = 4
+collision_mask = 41
+script = ExtResource("1_oduel")
+
+[node name="MetalDetectionArea" type="Area2D" parent="." unique_id=1704965790 groups=["Metal"]]
+
+[node name="Area" type="CollisionShape2D" parent="MetalDetectionArea" unique_id=1398301700]
+shape = SubResource("CircleShape2D_oduel")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1605893893]
+texture = ExtResource("2_oduel")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1646811425]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ycag2")
+
+[node name="ButtonDetectionArea" type="Area2D" parent="." unique_id=109922640 groups=["CanDamage", "CanPressButtons", "Coin"]]
+
+[node name="Hitbox" type="CollisionShape2D" parent="ButtonDetectionArea" unique_id=533208306]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ycag2")
+
+[node name="HandMarker" type="Marker2D" parent="." unique_id=748062782]
+
+[node name="LifetimeTimer" type="Timer" parent="." unique_id=1373846380]
+wait_time = 5.0
+one_shot = true
