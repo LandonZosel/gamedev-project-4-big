@@ -360,7 +360,7 @@ _data = {
 [node name="Player" type="CharacterBody2D" unique_id=987815235 groups=["Player"]]
 scale = Vector2(1.5, 1.5)
 collision_layer = 2
-collision_mask = 9
+collision_mask = 73
 script = ExtResource("1_gtvwj")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=1830310973]

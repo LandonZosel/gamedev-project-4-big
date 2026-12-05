@@ -6,6 +6,7 @@ extends StaticBody2D
 
 @export var transition_time : float = 1
 @export var sideways : bool = false
+@export var move_otherway : bool = false
 
 var spawn_position : Vector2
 var open : bool = false
@@ -37,9 +38,11 @@ func set_open():
 	var tween := create_tween()
 	if sideways:
 		if !open_offset:
-			open_offset = position.x+64
+			var polarity = -1 if move_otherway else 1
+			open_offset = position.x + (64*polarity)
 		tween.tween_property(self, "position:x", open_offset, transition_time)
 	else:
 		if !open_offset:
-			open_offset = position.y-64
+			var polarity = -1 if move_otherway else 1
+			open_offset = position.y - (64*polarity)
 		tween.tween_property(self, "position:y", open_offset, transition_time)

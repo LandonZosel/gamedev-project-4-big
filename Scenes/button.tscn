@@ -46,7 +46,6 @@ _data = {
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vs0ra"]
 radius = 6.0
-height = 24.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
 size = Vector2(26, 6)

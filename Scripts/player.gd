@@ -29,7 +29,7 @@ const coin_scene = preload("res://Scenes/coin.tscn")
 var move_input : float
 var targets : Array[TargetData] = []
 var shot_coins : Array[CharacterBody2D] = []
-var max_coins : int = 3
+var max_coins : int = 10
 var current_target : Node2D = null
 var current_level : Area2D = null
 var holding_coin : bool = false

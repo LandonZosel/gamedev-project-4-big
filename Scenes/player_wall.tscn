@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c0bdmfpw24osh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g0fix"]
+size = Vector2(96, 90)
+
+[node name="PlayerWall" type="StaticBody2D" unique_id=713257845]
+collision_layer = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1877956064]
+visible = false
+shape = SubResource("RectangleShape2D_g0fix")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1833837370]
+offset_left = -48.0
+offset_top = -40.0
+offset_right = 48.0
+offset_bottom = 40.0
+color = Color(1, 0.49803922, 0, 0.078431375)
+
+[node name="Area" type="Area2D" parent="." unique_id=363410289 groups=["PlayerWall"]]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=1089461802]
+shape = SubResource("RectangleShape2D_g0fix")

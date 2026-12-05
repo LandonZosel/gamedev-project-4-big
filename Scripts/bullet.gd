@@ -3,7 +3,7 @@ extends CharacterBody2D
 @onready var lifetime_timer : Timer = $LifetimeTimer
 @onready var detection_area : Area2D = $ButtonDetectionArea
 
-@export var turn_speed : float = 0.5
+@export var turn_speed : float = 20
 @export var braking : float = 10
 
 const State = Enums.State
@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
 		if not is_on_floor():
 			# Add the gravity.
 			velocity.y += 980 * delta
-			rotate(turn_speed)
+			rotate(turn_speed * delta)
 		else:
 			# On floor, set flat and apply friction
 			if (global_rotation != 0):

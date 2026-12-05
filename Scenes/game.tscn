@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://ckod0ak8n2hs1" path="res://Scenes/bag_o_coins.tscn" id="15_81klo"]
 [ext_resource type="PackedScene" uid="uid://5vtfn6t8u7wm" path="res://Scenes/orange_vial.tscn" id="15_nb51f"]
 [ext_resource type="Script" uid="uid://gpvpa0e30uf8" path="res://Scripts/rain.gd" id="16_22asu"]
+[ext_resource type="PackedScene" uid="uid://c0bdmfpw24osh" path="res://Scenes/player_wall.tscn" id="16_cwurv"]
 [ext_resource type="Texture2D" uid="uid://disjutuxgvbje" path="res://Sprites/Custom/test/rain.png" id="17_ewbju"]
 [ext_resource type="Texture2D" uid="uid://dunrrf1hf26nt" path="res://Sprites/Clouds 3/1.png" id="17_mg4q0"]
 [ext_resource type="Texture2D" uid="uid://cjg21qepv5rqu" path="res://Sprites/Clouds 3/2.png" id="18_mg4q0"]
@@ -79,6 +80,12 @@ size = Vector2(1341, 9)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ese38"]
 size = Vector2(317, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oeip8"]
+size = Vector2(383, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xe308"]
+size = Vector2(752, 800)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fkdbe"]
 particle_flag_disable_z = true
@@ -944,7 +951,6 @@ position = Vector2(768, 144)
 position = Vector2(4512, -3368)
 
 [node name="LevelArea" type="Area2D" parent="2-9" unique_id=1843222887 groups=["Level"]]
-visible = false
 script = ExtResource("2_1l0tm")
 level_name = "2-9: Bag O' Coins"
 
@@ -965,9 +971,10 @@ rotation = -1.5707964
 [node name="Enemies" type="Node2D" parent="2-9" unique_id=1318825896]
 
 [node name="Door" parent="2-9" unique_id=1101459587 instance=ExtResource("6_ldgsr")]
-position = Vector2(200, -216)
-rotation = 1.5707964
+position = Vector2(296, -200)
+rotation = -1.5707964
 sideways = true
+move_otherway = true
 
 [node name="Borders" type="Node2D" parent="2-9" unique_id=1727766107]
 
@@ -979,8 +986,167 @@ item = NodePath("../BagOCoins")
 position = Vector2(-1, 114)
 scale = Vector2(1.75, 1.75)
 
+[node name="3-1" type="Node2D" parent="." unique_id=637794762]
+position = Vector2(4512, -3800)
+
+[node name="LevelArea" type="Area2D" parent="3-1" unique_id=649266280 groups=["Level"]]
+script = ExtResource("2_1l0tm")
+level_name = "2-9: Bag O' Coins"
+
+[node name="AreaShape" type="CollisionShape2D" parent="3-1/LevelArea" unique_id=91812627]
+shape = SubResource("RectangleShape2D_i6g32")
+
+[node name="Metal" type="Node2D" parent="3-1" unique_id=384651111]
+
+[node name="RespawnPoint" type="Marker2D" parent="3-1" unique_id=1293834932]
+position = Vector2(289, 166)
+
+[node name="Buttons" type="Node2D" parent="3-1" unique_id=1387820861]
+
+[node name="Spikes" type="Node2D" parent="3-1" unique_id=765039885]
+
+[node name="SpikeArea" type="Area2D" parent="3-1/Spikes" unique_id=1713593256 groups=["Spikes"]]
+position = Vector2(1, 193)
+
+[node name="Shape" type="CollisionShape2D" parent="3-1/Spikes/SpikeArea" unique_id=512928688]
+position = Vector2(-0.5, 2.5)
+shape = SubResource("RectangleShape2D_oeip8")
+
+[node name="Enemies" type="Node2D" parent="3-1" unique_id=1761033640]
+
+[node name="Door" parent="3-1" unique_id=1026100460 instance=ExtResource("6_ldgsr")]
+position = Vector2(-352, 144)
+
+[node name="Borders" type="Node2D" parent="3-1" unique_id=959729185]
+
+[node name="3-2" type="Node2D" parent="." unique_id=1414298577]
+position = Vector2(3744, -3800)
+
+[node name="LevelArea" type="Area2D" parent="3-2" unique_id=1340620109 groups=["Level"]]
+script = ExtResource("2_1l0tm")
+level_name = "2-9: Bag O' Coins"
+
+[node name="AreaShape" type="CollisionShape2D" parent="3-2/LevelArea" unique_id=342739883]
+shape = SubResource("RectangleShape2D_i6g32")
+
+[node name="Metal" type="Node2D" parent="3-2" unique_id=911961462]
+
+[node name="RespawnPoint" type="Marker2D" parent="3-2" unique_id=283648770]
+position = Vector2(289, 166)
+
+[node name="Buttons" type="Node2D" parent="3-2" unique_id=211366328]
+
+[node name="Spikes" type="Node2D" parent="3-2" unique_id=119609168]
+
+[node name="SpikeArea" type="Area2D" parent="3-2/Spikes" unique_id=1159059905 groups=["Spikes"]]
+position = Vector2(1, 193)
+
+[node name="Shape" type="CollisionShape2D" parent="3-2/Spikes/SpikeArea" unique_id=1077081062]
+position = Vector2(-0.5, 2.5)
+shape = SubResource("RectangleShape2D_oeip8")
+
+[node name="Enemies" type="Node2D" parent="3-2" unique_id=499544390]
+
+[node name="Door" parent="3-2" unique_id=1446119223 instance=ExtResource("6_ldgsr")]
+position = Vector2(-352, 144)
+
+[node name="Borders" type="Node2D" parent="3-2" unique_id=1361219017]
+
+[node name="3-3" type="Node2D" parent="." unique_id=646512365]
+position = Vector2(2976, -3800)
+
+[node name="LevelArea" type="Area2D" parent="3-3" unique_id=1679274057 groups=["Level"]]
+visible = false
+script = ExtResource("2_1l0tm")
+level_name = "3-3: A Game Of Momentum"
+
+[node name="AreaShape" type="CollisionShape2D" parent="3-3/LevelArea" unique_id=667394789]
+shape = SubResource("RectangleShape2D_i6g32")
+
+[node name="Metal" type="Node2D" parent="3-3" unique_id=1990028457]
+
+[node name="RespawnPoint" type="Marker2D" parent="3-3" unique_id=715058147]
+position = Vector2(289, 166)
+
+[node name="Buttons" type="Node2D" parent="3-3" unique_id=1984857030]
+
+[node name="Button" parent="3-3/Buttons" unique_id=1414410796 instance=ExtResource("5_i6g32")]
+position = Vector2(-320, 176)
+
+[node name="Spikes" type="Node2D" parent="3-3" unique_id=1578262616]
+
+[node name="SpikeArea" type="Area2D" parent="3-3/Spikes" unique_id=1767888395 groups=["Spikes"]]
+position = Vector2(1, 193)
+
+[node name="Shape" type="CollisionShape2D" parent="3-3/Spikes/SpikeArea" unique_id=124153621]
+position = Vector2(-0.5, 2.5)
+shape = SubResource("RectangleShape2D_oeip8")
+
+[node name="Enemies" type="Node2D" parent="3-3" unique_id=999958481]
+
+[node name="Door" parent="3-3" unique_id=1285361263 instance=ExtResource("6_ldgsr")]
+position = Vector2(-352, -144)
+
+[node name="Borders" type="Node2D" parent="3-3" unique_id=1957734958]
+
+[node name="3-4" type="Node2D" parent="." unique_id=415171834]
+visible = false
+position = Vector2(2208, -4016)
+
+[node name="LevelArea" type="Area2D" parent="3-4" unique_id=1114075782 groups=["Level"]]
+visible = false
+script = ExtResource("2_1l0tm")
+level_name = "3-4: Pachinko!"
+
+[node name="AreaShape" type="CollisionShape2D" parent="3-4/LevelArea" unique_id=1518340059]
+shape = SubResource("RectangleShape2D_xe308")
+
+[node name="Metal" type="Node2D" parent="3-4" unique_id=1870308517]
+
+[node name="Lantern" parent="3-4/Metal" unique_id=1508458522 instance=ExtResource("4_3dryh")]
+position = Vector2(288, -86)
+
+[node name="Lantern2" parent="3-4/Metal" unique_id=1098364490 instance=ExtResource("4_3dryh")]
+position = Vector2(192, 58)
+
+[node name="Lantern3" parent="3-4/Metal" unique_id=116904886 instance=ExtResource("4_3dryh")]
+position = Vector2(288, 202)
+
+[node name="RespawnPoint" type="Marker2D" parent="3-4" unique_id=66889814]
+position = Vector2(297, 93)
+
+[node name="Buttons" type="Node2D" parent="3-4" unique_id=1323309528]
+
+[node name="Button" parent="3-4/Buttons" unique_id=1125543369 instance=ExtResource("5_i6g32")]
+position = Vector2(0, 392)
+
+[node name="Button2" parent="3-4/Buttons" unique_id=1850546919 instance=ExtResource("5_i6g32")]
+position = Vector2(-256, 392)
+
+[node name="Button3" parent="3-4/Buttons" unique_id=1444519590 instance=ExtResource("5_i6g32")]
+position = Vector2(-192, 392)
+
+[node name="Button4" parent="3-4/Buttons" unique_id=1720632721 instance=ExtResource("5_i6g32")]
+position = Vector2(-128, 392)
+
+[node name="Button5" parent="3-4/Buttons" unique_id=405694888 instance=ExtResource("5_i6g32")]
+position = Vector2(-64, 392)
+
+[node name="Enemies" type="Node2D" parent="3-4" unique_id=13245289]
+
+[node name="Door" parent="3-4" unique_id=1234343496 instance=ExtResource("6_ldgsr")]
+position = Vector2(352, -72)
+
+[node name="Borders" type="Node2D" parent="3-4" unique_id=582195215]
+
+[node name="PlayerWall" parent="3-4/Borders" unique_id=713257845 instance=ExtResource("16_cwurv")]
+position = Vector2(32, -216)
+scale = Vector2(0.333, 4.6)
+
 [node name="Player" parent="." unique_id=987815235 groups=["Block"] instance=ExtResource("7_1l0tm")]
-position = Vector2(-129, 148.99976)
+position = Vector2(2813, -3924)
+unlocked_push = true
+unlocked_coins = true
 
 [node name="ScreenWipe" parent="." unique_id=241428321 instance=ExtResource("7_v158k")]
 layer = 99

@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @onready var detection_area : Area2D = $DetectionArea
 
-@export var turn_speed : float = 0.1
+@export var turn_speed : float = 4
 @export var braking : float = 10.0
 @export var tip_speed : float = 10.0
 
@@ -15,11 +15,6 @@ var floored : bool = false
 func _process(_delta: float) -> void:
 	if current_state == State.Moving:
 		rotation = Vector2.RIGHT.angle_to(velocity)
-	#elif current_state == State.Anchoring:
-		#var target_angle := 0.0
-		#if abs(rotation) > PI / 2.0:
-			#target_angle = PI if rotation >= 0.0 else -PI
-		#rotation = target_angle
 	elif current_state == State.Holding:
 		look_at(get_global_mouse_position())
 
@@ -30,9 +25,9 @@ func _physics_process(delta: float) -> void:
 			# Add gravity and spin in the air
 			velocity.y += 980.0 * delta
 			if velocity.x < 0:
-				rotate(-turn_speed)
+				rotate(-turn_speed * delta)
 			elif velocity.x > 0:
-				rotate(turn_speed)
+				rotate(turn_speed * delta)
 		else:
 			floored = true
 			velocity.y += 980.0 * delta

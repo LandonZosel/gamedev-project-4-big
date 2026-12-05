@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 		if not is_on_floor():
 			# Add the gravity.
 			velocity.y += 980 * delta
-			rotate(turn_speed)
+			rotate(turn_speed * delta)
 		else:
 			# On floor, set flat and apply friction
 			if (global_rotation != 0):
