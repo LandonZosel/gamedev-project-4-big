@@ -9,8 +9,10 @@ extends CharacterBody2D
 @onready var aim_time : Timer = $AimTime
 @onready var action_time : Timer = $ActionTime
 @onready var action_cooldown : Timer = $ActionCooldown
+@onready var evade_time : Timer = $EvadeTime
+@onready var reaction_time : Timer = $ReactionTime
 @onready var hitbox : CollisionShape2D = $Hitbox
-#@onready var door : StaticBody2D = $"../../Door"
+@onready var door : StaticBody2D = get_node_or_null("../../Door")
 
 @export var move_speed : float = 120
 @export var air_move_speed : float = 20
@@ -20,6 +22,7 @@ extends CharacterBody2D
 @export var action_force : float = 1500
 @export var shoot_speed : float = 300
 @export var gravity : float = 980
+@export var facing_left : bool = false
 
 const DoppelAction = Enums.DoppelAction
 const Action = Enums.Action
@@ -54,11 +57,20 @@ var aiming : bool = false
 var cooldown : bool = false
 
 func _ready() -> void:
+	if facing_left:
+		body_sprite.flip_h = true
+		arm.position.x = -4
+		arm.rotation = deg_to_rad(90)
+	else:
+		body_sprite.flip_h = false
+		arm.position.x = 4
 	line_drawer.draw.connect(_draw_lines)
 	immunity_timer.timeout.connect(_on_immunity_ends)
 	aim_time.timeout.connect(_finish_aim)
 	action_time.timeout.connect(_start_cooldown)
 	action_cooldown.timeout.connect(_reset_action)
+	evade_time.timeout.connect(_evade_flip)
+	reaction_time.timeout.connect(_start_cooldown)
 
 func _process(delta):
 	# flip sprite to face movement direction
@@ -77,9 +89,6 @@ func _process(delta):
 		else:
 			var target_angle = global_position.direction_to(player.global_position).angle() + deg_to_rad(315)
 			arm.rotation = rotate_toward(arm.rotation, target_angle, 5 * delta)
-			#arm.rotate(player.global_position) #TODO set to face target
-			#arm.look_at(player.global_position)
-	#arm.rotation += deg_to_rad(315)
 	
 	_time += delta * 4
 	line_drawer.queue_redraw()
@@ -89,7 +98,7 @@ func _physics_process(delta: float) -> void:
 	if dying:
 		position.y += 1
 		rotate(turn_speed*delta)
-		if position.y > 300:
+		if position.y > 1200:
 			queue_free()
 		return
 	
@@ -103,15 +112,29 @@ func _physics_process(delta: float) -> void:
 				break
 	
 	if player:
-		# decide doppelganger current action
 		if doppel_action == DoppelAction.Idle && !cooldown:
+			if pulling:
+				if current_target is CharacterBody2D:
+					if holding_coin:
+						holding_coin = false
+						current_target.hitbox.set_deferred("disabled", false)
+						_launch_bullet_from_spawn(current_target)
+					current_target.set_state(State.None, Alignment.Enemy)
+				else:
+					holding_coin = false
+			if pushing:
+				if current_target is CharacterBody2D:
+					if !holding_coin:
+						current_target.set_state(State.None, Alignment.Enemy)
+			
+			# decide doppelganger current action
 			current_target = null
 			var fast_target = null
 			# need new action
 			# look for fast moving metal
 			for tar in targets:
 				var target = tar.target
-				if target.is_in_group("Metal") && target is CharacterBody2D:
+				if target is CharacterBody2D:
 					if target.velocity.length() > 300:
 						fast_target = target
 						break
@@ -125,12 +148,12 @@ func _physics_process(delta: float) -> void:
 				else:
 					# dodge it
 					doppel_action = DoppelAction.Evade
-			elif global_position.distance_to(player.global_position) > 300:
+			elif global_position.distance_to(player.global_position) > 250:
 				# player far away, move towards
 				doppel_action = DoppelAction.Move
 			else:
 				# attack / random move time
-				if randf() < 0.5:
+				if randf() < 0.75:
 					var grab_that = null
 					# grab something or shoot bullet
 					for tar in targets:
@@ -141,10 +164,12 @@ func _physics_process(delta: float) -> void:
 					
 					if grab_that:
 						# grab it and shoot it
+						print("oo we should grab that")
 						doppel_action = DoppelAction.Pull
 						current_target = grab_that
 					else:
 						# nothing around, shoot a bullet
+						print("nothin around, spawn bullet")
 						doppel_action = DoppelAction.Shoot
 				else:
 					# move around
@@ -177,26 +202,61 @@ func _physics_process(delta: float) -> void:
 					# jump up and pull on lanterns
 					print("evade")
 					current_target = _get_best_target()
+					evade_time.start()
 					pulling = true
 				DoppelAction.Shoot:
 					# spawn a bullet, grab it, and push it towards player
 					print("shoot")
 					shooting = true
 		
-		
-		
-		#if Input.is_action_just_released("Pull"):
-			#if current_target is CharacterBody2D:
-				#if holding_coin:
-					#holding_coin = false
-					#_launch_bullet_from_spawn(current_target)
-				#current_target.set_state(State.None)
-			#else:
-				#holding_coin = false
-		#if Input.is_action_just_released("Push"):
-			#if current_target is CharacterBody2D:
-				#if !holding_coin:
-					#current_target.set_state(State.None)
+		if doppel_action != DoppelAction.Push && doppel_action != DoppelAction.Evade:
+			var fast_target = null
+			# need new action
+			# look for fast moving metal
+			for tar in targets:
+				var target = tar.target
+				if target is CharacterBody2D:
+					if target.velocity.length() > 300 && target.current_alignment == Alignment.Player:
+						fast_target = target
+						break
+			if fast_target:
+				if pulling:
+					if current_target is CharacterBody2D:
+						if holding_coin:
+							holding_coin = false
+							current_target.hitbox.set_deferred("disabled", false)
+							_launch_bullet_from_spawn(current_target)
+						current_target.set_state(State.None, Alignment.Enemy)
+					else:
+						holding_coin = false
+				if pushing:
+					if current_target is CharacterBody2D:
+						if !holding_coin:
+							current_target.set_state(State.None, Alignment.Enemy)
+				
+				if fast_target.global_position.y < global_position.y:
+					# push it away
+					print("fast! I should push")
+					pulling = false
+					start_pulling = false
+					start_pushing = false
+					pushing = true
+					doppel_action = DoppelAction.Push
+					current_target = fast_target
+				else:
+					# dodge it
+					print("fast! I should dodge")
+					pushing = false
+					start_pushing = false
+					start_pulling = false
+					pulling = true
+					doppel_action = DoppelAction.Evade
+					current_target = _get_best_target()
+				
+				action_time.stop()
+				aim_time.stop()
+				aiming = false
+				reaction_time.start()
 		
 		# set priority
 		if pulling && !start_pulling:
@@ -210,6 +270,7 @@ func _physics_process(delta: float) -> void:
 			if current_target is CharacterBody2D:
 				if holding_coin:
 					holding_coin = false
+					current_target.hitbox.set_deferred("disabled", false)
 					_launch_bullet_from_hold(current_target)
 				current_target.set_state(State.Moving, Alignment.Enemy)
 			else:
@@ -219,8 +280,11 @@ func _physics_process(delta: float) -> void:
 		var allow_movement = false
 		var anchoring = false
 		
-		if doppel_action == DoppelAction.Move:
+		if doppel_action == DoppelAction.Move && global_position.distance_to(player.global_position) > 200:
 			move_input = sign(player.global_position.x - global_position.x)
+		elif doppel_action == DoppelAction.Move:
+			reaction_time.stop()
+			_start_cooldown()
 		else:
 			move_input = 0
 		
@@ -240,6 +304,7 @@ func _physics_process(delta: float) -> void:
 			elif distance < 5 && current_target is CharacterBody2D:
 				allow_movement = true
 				holding_coin = true
+				current_target.hitbox.set_deferred("disabled", true)
 				current_target.set_state(State.Holding, Alignment.Enemy)
 				current_target.set_hand(hand)
 				current_target.velocity = Vector2.ZERO
@@ -337,14 +402,23 @@ func _reset_action():
 
 func _start_cooldown():
 	cooldown = true
+	evade_time.stop()
 	if current_target && current_target is CharacterBody2D:
-		current_target.set_state(State.None, Alignment.None)
+		current_target.set_state(State.None, Alignment.Enemy)
 	pulling = false
 	pushing = false
 	start_pulling = false
 	start_pushing = false
 	doppel_action = DoppelAction.Idle
 	action_cooldown.start()
+
+func _evade_flip():
+	if pulling:
+		pulling = false
+		start_pulling = false
+	else:
+		pulling = true
+	evade_time.start()
 
 func _manage_animation():
 	if dying:
@@ -368,8 +442,8 @@ func _draw_lines() -> void:
 			var target = tar.target
 			if target == current_target:
 				var start := line_drawer.to_local(global_position)
-				var end := line_drawer.to_local(current_target.global_position)
-				var distance = global_position.distance_to(current_target.global_position)
+				var end := line_drawer.to_local(target.global_position)
+				var distance = global_position.distance_to(target.global_position)
 				var color
 				var transparency : float = 1 - ((distance-(tar.radius-20))/20)
 				transparency = clampf(transparency, 0.2, 0.5)
@@ -459,16 +533,20 @@ func start_kill_player():
 	dying = true
 	holding_coin = false
 	if current_target && current_target is CharacterBody2D:
+		current_target.hitbox.set_deferred("disabled", false)
 		current_target.set_state(State.None, Alignment.None)
 	
 	#play animation
 	aim_time.stop()
+	aiming = false
 	action_time.stop()
+	reaction_time.stop()
 	action_cooldown.stop()
 	dying = true
 	hitbox.set_deferred("disabled", true)
 	#check open door
-	#door.check_open_door()
+	if door:
+		door.check_open_door()
 
 func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Metal"):
@@ -484,7 +562,9 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		targets.append(target)
 	elif area.is_in_group("CanDamageEnemy"):
 		var parent = area.get_parent()
-		if parent:
+		if parent.velocity.length() > 300 && parent.current_alignment == Alignment.Player:
+			start_hurt_player()
+		elif parent:
 			in_danger.append(parent)
 
 func _on_detection_hitbox_area_exited(area: Area2D) -> void:

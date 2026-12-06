@@ -108,14 +108,15 @@ func _physics_process(delta: float) -> void:
 			if current_target is CharacterBody2D:
 				if holding_coin:
 					holding_coin = false
+					current_target.hitbox.set_deferred("disabled", false)
 					_launch_coin_from_spawn(current_target)
-				current_target.set_state(State.None, Alignment.None)
+				current_target.set_state(State.None, Alignment.Player)
 			else:
 				holding_coin = false
 		if Input.is_action_just_released("Push") && unlocked_push:
 			if current_target is CharacterBody2D:
 				if !holding_coin:
-					current_target.set_state(State.None, Alignment.None)
+					current_target.set_state(State.None, Alignment.Player)
 		
 		# set current target
 		if (!Input.is_action_pressed("Pull") || priority_action != Action.Pull) && (!Input.is_action_pressed("Push") || priority_action != Action.Push):
@@ -131,6 +132,7 @@ func _physics_process(delta: float) -> void:
 			if current_target is CharacterBody2D:
 				if holding_coin:
 					holding_coin = false
+					current_target.hitbox.set_deferred("disabled", false)
 					_launch_coin_from_hold(current_target)
 				current_target.set_state(State.Moving, Alignment.Player)
 			else:
@@ -155,6 +157,7 @@ func _physics_process(delta: float) -> void:
 		elif distance < 5 && current_target is CharacterBody2D:
 			allow_movement = true
 			holding_coin = true
+			current_target.hitbox.set_deferred("disabled", true)
 			current_target.set_state(State.Holding, Alignment.Player)
 			current_target.velocity = Vector2.ZERO
 			current_target.global_position = hand.global_position
@@ -388,6 +391,7 @@ func start_kill_player():
 	dying = true
 	holding_coin = false
 	if current_target is CharacterBody2D:
+		current_target.hitbox.set_deferred("disabled", false)
 		current_target.set_state(State.None, Alignment.None)
 	for heart in full_hearts.get_children():
 		heart.remove_heart()
@@ -462,13 +466,16 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		targets.append(target)
 	elif area.is_in_group("CanDamage"):
 		var parent = area.get_parent()
-		if parent:
+		if parent.velocity.length() > 300 && parent.current_alignment == Alignment.Enemy:
+			start_hurt_player()
+		elif parent:
 			in_danger.append(parent)
 	elif area.is_in_group("MetalWall"):
 		no_power = true
 		if holding_coin:
 			holding_coin = false
 		if current_target is CharacterBody2D:
+			current_target.hitbox.set_deferred("disabled", false)
 			current_target.set_state(State.None, Alignment.None)
 	elif area.is_in_group("OrangeVial"):
 		unlocked_push = true

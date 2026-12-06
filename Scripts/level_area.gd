@@ -30,7 +30,7 @@ func _ready():
 				}
 				if "facing_left" in enemy:
 					data["facing_left"] = enemy.facing_left
-					spawn_data.append(data)
+				spawn_data.append(data)
 	if door:
 		door_spawn_point = door.position
 	
@@ -69,16 +69,16 @@ func set_level_targets_active(is_active: bool) -> void:
 		if is_active:
 			if enemy_node.get_child_count() > 0:
 				return
-			
 			for data in spawn_data:
 				var new_enemy = data["scene"].instantiate()
 				new_enemy.transform = data["transform"]
-				if new_enemy.target:
+				if "target" in new_enemy:
 					new_enemy.target = null
+				if "player" in new_enemy:
+					new_enemy.player = null
 				if data.has("facing_left"):
 					new_enemy.facing_left = data["facing_left"]
 				enemy_node.call_deferred("add_child", new_enemy)
-			
 		else:
 			for enemy in enemy_node.get_children():
 				enemy_node.remove_child(enemy)

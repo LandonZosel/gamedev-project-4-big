@@ -9,9 +9,10 @@ extends CharacterBody2D
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
 @onready var metal_node : Node2D = $"../../Metal"
 @onready var player : CharacterBody2D = $"../../../Player"
-@onready var door : StaticBody2D = $"../../Door"
+@onready var door : StaticBody2D = get_node_or_null("../../Door")
 
 const State = Enums.State
+const Alignment = Enums.Alignment
 
 var turn_speed : float = 4
 var target : CharacterBody2D = null
@@ -43,7 +44,7 @@ func _physics_process(delta: float) -> void:
 	if dying:
 		position.y += 1
 		rotate(turn_speed*delta)
-		if position.y > 300:
+		if position.y > 1200:
 			queue_free()
 		return
 		#if position.y out of screen, queue free
@@ -74,6 +75,7 @@ func _physics_process(delta: float) -> void:
 func remove_sword(defer_call : bool):
 	anim_player.stop()
 	var old_state = sword.current_state
+	var old_alignment = sword.current_alignment
 	var old_velocity = sword.velocity
 	var old_current_target = player.current_target
 	var old_priority_action = player.priority_action
@@ -85,9 +87,9 @@ func remove_sword(defer_call : bool):
 	sword.detection_area.remove_from_group("CanDamage")
 	sword.detection_area.add_to_group("CanDamageEnemy")
 	if old_state == State.Enemy:
-		sword.set_state(State.None)
+		sword.set_state(State.None, Alignment.None)
 	else:
-		sword.set_state(old_state)
+		sword.set_state(old_state, old_alignment)
 	sword.velocity = old_velocity
 	player.current_target = old_current_target
 	player.priority_action = old_priority_action
@@ -123,7 +125,8 @@ func kill_enemy():
 	dying = true
 	hitbox.set_deferred("disabled", true)
 	#check open door
-	door.check_open_door()
+	if door:
+		door.check_open_door()
 	#remove eventually?
 	#queue_free()
 

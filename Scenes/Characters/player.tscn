@@ -220,6 +220,7 @@ texture = ExtResource("2_87c6h")
 
 [node name="Arm" type="Node2D" parent="." unique_id=1888361939]
 position = Vector2(4, 1)
+scale = Vector2(1.25, 1.25)
 
 [node name="ArmSprite" type="Sprite2D" parent="Arm" unique_id=864979941]
 texture = ExtResource("3_gtvwj")

@@ -10,7 +10,7 @@ extends CharacterBody2D
 @onready var gun : Node2D = $"GunNode/Gun"
 @onready var line_drawer: Node2D = $"GunNode/LineDrawer"
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
-@onready var door : StaticBody2D = $"../../Door"
+@onready var door : StaticBody2D = get_node_or_null("../../Door")
 
 const State = Enums.State
 
@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 	if dying:
 		position.y += 1
 		rotate(turn_speed*delta)
-		if position.y > 300:
+		if position.y > 1200:
 			queue_free()
 		return
 		#if position.y out of screen, queue free
@@ -102,7 +102,8 @@ func kill_enemy():
 	dying = true
 	hitbox.set_deferred("disabled", true)
 	#check open door
-	door.check_open_door()
+	if door:
+		door.check_open_door()
 
 func _draw_aim_lines() -> void:
 	if aiming && target:
@@ -126,5 +127,5 @@ func _on_damage_detection_area_area_entered(area: Area2D) -> void:
 			if (body is CharacterBody2D):
 				if area.is_in_group("Coin") && body.velocity.length() > 300:
 					kill_enemy()
-				elif area.is_in_group("Sword") && (body.velocity.length() > 300 || body.current_state == State.Holding):
+				elif area.is_in_group("Sword") && (body.velocity.length() > 100 || body.current_state == State.Holding):
 					kill_enemy()

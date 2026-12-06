@@ -1,48 +1,38 @@
 [gd_scene format=3 uid="uid://dorj0imcwa2wm"]
 
 [ext_resource type="Script" uid="uid://cwnq71aw4syq1" path="res://Scripts/doppelganger.gd" id="1_t0omp"]
-[ext_resource type="Texture2D" uid="uid://mcmgb8jutr35" path="res://Sprites/Custom/player/player.png" id="2_t6ci2"]
-[ext_resource type="Texture2D" uid="uid://l12vkf5b74b3" path="res://Sprites/Custom/player/player_hand.png" id="3_x3wla"]
-[ext_resource type="Texture2D" uid="uid://davww74gjm2sk" path="res://Sprites/Custom/player/die/die0.png" id="4_va888"]
-[ext_resource type="Texture2D" uid="uid://lootyob30yuu" path="res://Sprites/Custom/player/die/die1.png" id="5_g1rlt"]
-[ext_resource type="Texture2D" uid="uid://bb6vxsowcosl3" path="res://Sprites/Custom/player/die/die2.png" id="6_cbrj1"]
-[ext_resource type="Texture2D" uid="uid://dgmwf5mlc2cmj" path="res://Sprites/Custom/player/die/die3.png" id="7_647gy"]
-[ext_resource type="Texture2D" uid="uid://bpnccp1etmiaq" path="res://Sprites/Custom/player/die/die4.png" id="8_siovi"]
-[ext_resource type="Texture2D" uid="uid://bps84qa44lktr" path="res://Sprites/Custom/player/die/die5.png" id="9_nbuo7"]
-[ext_resource type="Texture2D" uid="uid://dfphjbeadmeio" path="res://Sprites/Custom/player/die/die6.png" id="10_53scn"]
-[ext_resource type="Texture2D" uid="uid://bldk68u161olp" path="res://Sprites/Custom/player/die/die7.png" id="11_j6mbj"]
-[ext_resource type="Texture2D" uid="uid://btxwvtmc57o35" path="res://Sprites/Custom/player/die/die8.png" id="12_8geqo"]
-[ext_resource type="Texture2D" uid="uid://cd2xyjmblsnku" path="res://Sprites/Custom/player/die/die9.png" id="13_smed6"]
-[ext_resource type="Texture2D" uid="uid://hrmx78igfv1v" path="res://Sprites/Custom/player/fall/fall0.png" id="14_cxm1k"]
-[ext_resource type="Texture2D" uid="uid://dttmnc0kuha0t" path="res://Sprites/Custom/player/fall/fall1.png" id="15_6eomu"]
-[ext_resource type="Texture2D" uid="uid://cdw7sfn08xw06" path="res://Sprites/Custom/player/fall/fall2.png" id="16_bil6l"]
-[ext_resource type="Texture2D" uid="uid://c4iwuec7iwo8a" path="res://Sprites/Custom/player/fall/fall3.png" id="17_yhj18"]
-[ext_resource type="Texture2D" uid="uid://cabkstoo44wgw" path="res://Sprites/Custom/player/fall/fall4.png" id="18_uga5t"]
-[ext_resource type="Texture2D" uid="uid://g80736hij54k" path="res://Sprites/Custom/player/fall/fall5.png" id="19_4kgcu"]
-[ext_resource type="Texture2D" uid="uid://bqqlxfrbl4tiq" path="res://Sprites/Custom/player/hurt/hurt0.png" id="20_d5wka"]
-[ext_resource type="Texture2D" uid="uid://divfaypoq7i4u" path="res://Sprites/Custom/player/hurt/hurt1.png" id="21_0mrcj"]
-[ext_resource type="Texture2D" uid="uid://b34cwjttwy13k" path="res://Sprites/Custom/player/hurt/hurt2.png" id="22_lrijj"]
-[ext_resource type="Texture2D" uid="uid://d1b5xeroe4p8u" path="res://Sprites/Custom/player/hurt/hurt3.png" id="23_1fpt4"]
-[ext_resource type="Texture2D" uid="uid://dulks4f78kg8p" path="res://Sprites/Custom/player/idle/idle0.png" id="24_mgwu8"]
-[ext_resource type="Texture2D" uid="uid://dssxvhvd27hsh" path="res://Sprites/Custom/player/idle/idle1.png" id="25_msf5b"]
-[ext_resource type="Texture2D" uid="uid://dtjctul48ucqv" path="res://Sprites/Custom/player/idle/idle2.png" id="26_2vgwq"]
-[ext_resource type="Texture2D" uid="uid://ylnnx5orpl5x" path="res://Sprites/Custom/player/idle/idle3.png" id="27_5hhik"]
-[ext_resource type="Texture2D" uid="uid://beg10g5mrqsxk" path="res://Sprites/Custom/player/idle/idle4.png" id="28_hddfp"]
-[ext_resource type="Texture2D" uid="uid://buy71neosw3v7" path="res://Sprites/Custom/player/idle/idle5.png" id="29_4x8d2"]
-[ext_resource type="Texture2D" uid="uid://yhrrofi12dfe" path="res://Sprites/Custom/player/jump/jump0.png" id="30_7t1jc"]
-[ext_resource type="Texture2D" uid="uid://b1y3bu5xrghhg" path="res://Sprites/Custom/player/jump/jump1.png" id="31_dxaqk"]
-[ext_resource type="Texture2D" uid="uid://qtyg7hhds32j" path="res://Sprites/Custom/player/jump/jump2.png" id="32_ie4dk"]
-[ext_resource type="Texture2D" uid="uid://cde55eqo8lwwg" path="res://Sprites/Custom/player/jump/jump3.png" id="33_2v3k7"]
-[ext_resource type="Texture2D" uid="uid://d27xsafjfmvn" path="res://Sprites/Custom/player/jump/jump4.png" id="34_ehy35"]
-[ext_resource type="Texture2D" uid="uid://d0pyrngxgnwus" path="res://Sprites/Custom/player/jump/jump5.png" id="35_2xfck"]
-[ext_resource type="Texture2D" uid="uid://p5708a5cibxr" path="res://Sprites/Custom/player/run/run0.png" id="36_24ha7"]
-[ext_resource type="Texture2D" uid="uid://dy732guhpaejx" path="res://Sprites/Custom/player/run/run1.png" id="37_bveot"]
-[ext_resource type="Texture2D" uid="uid://c8qxfeh5defys" path="res://Sprites/Custom/player/run/run2.png" id="38_2t2kf"]
-[ext_resource type="Texture2D" uid="uid://bgr6tg0q48axj" path="res://Sprites/Custom/player/run/run3.png" id="39_884ty"]
-[ext_resource type="Texture2D" uid="uid://6dnm88rcouwk" path="res://Sprites/Custom/player/run/run4.png" id="40_85x6i"]
-[ext_resource type="Texture2D" uid="uid://mkb3sxj0ifg5" path="res://Sprites/Custom/player/run/run5.png" id="41_kjw4g"]
-[ext_resource type="Texture2D" uid="uid://d1muknnk5du1p" path="res://Sprites/Custom/player/run/run6.png" id="42_0c6q3"]
-[ext_resource type="Texture2D" uid="uid://bgvevsrly2oci" path="res://Sprites/Custom/player/run/run7.png" id="43_rlb77"]
+[ext_resource type="Texture2D" uid="uid://lwclsq325tgh" path="res://Sprites/Custom/doppelganger/doppelganger.png" id="2_t0omp"]
+[ext_resource type="Texture2D" uid="uid://cfsehxfekfaw0" path="res://Sprites/Custom/doppelganger/doppelganger_hand.png" id="3_t6ci2"]
+[ext_resource type="Texture2D" uid="uid://68vab8cxboha" path="res://Sprites/Custom/doppelganger/fall/fall0.png" id="4_bkjj6"]
+[ext_resource type="Texture2D" uid="uid://baoydmmdf8f3q" path="res://Sprites/Custom/doppelganger/fall/fall1.png" id="5_b4miv"]
+[ext_resource type="Texture2D" uid="uid://btu7wfnfdi1ou" path="res://Sprites/Custom/doppelganger/fall/fall2.png" id="6_81di8"]
+[ext_resource type="Texture2D" uid="uid://bd61xrt138jdb" path="res://Sprites/Custom/doppelganger/fall/fall3.png" id="7_jqt5r"]
+[ext_resource type="Texture2D" uid="uid://d2v1ivggk1jug" path="res://Sprites/Custom/doppelganger/fall/fall4.png" id="8_q1inn"]
+[ext_resource type="Texture2D" uid="uid://du57fdn2tgq2p" path="res://Sprites/Custom/doppelganger/fall/fall5.png" id="9_l5rfv"]
+[ext_resource type="Texture2D" uid="uid://cgcab0ju4ey1q" path="res://Sprites/Custom/doppelganger/hurt/hurt0.png" id="10_85q3q"]
+[ext_resource type="Texture2D" uid="uid://wi4bha0ukyiv" path="res://Sprites/Custom/doppelganger/hurt/hurt1.png" id="11_urt56"]
+[ext_resource type="Texture2D" uid="uid://b30q1ipqu3s2v" path="res://Sprites/Custom/doppelganger/hurt/hurt2.png" id="12_vrfc5"]
+[ext_resource type="Texture2D" uid="uid://b2vuvjrwctp15" path="res://Sprites/Custom/doppelganger/hurt/hurt3.png" id="13_qtvhi"]
+[ext_resource type="Texture2D" uid="uid://bugssn0jllhjs" path="res://Sprites/Custom/doppelganger/idle/idle1.png" id="15_t0omp"]
+[ext_resource type="Texture2D" uid="uid://e4dm3ilnsycb" path="res://Sprites/Custom/doppelganger/idle/idle2.png" id="16_t6ci2"]
+[ext_resource type="Texture2D" uid="uid://c4f3uejj0i7qo" path="res://Sprites/Custom/doppelganger/idle/idle3.png" id="17_x3wla"]
+[ext_resource type="Texture2D" uid="uid://nc838bp146dt" path="res://Sprites/Custom/doppelganger/idle/idle4.png" id="18_va888"]
+[ext_resource type="Texture2D" uid="uid://dkto2ho6ul4wd" path="res://Sprites/Custom/doppelganger/idle/idle5.png" id="19_g1rlt"]
+[ext_resource type="Texture2D" uid="uid://xkeawrysiing" path="res://Sprites/Custom/doppelganger/jump/jump0.png" id="20_cbrj1"]
+[ext_resource type="Texture2D" uid="uid://75t1pgl0qoax" path="res://Sprites/Custom/doppelganger/jump/jump1.png" id="21_647gy"]
+[ext_resource type="Texture2D" uid="uid://chakp7ysy4i3e" path="res://Sprites/Custom/doppelganger/jump/jump2.png" id="22_siovi"]
+[ext_resource type="Texture2D" uid="uid://b2d35mbn8y1ie" path="res://Sprites/Custom/doppelganger/jump/jump3.png" id="23_nbuo7"]
+[ext_resource type="Texture2D" uid="uid://17y73bglmh0e" path="res://Sprites/Custom/doppelganger/jump/jump4.png" id="24_53scn"]
+[ext_resource type="Texture2D" uid="uid://i61c4j2vi8nk" path="res://Sprites/Custom/doppelganger/idle/idle0.png" id="24_x3wla"]
+[ext_resource type="Texture2D" uid="uid://cmbwoq5fp4stm" path="res://Sprites/Custom/doppelganger/jump/jump5.png" id="25_j6mbj"]
+[ext_resource type="Texture2D" uid="uid://d0pseh5p5xqa2" path="res://Sprites/Custom/doppelganger/run/run0.png" id="26_8geqo"]
+[ext_resource type="Texture2D" uid="uid://7k236cpyynhf" path="res://Sprites/Custom/doppelganger/run/run1.png" id="27_smed6"]
+[ext_resource type="Texture2D" uid="uid://pi2acpwiuqx3" path="res://Sprites/Custom/doppelganger/run/run2.png" id="28_cxm1k"]
+[ext_resource type="Texture2D" uid="uid://dmk881vrgsnl0" path="res://Sprites/Custom/doppelganger/run/run3.png" id="29_6eomu"]
+[ext_resource type="Texture2D" uid="uid://bokr4d4gi8e8w" path="res://Sprites/Custom/doppelganger/run/run4.png" id="30_bil6l"]
+[ext_resource type="Texture2D" uid="uid://gfo475oen1mn" path="res://Sprites/Custom/doppelganger/run/run5.png" id="31_yhj18"]
+[ext_resource type="Texture2D" uid="uid://opx6n5qvu3oc" path="res://Sprites/Custom/doppelganger/run/run6.png" id="32_uga5t"]
+[ext_resource type="Texture2D" uid="uid://cqagmp5rgbc5y" path="res://Sprites/Custom/doppelganger/run/run7.png" id="33_4kgcu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vs0ra"]
 radius = 1.0
@@ -70,37 +60,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_t6ci2")]
-}
-
-[sub_resource type="Animation" id="Animation_m376e"]
-resource_name = "die"
-length = 2.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Body:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [ExtResource("4_va888"), ExtResource("5_g1rlt"), ExtResource("6_cbrj1"), ExtResource("7_647gy"), ExtResource("8_siovi"), ExtResource("9_nbuo7"), ExtResource("10_53scn"), ExtResource("11_j6mbj"), ExtResource("12_8geqo"), ExtResource("13_smed6")]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(1),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"end_kill_player"
-}]
+"values": [ExtResource("2_t0omp")]
 }
 
 [sub_resource type="Animation" id="Animation_fkybt"]
@@ -117,7 +77,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("14_cxm1k"), ExtResource("15_6eomu"), ExtResource("16_bil6l"), ExtResource("17_yhj18"), ExtResource("18_uga5t"), ExtResource("19_4kgcu")]
+"values": [ExtResource("4_bkjj6"), ExtResource("5_b4miv"), ExtResource("6_81di8"), ExtResource("7_jqt5r"), ExtResource("8_q1inn"), ExtResource("9_l5rfv")]
 }
 
 [sub_resource type="Animation" id="Animation_pukcj"]
@@ -133,7 +93,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("20_d5wka"), ExtResource("21_0mrcj"), ExtResource("22_lrijj"), ExtResource("23_1fpt4")]
+"values": [ExtResource("10_85q3q"), ExtResource("11_urt56"), ExtResource("12_vrfc5"), ExtResource("13_qtvhi")]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -164,7 +124,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("24_mgwu8"), ExtResource("25_msf5b"), ExtResource("26_2vgwq"), ExtResource("27_5hhik"), ExtResource("28_hddfp"), ExtResource("29_4x8d2")]
+"values": [ExtResource("24_x3wla"), ExtResource("15_t0omp"), ExtResource("16_t6ci2"), ExtResource("17_x3wla"), ExtResource("18_va888"), ExtResource("19_g1rlt")]
 }
 
 [sub_resource type="Animation" id="Animation_nv4vc"]
@@ -181,7 +141,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("30_7t1jc"), ExtResource("31_dxaqk"), ExtResource("32_ie4dk"), ExtResource("33_2v3k7"), ExtResource("34_ehy35"), ExtResource("35_2xfck")]
+"values": [ExtResource("20_cbrj1"), ExtResource("21_647gy"), ExtResource("22_siovi"), ExtResource("23_nbuo7"), ExtResource("24_53scn"), ExtResource("25_j6mbj")]
 }
 
 [sub_resource type="Animation" id="Animation_pu2lt"]
@@ -198,13 +158,12 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("36_24ha7"), ExtResource("37_bveot"), ExtResource("38_2t2kf"), ExtResource("39_884ty"), ExtResource("40_85x6i"), ExtResource("41_kjw4g"), ExtResource("42_0c6q3"), ExtResource("43_rlb77")]
+"values": [ExtResource("26_8geqo"), ExtResource("27_smed6"), ExtResource("28_cxm1k"), ExtResource("29_6eomu"), ExtResource("30_bil6l"), ExtResource("31_yhj18"), ExtResource("32_uga5t"), ExtResource("33_4kgcu")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ukyrk"]
 _data = {
 &"RESET": SubResource("Animation_gymyn"),
-&"die": SubResource("Animation_m376e"),
 &"fall": SubResource("Animation_fkybt"),
 &"hurt": SubResource("Animation_pukcj"),
 &"idle": SubResource("Animation_3smsa"),
@@ -219,13 +178,14 @@ collision_mask = 9
 script = ExtResource("1_t0omp")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=1830310973]
-texture = ExtResource("2_t6ci2")
+texture = ExtResource("2_t0omp")
 
 [node name="Arm" type="Node2D" parent="." unique_id=1888361939]
 position = Vector2(4, 1)
+scale = Vector2(1.25, 1.25)
 
 [node name="ArmSprite" type="Sprite2D" parent="Arm" unique_id=864979941]
-texture = ExtResource("3_x3wla")
+texture = ExtResource("3_t6ci2")
 offset = Vector2(-4, -1)
 
 [node name="Hand" type="Marker2D" parent="Arm" unique_id=1413971584]
@@ -270,10 +230,18 @@ one_shot = true
 one_shot = true
 
 [node name="ActionTime" type="Timer" parent="." unique_id=1298279510]
-wait_time = 3.0
+wait_time = 2.5
 one_shot = true
 
 [node name="ActionCooldown" type="Timer" parent="." unique_id=1827822225]
+wait_time = 0.5
+one_shot = true
+
+[node name="EvadeTime" type="Timer" parent="." unique_id=1850565129]
+wait_time = 0.5
+one_shot = true
+
+[node name="ReactionTime" type="Timer" parent="." unique_id=55945477]
 wait_time = 0.5
 one_shot = true
 
