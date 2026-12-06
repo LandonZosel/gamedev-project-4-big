@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://3ayi6j0od0hb" path="res://Scripts/sword_guy.gd" id="1_i8hh7"]
 [ext_resource type="Texture2D" uid="uid://dq2dlpjhyfyyk" path="res://Sprites/Custom/sword_guy/idle_no_sword/idle0.png" id="2_f575u"]
-[ext_resource type="PackedScene" uid="uid://dwoxmp7r718ig" path="res://Scenes/sword.tscn" id="3_f575u"]
+[ext_resource type="PackedScene" uid="uid://dwoxmp7r718ig" path="res://Scenes/Metal/sword.tscn" id="3_f575u"]
 [ext_resource type="Texture2D" uid="uid://idxfwnq17hwm" path="res://Sprites/Custom/sword_guy/attack_no_sword/attack0.png" id="4_2timo"]
 [ext_resource type="Texture2D" uid="uid://hyjop4tsbdt1" path="res://Sprites/Custom/sword_guy/attack_no_sword/attack1.png" id="5_4qom3"]
 [ext_resource type="Texture2D" uid="uid://7kpdxj8n3k5n" path="res://Sprites/Custom/sword_guy/attack_no_sword/attack2.png" id="6_41m2v"]

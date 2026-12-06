@@ -7,19 +7,34 @@ extends CharacterBody2D
 @export var tip_speed : float = 10.0
 
 const State = Enums.State
+const Alignment = Enums.Alignment
 
 var current_state : State = State.Enemy
+var current_alignment : Alignment = Alignment.Enemy
 var floored : bool = false
-
+var current_hand : Node2D = null
+var deadly : bool = true
 
 func _process(_delta: float) -> void:
 	if current_state == State.Moving:
 		rotation = Vector2.RIGHT.angle_to(velocity)
 	elif current_state == State.Holding:
-		look_at(get_global_mouse_position())
+		if current_hand:
+			rotation = current_hand.rotation + deg_to_rad(45)
+		else:
+			look_at(get_global_mouse_position())
 
 
 func _physics_process(delta: float) -> void:
+	if deadly && current_alignment == Alignment.Player:
+		deadly = false
+		detection_area.remove_from_group("CanDamage")
+		detection_area.add_to_group("CanDamageEnemy")
+	elif !deadly && current_alignment == Alignment.Enemy:
+		deadly = true
+		detection_area.remove_from_group("CanDamageEnemy")
+		detection_area.add_to_group("CanDamage")
+	
 	if current_state == State.None:
 		if not is_on_floor() && !floored:
 			# Add gravity and spin in the air
@@ -46,7 +61,20 @@ func _physics_process(delta: float) -> void:
 	
 	velocity = velocity.limit_length(500.0)
 	move_and_slide()
+	
+	if current_state != State.None && get_slide_collision_count() > 0:
+		current_state = State.None
+	
+	if current_alignment != Alignment.None && get_slide_collision_count() > 0:
+		detection_area.remove_from_group("CanDamage")
+		detection_area.remove_from_group("CanDamageEnemy")
+		current_alignment = Alignment.None
 
-func set_state(state: State) -> void:
+func set_state(state: State, alignment: Alignment) -> void:
 	floored = false
+	current_hand = null
 	current_state = state
+	current_alignment = alignment
+
+func set_hand(hand: Node2D):
+	current_hand = hand

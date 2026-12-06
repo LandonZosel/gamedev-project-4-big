@@ -5,7 +5,7 @@ extends Node2D
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
 
 const shoot_speed : float = 500
-const bullet_scene = preload("res://Scenes/bullet.tscn")
+const bullet_scene = preload("res://Scenes/Metal/bullet.tscn")
 
 func shoot_gun(target: Node2D):
 	anim_player.play("shoot")

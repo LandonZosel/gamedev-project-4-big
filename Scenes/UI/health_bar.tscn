@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cl37808qvfg5c"]
 
 [ext_resource type="Texture2D" uid="uid://cw12orqvaxqyg" path="res://Sprites/Custom/heart/heart_empty.png" id="1_m34ix"]
-[ext_resource type="PackedScene" uid="uid://cbvow1xftakpy" path="res://Scenes/heart.tscn" id="2_wjrfg"]
+[ext_resource type="PackedScene" uid="uid://cbvow1xftakpy" path="res://Scenes/UI/heart.tscn" id="2_wjrfg"]
 
 [node name="HealthBar" type="CanvasLayer" unique_id=2026910741]
 

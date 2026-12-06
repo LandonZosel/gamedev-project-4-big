@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bjrmkt8kvbt6x" path="res://Sprites/Custom/gun_guy/idle/idle1.png" id="2_wwt4d"]
 [ext_resource type="Texture2D" uid="uid://dx6yr8evi8d8n" path="res://Sprites/Custom/gun_guy/idle/idle2.png" id="3_5netv"]
 [ext_resource type="Texture2D" uid="uid://tvd57i14feaw" path="res://Sprites/Custom/gun_guy/gun/gun_hand.png" id="4_5netv"]
-[ext_resource type="PackedScene" uid="uid://dhuq81chr2csn" path="res://Scenes/gun.tscn" id="5_5mni7"]
+[ext_resource type="PackedScene" uid="uid://dhuq81chr2csn" path="res://Scenes/Characters/gun.tscn" id="5_5mni7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2bag8"]
 radius = 5.0

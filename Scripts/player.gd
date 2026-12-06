@@ -24,7 +24,8 @@ extends CharacterBody2D
 
 const Action = Enums.Action
 const State = Enums.State
-const coin_scene = preload("res://Scenes/coin.tscn")
+const Alignment = Enums.Alignment
+const coin_scene = preload("res://Scenes/Metal/coin.tscn")
 
 var move_input : float
 var targets : Array[TargetData] = []
@@ -94,7 +95,7 @@ func _physics_process(delta: float) -> void:
 		in_danger = in_danger.filter(func(obj): return is_instance_valid(obj))
 		
 		for dangerous_object in in_danger:
-			if dangerous_object.current_state == State.Enemy:
+			if dangerous_object.current_alignment == Alignment.Enemy:
 				immune = true
 				start_hurt_player()
 				break
@@ -108,13 +109,13 @@ func _physics_process(delta: float) -> void:
 				if holding_coin:
 					holding_coin = false
 					_launch_coin_from_spawn(current_target)
-				current_target.set_state(State.None)
+				current_target.set_state(State.None, Alignment.None)
 			else:
 				holding_coin = false
 		if Input.is_action_just_released("Push") && unlocked_push:
 			if current_target is CharacterBody2D:
 				if !holding_coin:
-					current_target.set_state(State.None)
+					current_target.set_state(State.None, Alignment.None)
 		
 		# set current target
 		if (!Input.is_action_pressed("Pull") || priority_action != Action.Pull) && (!Input.is_action_pressed("Push") || priority_action != Action.Push):
@@ -124,14 +125,14 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("Pull"):
 			priority_action = Action.Pull
 			if current_target is CharacterBody2D:
-				current_target.set_state(State.Moving)
+				current_target.set_state(State.Moving, Alignment.Player)
 		if Input.is_action_just_pressed("Push") && unlocked_push:
 			priority_action = Action.Push
 			if current_target is CharacterBody2D:
 				if holding_coin:
 					holding_coin = false
 					_launch_coin_from_hold(current_target)
-				current_target.set_state(State.Moving)
+				current_target.set_state(State.Moving, Alignment.Player)
 			else:
 				holding_coin = false
 	else:
@@ -154,7 +155,7 @@ func _physics_process(delta: float) -> void:
 		elif distance < 5 && current_target is CharacterBody2D:
 			allow_movement = true
 			holding_coin = true
-			current_target.set_state(State.Holding)
+			current_target.set_state(State.Holding, Alignment.Player)
 			current_target.velocity = Vector2.ZERO
 			current_target.global_position = hand.global_position
 		elif distance < 500:
@@ -164,12 +165,12 @@ func _physics_process(delta: float) -> void:
 			if current_target is CharacterBody2D:
 				moving_self = _colliding_with_wall(current_target.velocity - (direction * action_force * distance_mult * delta), delta, current_target)
 				if moving_self:
-					current_target.set_state(State.Anchoring)
+					current_target.set_state(State.Anchoring, Alignment.Player)
 					anchoring = true
 					current_target.velocity = Vector2.ZERO
 					velocity += direction * action_force * distance_mult * delta
 				else:
-					current_target.set_state(State.Moving)
+					current_target.set_state(State.Moving, Alignment.Player)
 					allow_movement = true
 					current_target.velocity -= direction * action_force * distance_mult * delta
 			else:
@@ -185,12 +186,12 @@ func _physics_process(delta: float) -> void:
 			if current_target is CharacterBody2D:
 				moving_self = _colliding_with_wall(current_target.velocity + (direction * action_force * distance_mult * delta), delta, current_target)
 				if moving_self:
-					current_target.set_state(State.Anchoring)
+					current_target.set_state(State.Anchoring, Alignment.Player)
 					anchoring = true
 					current_target.velocity = Vector2.ZERO
 					velocity -= direction * action_force * distance_mult * delta
 				else:
-					current_target.set_state(State.Moving)
+					current_target.set_state(State.Moving, Alignment.Player)
 					allow_movement = true
 					current_target.velocity += direction * action_force * distance_mult * delta
 			else:
@@ -258,7 +259,7 @@ func _manage_animation():
 			anim_player.play("idle")
 
 func _draw_lines() -> void:
-	if !no_power:
+	if !no_power && !dying:
 		for tar in targets:
 			var target = tar.target
 			var start := line_drawer.to_local(global_position)
@@ -387,7 +388,7 @@ func start_kill_player():
 	dying = true
 	holding_coin = false
 	if current_target is CharacterBody2D:
-		current_target.set_state(State.None)
+		current_target.set_state(State.None, Alignment.None)
 	for heart in full_hearts.get_children():
 		heart.remove_heart()
 
@@ -468,7 +469,7 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		if holding_coin:
 			holding_coin = false
 		if current_target is CharacterBody2D:
-			current_target.set_state(State.None)
+			current_target.set_state(State.None, Alignment.None)
 	elif area.is_in_group("OrangeVial"):
 		unlocked_push = true
 		var parent = area.get_parent()
@@ -489,8 +490,8 @@ func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 				return is_instance_valid(t.target) and t.target != parent
 			)
 			if current_target == parent:
-				if current_target.current_state != State.Enemy:
-					current_target.set_state(State.None)
+				if current_target.current_alignment == Alignment.Player:
+					current_target.set_state(State.None, Alignment.None)
 				current_target = null
 		else:
 			targets = targets.filter(func(t: TargetData) -> bool:
@@ -504,6 +505,11 @@ func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 			in_danger.erase(parent)
 	elif area.is_in_group("MetalWall"):
 		no_power = false
+
+
+func _on_spike_hitbox_body_entered(_body: Node2D) -> void:
+	#die (entered spikes)
+	start_kill_player()
 
 func clear_coins():
 	coins_ui_label.text = "x" + str(max_coins)

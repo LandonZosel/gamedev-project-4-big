@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var braking : float = 10
 
 const State = Enums.State
+const Alignment = Enums.Alignment
 
 var current_state : State = State.None
 
@@ -34,5 +35,5 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 
-func set_state(state: State):
+func set_state(state: State, _alignment: Alignment):
 	current_state = state

@@ -7,28 +7,38 @@ extends CharacterBody2D
 @export var braking : float = 10
 
 const State = Enums.State
+const Alignment = Enums.Alignment
 
 var timer_started : bool = false
 var deadly : bool = true
-var current_state : State = State.Enemy
+var current_state : State = State.Moving
+var current_alignment : Alignment = Alignment.Enemy
+var current_hand : Node2D = null
 
 func _ready():
 	lifetime_timer.timeout.connect(fade_and_destroy)
 
 func _process(_delta):
-	if current_state == State.Moving || current_state == State.Enemy:
+	if current_state == State.Moving:
 		rotation = Vector2.RIGHT.angle_to(velocity)
 	elif current_state == State.Anchoring:
 		global_rotation = 0
 	elif current_state == State.Holding:
-		look_at(get_global_mouse_position())
+		if current_hand:
+			global_rotation = current_hand.global_rotation + deg_to_rad(45)
+		else:
+			look_at(get_global_mouse_position())
 	
 
 func _physics_process(delta: float) -> void:
-	if deadly && current_state != State.Enemy:
+	if deadly && current_alignment == Alignment.Player:
 		deadly = false
 		detection_area.remove_from_group("CanDamage")
 		detection_area.add_to_group("CanDamageEnemy")
+	elif !deadly && current_alignment == Alignment.Enemy:
+		deadly = true
+		detection_area.remove_from_group("CanDamageEnemy")
+		detection_area.add_to_group("CanDamage")
 	
 	if current_state == State.None:
 		if !timer_started:
@@ -54,12 +64,22 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	if current_state == State.Enemy && get_slide_collision_count() > 0:
+	if current_state != State.None && get_slide_collision_count() > 0:
 		current_state = State.None
 	
+	if current_alignment != Alignment.None && get_slide_collision_count() > 0:
+		detection_area.remove_from_group("CanDamage")
+		detection_area.remove_from_group("CanDamageEnemy")
+		current_alignment = Alignment.None
+	
 
-func set_state(state: State):
+func set_state(state: State, alignment: Alignment):
+	current_hand = null
 	current_state = state
+	current_alignment = alignment
+
+func set_hand(hand: Node2D):
+	current_hand = hand
 
 func fade_and_destroy():
 	var tween = create_tween()

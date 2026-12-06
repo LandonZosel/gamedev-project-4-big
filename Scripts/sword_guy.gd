@@ -13,7 +13,7 @@ extends CharacterBody2D
 
 const State = Enums.State
 
-var turn_speed : float = 0.1
+var turn_speed : float = 4
 var target : CharacterBody2D = null
 var attacking : bool = false
 var has_sword : bool = true
@@ -42,7 +42,7 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if dying:
 		position.y += 1
-		rotate(turn_speed)
+		rotate(turn_speed*delta)
 		if position.y > 300:
 			queue_free()
 		return

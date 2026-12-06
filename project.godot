@@ -88,6 +88,7 @@ Down={
 2d_physics/layer_5="Enemy"
 2d_physics/layer_6="MetalWall"
 2d_physics/layer_7="PlayerWall"
+2d_physics/layer_8="Spikes"
 
 [physics]
 

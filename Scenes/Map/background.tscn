@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://vw7anisbkhuv"]
+
+[ext_resource type="PackedScene" uid="uid://bq3jgin6pwm8w" path="res://Scenes/Map/background_w_1.tscn" id="2_7p7vo"]
+[ext_resource type="PackedScene" uid="uid://3g0pcp5vyfsm" path="res://Scenes/Map/background_w_2.tscn" id="3_o1bl0"]
+[ext_resource type="PackedScene" uid="uid://clvpm1rd0t7wx" path="res://Scenes/Map/background_w_3.tscn" id="4_0r7qn"]
+
+[node name="Background" type="Node2D" unique_id=75148378]
+
+[node name="BackgroundW1" parent="." unique_id=1163389221 instance=ExtResource("2_7p7vo")]
+
+[node name="BackgroundW2" parent="." unique_id=1765635217 instance=ExtResource("3_o1bl0")]
+
+[node name="BackgroundW3" parent="." unique_id=161740403 instance=ExtResource("4_0r7qn")]
