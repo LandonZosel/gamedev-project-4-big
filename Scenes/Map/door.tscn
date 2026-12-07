@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xf65emgyiqjn" path="res://Scripts/door.gd" id="1_p0e35"]
 [ext_resource type="Texture2D" uid="uid://bv8nhdy0ypudm" path="res://Sprites/Custom/door0.png" id="1_w6aom"]
+[ext_resource type="AudioStream" uid="uid://cxrn053h3406c" path="res://Sounds/door_open.mp3" id="3_7kcyw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
 size = Vector2(32, 80)
@@ -15,3 +16,7 @@ texture = ExtResource("1_w6aom")
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=120127224]
 shape = SubResource("RectangleShape2D_vs0ra")
+
+[node name="OpenSound" type="AudioStreamPlayer" parent="." unique_id=664152965]
+stream = ExtResource("3_7kcyw")
+volume_db = -10.0

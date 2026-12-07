@@ -1,16 +1,22 @@
-extends ColorRect
+extends CanvasLayer
 
-@export var transition_time : float = 1
+@onready var screen : ColorRect = $ColorRect
+@onready var delay_timer : Timer = $DelayTimer
+
+@export var start_covered : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	position.x = -get_viewport_rect().size.x
+	delay_timer.timeout.connect(_delay_timer_finish)
+	if !start_covered:
+		screen.position.x = -get_viewport().get_visible_rect().size.x
 
-func cover_screen(cover: bool):
-	var tween := create_tween()
-	if cover:
-		position.x = -get_viewport_rect().size.x
-		tween.tween_property(self, "position:x", 0, transition_time)
+func cover_screen(cover: bool, delay: bool):
+	if delay:
+		delay_timer.start()
+		return
 	else:
-		tween.tween_property(self, "position:x", get_viewport_rect().size.x, transition_time)
-	await tween.finished
+		await screen.cover_screen(cover)
+
+func _delay_timer_finish():
+	await cover_screen(false, false)

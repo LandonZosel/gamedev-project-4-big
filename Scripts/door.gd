@@ -3,6 +3,7 @@ extends StaticBody2D
 @onready var buttons_node : Node2D = $"../Buttons"
 @onready var enemies_node : Node2D = $"../Enemies"
 @onready var level : Node2D = $"../LevelArea"
+@onready var open_sound : AudioStreamPlayer = $OpenSound
 
 @export var transition_time : float = 1
 @export var sideways : bool = false
@@ -33,6 +34,8 @@ func check_open_door():
 		set_open()
 
 func set_open():
+	if !open:
+		open_sound.play()
 	level.area_cleared = true
 	open = true
 	var tween := create_tween()

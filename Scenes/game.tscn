@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://0yvwx7yk8cu4"]
 
+[ext_resource type="Script" uid="uid://cb83u6x328f3w" path="res://Scripts/game.gd" id="1_ese38"]
 [ext_resource type="PackedScene" uid="uid://vw7anisbkhuv" path="res://Scenes/Map/background.tscn" id="1_vm72l"]
 [ext_resource type="Script" uid="uid://dd60n358fttf8" path="res://Scripts/level_area.gd" id="2_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://c8o6uru34a353" path="res://Scenes/Map/walls.tscn" id="2_vm72l"]
@@ -30,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://cm2bi8no4nqc6" path="res://Sprites/Clouds 8/5.png" id="21_81klo"]
 [ext_resource type="Texture2D" uid="uid://d3nw8lqre31ak" path="res://Sprites/Clouds 8/6.png" id="22_tgy6u"]
 [ext_resource type="PackedScene" uid="uid://mi8plusq0vnx" path="res://Scenes/Characters/gun_guy.tscn" id="26_fkdbe"]
+[ext_resource type="AudioStream" uid="uid://c8opy2im3eopi" path="res://Sounds/mystery_music.mp3" id="31_8m3t6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
 size = Vector2(672, 368)
@@ -81,6 +83,7 @@ initial_velocity_max = 100.0
 gravity = Vector3(100, 100, 0)
 
 [node name="Game" type="Node2D" unique_id=1186843271]
+script = ExtResource("1_ese38")
 
 [node name="Tiles" type="Node2D" parent="." unique_id=1407866485]
 
@@ -1287,12 +1290,11 @@ position = Vector2(1, 167.00488)
 [node name="Borders" type="Node2D" parent="F-1" unique_id=181077800]
 
 [node name="Player" parent="." unique_id=795748463 groups=["Block"] instance=ExtResource("7_1l0tm")]
-position = Vector2(2487, -2767)
-unlocked_push = true
-unlocked_coins = true
+position = Vector2(-129, 148)
 
 [node name="ScreenWipe" parent="." unique_id=241428321 instance=ExtResource("7_v158k")]
 layer = 99
+start_covered = true
 
 [node name="HealthBar" parent="." unique_id=2026910741 instance=ExtResource("8_v158k")]
 
@@ -1364,6 +1366,11 @@ texture = ExtResource("17_ewbju")
 lifetime = 2.1999999999999997
 process_material = SubResource("ParticleProcessMaterial_fkdbe")
 script = ExtResource("16_22asu")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=856708711]
+stream = ExtResource("31_8m3t6")
+volume_db = -10.0
+autoplay = true
 
 [editable path="1-0/Metal/Lantern"]
 [editable path="1-4/Metal/Lantern3"]

@@ -5,13 +5,17 @@ extends CharacterBody2D
 @onready var hand : Marker2D = $Arm/Hand
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
 @onready var line_drawer: Node2D = $LineDrawer
-@onready var screen : ColorRect = $"../ScreenWipe/ColorRect"
+@onready var screen : CanvasLayer = $"../ScreenWipe"
 @onready var coins_ui : CanvasLayer = $"../CoinsUi"
 @onready var coins_ui_label : Label = $"../CoinsUi/HBoxContainer/Label"
 @onready var empty_hearts : HBoxContainer = $"../HealthBar/EmptyHearts"
 @onready var full_hearts : HBoxContainer = $"../HealthBar/FullHearts"
 @onready var level_name : CanvasLayer = $"../LevelName"
 @onready var immunity_timer : Timer = $ImmunityTimer
+@onready var run_sound : AudioStreamPlayer = $RuningSound
+@onready var pull_sound : AudioStreamPlayer = $PullSound
+@onready var push_sound : AudioStreamPlayer = $PushSound
+@onready var jump_sound : AudioStreamPlayer = $JumpSound
 
 @export var move_speed : float = 160
 @export var air_move_speed : float = 20
@@ -86,9 +90,16 @@ func _process(_delta):
 	_time += _delta * 4
 	line_drawer.queue_redraw()
 	_manage_animation()
+	_handle_sound()
 
 func _physics_process(delta: float) -> void:
 	if dying:
+		if pull_sound.playing:
+			pull_sound.stop()
+		if push_sound.playing:
+			push_sound.stop()
+		if run_sound.playing:
+			run_sound.stop()
 		return
 	
 	if !immune:
@@ -148,6 +159,10 @@ func _physics_process(delta: float) -> void:
 	
 	#handle pull, push, and regular movement
 	if Input.is_action_pressed("Pull") && current_target && priority_action == Action.Pull && !no_power:
+		if !pull_sound.playing:
+			pull_sound.play()
+		if push_sound.playing:
+			push_sound.stop()
 		# handle pull
 		var distance = hand.global_position.distance_to(current_target.global_position)
 		if holding_coin && current_target && current_target is CharacterBody2D:
@@ -180,6 +195,10 @@ func _physics_process(delta: float) -> void:
 				moving_self = true
 				velocity += direction * action_force * distance_mult * delta
 	elif Input.is_action_pressed("Push") && current_target && priority_action == Action.Push && !no_power:
+		if pull_sound.playing:
+			pull_sound.stop()
+		if !push_sound.playing:
+			push_sound.play()
 		# handle push
 		var distance = hand.global_position.distance_to(current_target.global_position)
 		if distance < 500:
@@ -201,11 +220,16 @@ func _physics_process(delta: float) -> void:
 				moving_self = true
 				velocity -= direction * action_force * distance_mult * delta
 	else:
+		if pull_sound.playing:
+			pull_sound.stop()
+		if push_sound.playing:
+			push_sound.stop()
 		allow_movement = true
 	
 	if allow_movement:
 		# handle jump
 		if Input.is_action_pressed("Jump") and is_on_floor():
+			jump_sound.play()
 			velocity.y = -jump_force
 		
 		# handle movement
@@ -241,25 +265,43 @@ func _manage_animation():
 		anim_player.play("hurt")
 	elif !is_on_floor():
 		if velocity.y < 0:
-			#if previously_falling && !jump_started:
-				#anim_player.play("start_jump_from_fall")
-			#elif !jump_started:
-				#anim_player.play("start_jump")
-			#else:
-				anim_player.play("jump")
+			anim_player.play("jump")
 		else:
-			#if !fall_started:
-				#anim_player.play("start_fall")
-			#else:
-				anim_player.play("fall")
+			anim_player.play("fall")
 	else:
-		#if !land_started:
-			#anim_player.play("land")
-		#elif move_input != 0:
 		if move_input != 0:
+			if !run_sound.playing:
+				run_sound.play()
 			anim_player.play("run")
 		else:
+			if run_sound.playing:
+				run_sound.stop()
 			anim_player.play("idle")
+
+func _handle_sound():
+	#if dying:
+		#anim_player.play("die")
+	#elif hurting:
+		#anim_player.play("hurt")
+	#elif !is_on_floor():
+		#if velocity.y < 0:
+			#anim_player.play("jump")
+		#else:
+			#anim_player.play("fall")
+	#else:
+		#if move_input != 0:
+			## play run
+			#if !run_sound.playing:
+				#run_sound.play()
+		#else:
+			#if run_sound.playing:
+				#run_sound.stop()
+	if is_on_floor() && move_input != 0:
+		if !run_sound.playing:
+			run_sound.play()
+	else:
+		if run_sound.playing:
+			run_sound.stop()
 
 func _draw_lines() -> void:
 	if !no_power && !dying:
@@ -398,7 +440,7 @@ func start_kill_player():
 
 func end_kill_player():
 	#start screen wipe
-	await screen.cover_screen(true)
+	await screen.cover_screen(true, false)
 	
 	#reset targets ? might be unecessary
 	
@@ -431,7 +473,7 @@ func end_kill_player():
 	dying = false
 	
 	#end screen wipe
-	await screen.cover_screen(false)
+	await screen.cover_screen(false, false)
 	
 
 func _on_detection_hitbox_area_entered(area: Area2D) -> void:

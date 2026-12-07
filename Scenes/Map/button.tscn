@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cyarsdqst287q" path="res://Sprites/Custom/button/button2.png" id="4_c4mwi"]
 [ext_resource type="Texture2D" uid="uid://cylfwe7n87dce" path="res://Sprites/Custom/button/button3.png" id="5_ur6nl"]
 [ext_resource type="Texture2D" uid="uid://cf30j5hojen0i" path="res://Sprites/Custom/button/button4.png" id="6_rmklx"]
+[ext_resource type="AudioStream" uid="uid://dmx3ydgmmxd1f" path="res://Sounds/button_press.mp3" id="7_b3g2e"]
 
 [sub_resource type="Animation" id="Animation_svtet"]
 length = 0.001
@@ -70,5 +71,9 @@ shape = SubResource("CapsuleShape2D_vs0ra")
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=816146383]
 position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_vs0ra")
+
+[node name="PressSound" type="AudioStreamPlayer" parent="." unique_id=1004301375]
+stream = ExtResource("7_b3g2e")
+volume_db = 10.0
 
 [connection signal="area_entered" from="PressDetectionArea" to="." method="_on_press_detection_area_area_entered"]

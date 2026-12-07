@@ -43,6 +43,10 @@
 [ext_resource type="Texture2D" uid="uid://mkb3sxj0ifg5" path="res://Sprites/Custom/player/run/run5.png" id="24_x4sy1"]
 [ext_resource type="Texture2D" uid="uid://d1muknnk5du1p" path="res://Sprites/Custom/player/run/run6.png" id="25_l45i8"]
 [ext_resource type="Texture2D" uid="uid://bgvevsrly2oci" path="res://Sprites/Custom/player/run/run7.png" id="26_qxy6d"]
+[ext_resource type="AudioStream" uid="uid://dueanpceh0wl1" path="res://Sounds/footsteps dirt running.wav" id="44_3m5rm"]
+[ext_resource type="AudioStream" uid="uid://b5jmrfjk8apqn" path="res://Sounds/push_sound.mp3" id="45_atmnh"]
+[ext_resource type="AudioStream" uid="uid://dfaet217mosxn" path="res://Sounds/pull_sound.mp3" id="46_numad"]
+[ext_resource type="AudioStream" uid="uid://b8gcacxxy2rau" path="res://Sounds/jump_sound.mp3" id="47_bop8i"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vs0ra"]
 radius = 1.0
@@ -214,6 +218,7 @@ scale = Vector2(1.5, 1.5)
 collision_layer = 2
 collision_mask = 73
 script = ExtResource("1_gtvwj")
+unlocked_push = true
 
 [node name="Body" type="Sprite2D" parent="." unique_id=1830310973]
 texture = ExtResource("2_87c6h")
@@ -273,6 +278,22 @@ position_smoothing_speed = 1000.0
 [node name="ImmunityTimer" type="Timer" parent="." unique_id=1294116687]
 wait_time = 0.5
 one_shot = true
+
+[node name="RuningSound" type="AudioStreamPlayer" parent="." unique_id=632011934]
+stream = ExtResource("44_3m5rm")
+volume_db = -15.0
+
+[node name="PullSound" type="AudioStreamPlayer" parent="." unique_id=463298227]
+stream = ExtResource("46_numad")
+volume_db = -5.0
+
+[node name="PushSound" type="AudioStreamPlayer" parent="." unique_id=1981027271]
+stream = ExtResource("45_atmnh")
+volume_db = -5.0
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=150684491]
+stream = ExtResource("47_bop8i")
+volume_db = -10.0
 
 [connection signal="area_entered" from="Detection Hitbox" to="." method="_on_detection_hitbox_area_entered"]
 [connection signal="area_exited" from="Detection Hitbox" to="." method="_on_detection_hitbox_area_exited"]

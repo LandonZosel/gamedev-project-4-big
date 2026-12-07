@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://ciqubo5caf663"]
+
+[ext_resource type="Texture2D" uid="uid://dunrrf1hf26nt" path="res://Sprites/Clouds 3/1.png" id="1_28flt"]
+[ext_resource type="Script" uid="uid://cs8n0ytofi5jj" path="res://Scripts/main_menu.gd" id="1_cp0ys"]
+[ext_resource type="Texture2D" uid="uid://4xk8aryxkjq1" path="res://Sprites/Clouds 3/tower.png" id="2_48xlc"]
+[ext_resource type="Texture2D" uid="uid://disjutuxgvbje" path="res://Sprites/Custom/test/rain.png" id="2_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://dryy3o6v5sjjh" path="res://Sprites/Clouds 3/title (4).png" id="5_n45e2"]
+[ext_resource type="Texture2D" uid="uid://cq786jsnj3yqp" path="res://Sprites/Clouds 3/play_button.png" id="6_opfnp"]
+[ext_resource type="Texture2D" uid="uid://dyd04fwx7yv00" path="res://Sprites/Clouds 3/exit_button.png" id="7_cp0ys"]
+[ext_resource type="Script" uid="uid://du5d6jxg7wyp4" path="res://Scripts/play_button.gd" id="7_trj04"]
+[ext_resource type="Script" uid="uid://bticm0lj1mami" path="res://Scripts/exit_button.gd" id="9_16hvj"]
+[ext_resource type="PackedScene" uid="uid://c1v32t7qbyxs7" path="res://Scenes/UI/screen_wipe.tscn" id="10_16hvj"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_opfnp"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(-147.67, 0, 0)
+emission_shape = 3
+emission_box_extents = Vector3(1600, 1, 1)
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+direction = Vector3(1, 1, 0)
+spread = 10.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(100, 100, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n45e2"]
+texture = ExtResource("6_opfnp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cp0ys"]
+texture = ExtResource("6_opfnp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yhxw7"]
+texture = ExtResource("6_opfnp")
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_trj04"]
+texture = ExtResource("7_cp0ys")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16hvj"]
+texture = ExtResource("7_cp0ys")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vr1f0"]
+texture = ExtResource("7_cp0ys")
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[node name="MainMenu" type="Control" unique_id=663870227]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cp0ys")
+
+[node name="Background" type="TextureRect" parent="." unique_id=652068856]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_28flt")
+
+[node name="Rain" type="GPUParticles2D" parent="." unique_id=1425165658]
+z_as_relative = false
+position = Vector2(1, -97)
+amount = 1000
+texture = ExtResource("2_ce3w2")
+lifetime = 4.0
+preprocess = 5.0
+process_material = SubResource("ParticleProcessMaterial_opfnp")
+
+[node name="Tower" type="TextureRect" parent="." unique_id=12417854]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -256.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("2_48xlc")
+
+[node name="Title" type="TextureRect" parent="." unique_id=1603480240]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -304.0
+offset_top = 50.0
+offset_right = 304.0
+offset_bottom = 306.0
+grow_horizontal = 2
+texture = ExtResource("5_n45e2")
+
+[node name="ButtonRow" type="HBoxContainer" parent="." unique_id=1267825773]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 104.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 242
+alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="ButtonRow" unique_id=302416268]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="ButtonRow" unique_id=320531786]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_n45e2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cp0ys")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yhxw7")
+script = ExtResource("7_trj04")
+
+[node name="ExitButton" type="Button" parent="ButtonRow" unique_id=490801558]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_trj04")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_16hvj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vr1f0")
+script = ExtResource("9_16hvj")
+
+[node name="MarginContainer" type="MarginContainer" parent="ButtonRow" unique_id=806127845]
+layout_mode = 2
+
+[node name="ScreenWipe" parent="." unique_id=241428321 instance=ExtResource("10_16hvj")]
+layer = 99
+
+[connection signal="pressed" from="ButtonRow/PlayButton" to="ButtonRow/PlayButton" method="_on_pressed"]
+[connection signal="pressed" from="ButtonRow/ExitButton" to="ButtonRow/ExitButton" method="_on_pressed"]

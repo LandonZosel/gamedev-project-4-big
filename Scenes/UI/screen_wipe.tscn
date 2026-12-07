@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://c1v32t7qbyxs7"]
 
 [ext_resource type="Script" uid="uid://dj8starvme5g6" path="res://Scripts/screen_wipe.gd" id="1_pfwlw"]
+[ext_resource type="Script" uid="uid://de72ptbq3u7g3" path="res://Scripts/screen.gd" id="2_b8xy3"]
 
 [node name="ScreenWipe" type="CanvasLayer" unique_id=241428321]
 scale = Vector2(2, 1)
 transform = Transform2D(2, 0, 0, 1, 0, 0)
+script = ExtResource("1_pfwlw")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2071496033]
 anchors_preset = 15
@@ -13,4 +15,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
-script = ExtResource("1_pfwlw")
+script = ExtResource("2_b8xy3")
+
+[node name="DelayTimer" type="Timer" parent="." unique_id=1282402905]
+one_shot = true
