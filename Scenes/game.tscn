@@ -278,12 +278,12 @@ position = Vector2(287, 156)
 [node name="Buttons" type="Node2D" parent="1-6" unique_id=730309691]
 
 [node name="Door" parent="1-6" unique_id=1909716493 instance=ExtResource("6_ldgsr")]
-position = Vector2(-352, 144)
+position = Vector2(-352, -144)
 
 [node name="Enemies" type="Node2D" parent="1-6" unique_id=673355779]
 
 [node name="SwordGuy" parent="1-6/Enemies" unique_id=2042926190 instance=ExtResource("7_o5yvi")]
-position = Vector2(0, 168)
+position = Vector2(0, 24)
 
 [node name="Borders" type="Node2D" parent="1-6" unique_id=84515912]
 
@@ -307,30 +307,29 @@ shape = SubResource("RectangleShape2D_i6g32")
 [node name="Lantern" parent="1-7/Metal" unique_id=1556408432 instance=ExtResource("4_3dryh")]
 position = Vector2(0, -184)
 
-[node name="Lantern2" parent="1-7/Metal" unique_id=2062424894 instance=ExtResource("4_3dryh")]
-
 [node name="Block" parent="1-7/Metal" unique_id=290265457 instance=ExtResource("2_wowpa")]
-position = Vector2(-296, 176)
+position = Vector2(-304, 127)
 
 [node name="Block2" parent="1-7/Metal" unique_id=806016150 instance=ExtResource("2_wowpa")]
-position = Vector2(-280, -80)
+position = Vector2(304, 176)
 
 [node name="Block3" parent="1-7/Metal" unique_id=387354153 instance=ExtResource("2_wowpa")]
-position = Vector2(280, -80)
+position = Vector2(1, 174)
 
 [node name="RespawnPoint" type="Marker2D" parent="1-7" unique_id=40879019]
-position = Vector2(287, 156)
+position = Vector2(287, -126)
 
 [node name="Buttons" type="Node2D" parent="1-7" unique_id=367798262]
 
 [node name="Button" parent="1-7/Buttons" unique_id=521493269 instance=ExtResource("5_i6g32")]
-position = Vector2(-152, 178)
+position = Vector2(0, -48)
+rotation = 3.1415927
 
 [node name="Button2" parent="1-7/Buttons" unique_id=929784581 instance=ExtResource("5_i6g32")]
-position = Vector2(125, -78)
+position = Vector2(109, 176)
 
 [node name="Button3" parent="1-7/Buttons" unique_id=751378912 instance=ExtResource("5_i6g32")]
-position = Vector2(-125, -78)
+position = Vector2(-112, 176)
 
 [node name="Door" parent="1-7" unique_id=676804176 instance=ExtResource("6_ldgsr")]
 position = Vector2(8, -216)
@@ -342,7 +341,7 @@ sideways = true
 [node name="Borders" type="Node2D" parent="1-7" unique_id=526300763]
 
 [node name="MetalWall" parent="1-7/Borders" unique_id=2138722207 instance=ExtResource("8_rku1e")]
-position = Vector2(384, 144)
+position = Vector2(384, -144)
 
 [node name="HorizontalMetalWall" parent="1-7/Borders" unique_id=742761502 instance=ExtResource("9_rfjv2")]
 position = Vector2(0, -224)
@@ -371,13 +370,46 @@ position = Vector2(352, 144)
 [node name="Enemies" type="Node2D" parent="1-8" unique_id=1373210508]
 
 [node name="SwordGuy" parent="1-8/Enemies" unique_id=1958127671 instance=ExtResource("7_o5yvi")]
-position = Vector2(0, -8)
+position = Vector2(-303, 7)
 
 [node name="SwordGuy2" parent="1-8/Enemies" unique_id=665383821 instance=ExtResource("7_o5yvi")]
-position = Vector2(192, 72)
+position = Vector2(-239, 71)
+
+[node name="SwordGuy9" parent="1-8/Enemies" unique_id=1631265230 instance=ExtResource("7_o5yvi")]
+position = Vector2(-239, 168)
+
+[node name="SwordGuy12" parent="1-8/Enemies" unique_id=1061661081 instance=ExtResource("7_o5yvi")]
+position = Vector2(-188, 168)
 
 [node name="SwordGuy3" parent="1-8/Enemies" unique_id=951755704 instance=ExtResource("7_o5yvi")]
-position = Vector2(-192, 72)
+position = Vector2(-303, 71)
+
+[node name="SwordGuy4" parent="1-8/Enemies" unique_id=1899099716 instance=ExtResource("7_o5yvi")]
+position = Vector2(304, 7)
+facing_left = true
+
+[node name="SwordGuy5" parent="1-8/Enemies" unique_id=1447299518 instance=ExtResource("7_o5yvi")]
+position = Vector2(241, 71)
+facing_left = true
+
+[node name="SwordGuy10" parent="1-8/Enemies" unique_id=106344700 instance=ExtResource("7_o5yvi")]
+position = Vector2(241, 168)
+facing_left = true
+
+[node name="SwordGuy11" parent="1-8/Enemies" unique_id=118840649 instance=ExtResource("7_o5yvi")]
+position = Vector2(189, 168)
+facing_left = true
+
+[node name="SwordGuy6" parent="1-8/Enemies" unique_id=1830024244 instance=ExtResource("7_o5yvi")]
+position = Vector2(303, 71)
+facing_left = true
+
+[node name="SwordGuy7" parent="1-8/Enemies" unique_id=1687264293 instance=ExtResource("7_o5yvi")]
+position = Vector2(301, 168)
+facing_left = true
+
+[node name="SwordGuy8" parent="1-8/Enemies" unique_id=797429602 instance=ExtResource("7_o5yvi")]
+position = Vector2(-306, 168)
 
 [node name="Borders" type="Node2D" parent="1-8" unique_id=1644800467]
 
@@ -390,7 +422,7 @@ position = Vector2(1728, -1640)
 [node name="LevelArea" type="Area2D" parent="1-9" unique_id=1218051498 groups=["Level"]]
 visible = false
 script = ExtResource("2_1l0tm")
-level_name = "1-9: Pushing Up"
+level_name = "1-9: Pushing Upwards"
 
 [node name="AreaShape" type="CollisionShape2D" parent="1-9/LevelArea" unique_id=283748769]
 visible = false
@@ -399,7 +431,7 @@ shape = SubResource("RectangleShape2D_i6g32")
 [node name="Metal" type="Node2D" parent="1-9" unique_id=1553066506]
 
 [node name="ArmorStand" parent="1-9/Metal" unique_id=1368593252 instance=ExtResource("12_nnt18")]
-position = Vector2(192, 104)
+position = Vector2(193, 8)
 
 [node name="RespawnPoint" type="Marker2D" parent="1-9" unique_id=359989131]
 position = Vector2(-287, 156)
@@ -447,9 +479,6 @@ position = Vector2(-288, 173)
 [node name="Enemies" type="Node2D" parent="2-1" unique_id=386774184]
 
 [node name="Borders" type="Node2D" parent="2-1" unique_id=218044633]
-
-[node name="MetalWall" parent="2-1/Borders" unique_id=1618327424 instance=ExtResource("8_rku1e")]
-position = Vector2(384, 144)
 
 [node name="2-2" type="Node2D" parent="." unique_id=755728275]
 position = Vector2(2976, -2072)
@@ -528,6 +557,9 @@ position = Vector2(106, 168)
 
 [node name="MetalWall" parent="2-3/Borders" unique_id=1011286633 instance=ExtResource("8_rku1e")]
 position = Vector2(384, 144)
+
+[node name="MetalWall2" parent="2-3/Borders" unique_id=2014127647 instance=ExtResource("8_rku1e")]
+position = Vector2(-384, 144)
 
 [node name="2-4" type="Node2D" parent="." unique_id=1249910988]
 position = Vector2(4512, -2504)
@@ -614,9 +646,6 @@ position = Vector2(664, -124)
 
 [node name="Borders" type="Node2D" parent="2-5" unique_id=1904142844]
 
-[node name="MetalWall" parent="2-5/Borders" unique_id=1078102152 instance=ExtResource("8_rku1e")]
-position = Vector2(768, -144)
-
 [node name="2-6" type="Node2D" parent="." unique_id=1733999059]
 position = Vector2(2208, -2936)
 
@@ -632,7 +661,7 @@ shape = SubResource("RectangleShape2D_i6g32")
 [node name="Metal" type="Node2D" parent="2-6" unique_id=710420718]
 
 [node name="Block" parent="2-6/Metal" unique_id=357718437 instance=ExtResource("2_wowpa")]
-position = Vector2(242, -145)
+position = Vector2(247, -79)
 
 [node name="RespawnPoint" type="Marker2D" parent="2-6" unique_id=1812834066]
 position = Vector2(288, 173)
@@ -1232,6 +1261,9 @@ sideways = true
 
 [node name="Borders" type="Node2D" parent="3-9" unique_id=552397151]
 
+[node name="MetalWall" parent="3-9/Borders" unique_id=1651071989 instance=ExtResource("8_rku1e")]
+position = Vector2(704, 576)
+
 [node name="F-1" type="Node2D" parent="." unique_id=1340871511]
 position = Vector2(3360, -6824)
 
@@ -1255,7 +1287,7 @@ position = Vector2(1, 167.00488)
 [node name="Borders" type="Node2D" parent="F-1" unique_id=181077800]
 
 [node name="Player" parent="." unique_id=795748463 groups=["Block"] instance=ExtResource("7_1l0tm")]
-position = Vector2(3359.0002, -6657)
+position = Vector2(2487, -2767)
 unlocked_push = true
 unlocked_coins = true
 

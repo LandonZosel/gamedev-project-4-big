@@ -66,12 +66,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if current_state != State.None && current_state != State.Holding && get_slide_collision_count() > 0:
-		current_state = State.None
+		if current_state != State.Enemy:
+			current_state = State.None
 	
 	if current_alignment != Alignment.None && current_state != State.Holding && get_slide_collision_count() > 0:
 		#detection_area.remove_from_group("CanDamage")
 		#detection_area.remove_from_group("CanDamageEnemy")
-		current_alignment = Alignment.None
+		if current_state != State.Enemy:
+			current_alignment = Alignment.None
 
 func set_state(state: State, alignment: Alignment) -> void:
 	floored = false

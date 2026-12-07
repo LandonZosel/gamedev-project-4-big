@@ -3,10 +3,13 @@ extends CharacterBody2D
 @export var turn_speed : float = 0.1
 @export var braking : float = 10
 
+@onready var hitbox : CollisionShape2D = $Hitbox
+
 const State = Enums.State
 const Alignment = Enums.Alignment
 
 var current_state : State = State.None
+var current_alignment : Alignment = Alignment.None
 
 func _process(_delta):
 	if current_state == State.Moving:
@@ -35,5 +38,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 
-func set_state(state: State, _alignment: Alignment):
+func set_state(state: State, alignment: Alignment):
 	current_state = state
+	current_alignment = alignment

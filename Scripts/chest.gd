@@ -14,6 +14,9 @@ func launch_item():
 		item.launch = true
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.is_in_group("Player"):
-		if !opened:
-			open()
+	var parent = area.get_parent()
+	if parent:
+		if parent.is_in_group("Player"):
+	#if area.is_in_group("Player"):
+			if !opened:
+				open()
