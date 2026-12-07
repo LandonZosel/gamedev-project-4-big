@@ -16,6 +16,12 @@ extends CharacterBody2D
 @onready var pull_sound : AudioStreamPlayer = $PullSound
 @onready var push_sound : AudioStreamPlayer = $PushSound
 @onready var jump_sound : AudioStreamPlayer = $JumpSound
+@onready var coin_sound : AudioStreamPlayer = $CoinSound
+@onready var catch_sound : AudioStreamPlayer = $CatchSound
+@onready var hit_sound : AudioStreamPlayer = $HitSound
+@onready var death_sound : AudioStreamPlayer = $DeathSound
+@onready var gain_item_sound : AudioStreamPlayer = $GainItemSound
+@onready var rain_sound : AudioStreamPlayer = $LightRain
 
 @export var move_speed : float = 160
 @export var air_move_speed : float = 20
@@ -172,6 +178,7 @@ func _physics_process(delta: float) -> void:
 		elif distance < 5 && current_target is CharacterBody2D:
 			allow_movement = true
 			holding_coin = true
+			catch_sound.play()
 			current_target.hitbox.set_deferred("disabled", true)
 			current_target.set_state(State.Holding, Alignment.Player)
 			current_target.velocity = Vector2.ZERO
@@ -279,29 +286,19 @@ func _manage_animation():
 			anim_player.play("idle")
 
 func _handle_sound():
-	#if dying:
-		#anim_player.play("die")
-	#elif hurting:
-		#anim_player.play("hurt")
-	#elif !is_on_floor():
-		#if velocity.y < 0:
-			#anim_player.play("jump")
-		#else:
-			#anim_player.play("fall")
-	#else:
-		#if move_input != 0:
-			## play run
-			#if !run_sound.playing:
-				#run_sound.play()
-		#else:
-			#if run_sound.playing:
-				#run_sound.stop()
 	if is_on_floor() && move_input != 0:
 		if !run_sound.playing:
 			run_sound.play()
 	else:
 		if run_sound.playing:
 			run_sound.stop()
+	
+	if global_position.y < -1888:
+		if !rain_sound.playing:
+			rain_sound.play()
+	else:
+		if rain_sound.playing:
+			rain_sound.stop()
 
 func _draw_lines() -> void:
 	if !no_power && !dying:
@@ -375,32 +372,31 @@ func _colliding_with_wall(test_velocity: Vector2, delta: float, target: Characte
 	return target.move_and_collide(motion, true) != null
 
 func _shoot_coin():
+	if (shot_coins.size() >= max_coins):
+		return
 	# spawn coin
 	var coin = coin_scene.instantiate()
-	if (shot_coins.size() < max_coins):
-		shot_coins.append(coin)
-		var coins_left := max_coins - shot_coins.size()
-		coins_ui_label.text = "x" + str(coins_left)
-	else:
-		return
-		#var coin_to_remove = shot_coins.pop_at(0)
-		#if (current_target == coin_to_remove):
-			#holding_coin = false
-		#coin_to_remove.queue_free()
-		#shot_coins.append(coin)
+	shot_coins.append(coin)
+	var coins_left := max_coins - shot_coins.size()
+	coins_ui_label.text = "x" + str(coins_left)
 	coin.global_position = hand.global_position
 	_launch_coin_from_spawn(coin)
+	coin_sound.play()
 	get_tree().current_scene.add_child(coin)
 
 func _launch_coin_from_spawn(coin: CharacterBody2D):
 	var mouse_position = get_global_mouse_position()
 	var mouse_dir_from_player = (mouse_position - coin.global_position).normalized()
+	if "launch_sound" in coin && coin.launch_sound:
+		coin.launch_sound.play()
 	coin.velocity = mouse_dir_from_player * shoot_speed
 
 func _launch_coin_from_hold(coin: CharacterBody2D):
 	var mouse_position = get_global_mouse_position()
 	coin.global_position = global_position
 	var mouse_dir_from_player = (mouse_position - coin.global_position).normalized()
+	if "launch_sound" in coin && coin.launch_sound:
+		coin.launch_sound.play()
 	coin.velocity = mouse_dir_from_player * shoot_speed
 
 func start_hurt_player():
@@ -409,6 +405,8 @@ func start_hurt_player():
 	
 	#update health ui
 	full_hearts.get_child(current_health).remove_heart()
+	
+	hit_sound.play()
 	
 	#play animation
 	hurting = true
@@ -432,9 +430,11 @@ func start_kill_player():
 	velocity = Vector2.ZERO
 	dying = true
 	holding_coin = false
-	if current_target is CharacterBody2D:
-		current_target.hitbox.set_deferred("disabled", false)
-		current_target.set_state(State.None, Alignment.None)
+	death_sound.play()
+	if current_target && current_target is CharacterBody2D:
+		if current_target.current_alignment == Alignment.Player:
+			current_target.hitbox.set_deferred("disabled", false)
+			current_target.set_state(State.None, Alignment.None)
 	for heart in full_hearts.get_children():
 		heart.remove_heart()
 
@@ -510,7 +510,7 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		var parent = area.get_parent()
 		if parent.velocity.length() > 300 && parent.current_alignment == Alignment.Enemy:
 			start_hurt_player()
-		elif parent:
+		elif parent.is_in_group("Sword"):
 			in_danger.append(parent)
 	elif area.is_in_group("MetalWall"):
 		no_power = true
@@ -521,10 +521,12 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 			current_target.set_state(State.None, Alignment.None)
 	elif area.is_in_group("OrangeVial"):
 		unlocked_push = true
+		gain_item_sound.play()
 		var parent = area.get_parent()
 		parent.queue_free()
 	elif area.is_in_group("BagOCoins"):
 		unlocked_coins = true
+		gain_item_sound.play()
 		coins_ui.visible = true
 		var parent = area.get_parent()
 		parent.queue_free()
@@ -550,7 +552,7 @@ func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 				current_target = null
 	elif area.is_in_group("CanDamage"):
 		var parent = area.get_parent()
-		if parent:
+		if parent.is_in_group("Sword"):
 			in_danger.erase(parent)
 	elif area.is_in_group("MetalWall"):
 		no_power = false

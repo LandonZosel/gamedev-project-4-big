@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://h0r1glyst5vm" path="res://Sprites/Custom/coin_temp.png" id="1_2qo34"]
 [ext_resource type="Script" uid="uid://dl0ji0ul40aup" path="res://Scripts/coin.gd" id="1_jgi06"]
+[ext_resource type="AudioStream" uid="uid://dq4qifig2u5wx" path="res://Sounds/coin_anchor.mp3" id="3_uwa07"]
+[ext_resource type="AudioStream" uid="uid://bl40yv7wgfpgl" path="res://Sounds/coin_throw.mp3" id="4_kgfqx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vs0ra"]
 radius = 250.0
@@ -30,10 +32,18 @@ texture = ExtResource("1_2qo34")
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_vs0ra")
 
-[node name="ButtonDetectionArea" type="Area2D" parent="." unique_id=1303698109 groups=["CanDamageEnemy", "CanPressButtons", "Coin"]]
+[node name="ButtonDetectionArea" type="Area2D" parent="." unique_id=1303698109 groups=["CanDamage", "CanDamageEnemy", "CanPressButtons", "Coin"]]
 
 [node name="Hitbox" type="CollisionShape2D" parent="ButtonDetectionArea" unique_id=1204083248]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_vs0ra")
 
 [node name="HandMarker" type="Marker2D" parent="." unique_id=1158808637]
+
+[node name="AnchorSound" type="AudioStreamPlayer" parent="." unique_id=1378463210]
+stream = ExtResource("3_uwa07")
+volume_db = -20.0
+
+[node name="LaunchSound" type="AudioStreamPlayer" parent="." unique_id=76147402]
+stream = ExtResource("4_kgfqx")
+volume_db = -20.0

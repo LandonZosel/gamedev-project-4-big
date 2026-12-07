@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dm18ra54j3657" path="res://Sprites/Custom/chest/chest3.png" id="4_mrmno"]
 [ext_resource type="Texture2D" uid="uid://q6hw167lelpb" path="res://Sprites/Custom/chest/chest4.png" id="5_k15qg"]
 [ext_resource type="Texture2D" uid="uid://ceakcusti4bwe" path="res://Sprites/Custom/chest/chest5.png" id="6_1puaa"]
+[ext_resource type="AudioStream" uid="uid://dtwpa0p3q7h38" path="res://Sounds/chest_open.mp3" id="8_osqw1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
 size = Vector2(276, 156)
@@ -74,5 +75,8 @@ shape = SubResource("RectangleShape2D_vs0ra")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=198981428]
 libraries/ = SubResource("AnimationLibrary_a0i6c")
+
+[node name="OpenSound" type="AudioStreamPlayer" parent="." unique_id=705370795]
+stream = ExtResource("8_osqw1")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -10,6 +10,7 @@ extends CharacterBody2D
 @onready var gun : Node2D = $"GunNode/Gun"
 @onready var line_drawer: Node2D = $"GunNode/LineDrawer"
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
+@onready var death_sound : AudioStreamPlayer = $DeathSound
 @onready var door : StaticBody2D = get_node_or_null("../../Door")
 
 const State = Enums.State
@@ -99,6 +100,7 @@ func kill_enemy():
 	aim_time.stop()
 	shoot_cooldown.stop()
 	aiming = false
+	death_sound.play()
 	dying = true
 	hitbox.set_deferred("disabled", true)
 	#check open door

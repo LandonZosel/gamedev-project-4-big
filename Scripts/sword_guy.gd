@@ -7,6 +7,9 @@ extends CharacterBody2D
 @onready var sword_node : Node2D = $"SwordNode"
 @onready var sword : CharacterBody2D = $"SwordNode/Sword"
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
+@onready var walking_sound : AudioStreamPlayer = $WalkingSound
+@onready var swing_sound : AudioStreamPlayer = $SwingSound
+@onready var death_sound : AudioStreamPlayer = $DeathSound
 @onready var metal_node : Node2D = $"../../Metal"
 @onready var player : CharacterBody2D = $"../../../Player"
 @onready var door : StaticBody2D = get_node_or_null("../../Door")
@@ -39,9 +42,12 @@ func _process(_delta: float) -> void:
 				sword_node.scale = Vector2(1, 1)
 	
 	_manage_animation()
+	_handle_sound()
 
 func _physics_process(delta: float) -> void:
 	if dying:
+		if walking_sound.playing:
+			walking_sound.stop()
 		position.y += 1
 		rotate(turn_speed*delta)
 		if position.y > 1200:
@@ -114,6 +120,18 @@ func _manage_animation():
 			else:
 				anim_player.play("idle_no_sword")
 
+func _handle_sound():
+	if is_on_floor() && velocity.x != 0:
+		if !walking_sound.playing:
+			walking_sound.play()
+	else:
+		if walking_sound.playing:
+			walking_sound.stop()
+	
+	if has_sword && attacking:
+		if !swing_sound.playing:
+			swing_sound.play()
+
 func end_attack():
 	attacking = false
 
@@ -123,6 +141,7 @@ func kill_enemy():
 	
 	#play animation
 	dying = true
+	death_sound.play()
 	hitbox.set_deferred("disabled", true)
 	#check open door
 	if door:

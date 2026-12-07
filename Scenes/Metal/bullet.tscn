@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://brqqnntmxe5cj" path="res://Scripts/bullet.gd" id="1_oduel"]
 [ext_resource type="Texture2D" uid="uid://gq1anh4nprvv" path="res://Sprites/Custom/gun_guy/gun/bullet.png" id="2_oduel"]
+[ext_resource type="AudioStream" uid="uid://7v060wr4mhbd" path="res://Sounds/bullet_anchor.mp3" id="3_dnixc"]
+[ext_resource type="AudioStream" uid="uid://bl40yv7wgfpgl" path="res://Sounds/coin_throw.mp3" id="4_8000s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oduel"]
 radius = 250.0
@@ -41,3 +43,13 @@ shape = SubResource("CapsuleShape2D_ycag2")
 [node name="LifetimeTimer" type="Timer" parent="." unique_id=1373846380]
 wait_time = 2.0
 one_shot = true
+
+[node name="AnchorSound" type="AudioStreamPlayer" parent="." unique_id=947876226]
+stream = ExtResource("3_dnixc")
+volume_db = 1.0
+pitch_scale = 0.75
+
+[node name="LaunchSound" type="AudioStreamPlayer" parent="." unique_id=1209899151]
+stream = ExtResource("4_8000s")
+volume_db = -20.0
+pitch_scale = 0.5

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dtline8x0jijs" path="res://Scripts/orange_vial.gd" id="1_r06mf"]
 [ext_resource type="Texture2D" uid="uid://dlcpksl8q4gm7" path="res://Sprites/Custom/test/bag_o_coins.png" id="2_r06mf"]
+[ext_resource type="AudioStream" uid="uid://dcbm1qyv3mi7l" path="res://Sounds/item_woosh.mp3" id="3_e5bjb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2jhku"]
 radius = 3.0
@@ -31,3 +32,7 @@ position = Vector2(14, 0)
 [node name="Hitbox" type="CollisionShape2D" parent="DetectionArea" unique_id=31724671]
 position = Vector2(-14, 0)
 shape = SubResource("CapsuleShape2D_xj38m")
+
+[node name="ItemWooshSound" type="AudioStreamPlayer" parent="." unique_id=1114110342]
+stream = ExtResource("3_e5bjb")
+volume_db = 20.0

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b5bgeak1unsv8" path="res://Scripts/block.gd" id="1_8o1l4"]
 [ext_resource type="Texture2D" uid="uid://c0tohy8g6lgm1" path="res://Sprites/Custom/block.png" id="2_8o1l4"]
+[ext_resource type="AudioStream" uid="uid://djfp1v7ea4bpd" path="res://Sounds/metal_anchor.mp3" id="3_ghjsx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vs0ra"]
 radius = 300.0
@@ -35,3 +36,10 @@ rotation = 1.5707964
 shape = SubResource("CircleShape2D_8o1l4")
 
 [node name="HandMarker" type="Marker2D" parent="." unique_id=341941405]
+
+[node name="SoundDelay" type="Timer" parent="." unique_id=64748027]
+one_shot = true
+
+[node name="AnchorSound" type="AudioStreamPlayer" parent="." unique_id=2075286330]
+stream = ExtResource("3_ghjsx")
+volume_db = -10.0

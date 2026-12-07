@@ -12,6 +12,13 @@ extends CharacterBody2D
 @onready var evade_time : Timer = $EvadeTime
 @onready var reaction_time : Timer = $ReactionTime
 @onready var hitbox : CollisionShape2D = $Hitbox
+@onready var walking_sound : AudioStreamPlayer = $WalkingSound
+@onready var death_sound : AudioStreamPlayer = $DeathSound
+@onready var pull_sound : AudioStreamPlayer = $PullSound
+@onready var push_sound : AudioStreamPlayer = $PushSound
+@onready var hit_sound : AudioStreamPlayer = $HitSound
+@onready var catch_sound : AudioStreamPlayer = $CatchSound
+@onready var bullet_sound : AudioStreamPlayer = $BulletSound
 @onready var door : StaticBody2D = get_node_or_null("../../Door")
 
 @export var move_speed : float = 120
@@ -93,9 +100,16 @@ func _process(delta):
 	_time += delta * 4
 	line_drawer.queue_redraw()
 	_manage_animation()
+	_handle_sound()
 
 func _physics_process(delta: float) -> void:
 	if dying:
+		if pull_sound.playing:
+			pull_sound.stop()
+		if push_sound.playing:
+			push_sound.stop()
+		if walking_sound.playing:
+			walking_sound.stop()
 		position.y += 1
 		rotate(turn_speed*delta)
 		if position.y > 1200:
@@ -290,6 +304,10 @@ func _physics_process(delta: float) -> void:
 		
 		#handle pull, push, and regular movement
 		if pulling && current_target && priority_action == Action.Pull:
+			if !pull_sound.playing:
+				pull_sound.play()
+			if push_sound.playing:
+				push_sound.stop()
 			# handle pull
 			var distance = hand.global_position.distance_to(current_target.global_position)
 			if holding_coin && current_target && current_target is CharacterBody2D:
@@ -304,6 +322,7 @@ func _physics_process(delta: float) -> void:
 			elif distance < 5 && current_target is CharacterBody2D:
 				allow_movement = true
 				holding_coin = true
+				catch_sound.play()
 				current_target.hitbox.set_deferred("disabled", true)
 				current_target.set_state(State.Holding, Alignment.Enemy)
 				current_target.set_hand(hand)
@@ -328,6 +347,10 @@ func _physics_process(delta: float) -> void:
 					moving_self = true
 					velocity += direction * action_force * distance_mult * delta
 		elif pushing && current_target && priority_action == Action.Push:
+			if pull_sound.playing:
+				pull_sound.stop()
+			if !push_sound.playing:
+				push_sound.play()
 			# handle push
 			var distance = hand.global_position.distance_to(current_target.global_position)
 			if distance < 500:
@@ -349,6 +372,10 @@ func _physics_process(delta: float) -> void:
 					moving_self = true
 					velocity -= direction * action_force * distance_mult * delta
 		else:
+			if pull_sound.playing:
+				pull_sound.stop()
+			if push_sound.playing:
+				push_sound.stop()
 			allow_movement = true
 		
 		# handle shoot bullet
@@ -436,6 +463,15 @@ func _manage_animation():
 		else:
 			anim_player.play("idle")
 
+func _handle_sound():
+	if is_on_floor() && velocity.x != 0:
+		if !walking_sound.playing:
+			walking_sound.play()
+	else:
+		if walking_sound.playing:
+			walking_sound.stop()
+
+
 func _draw_lines() -> void:
 	if !dying && current_target:
 		for tar in targets:
@@ -493,22 +529,29 @@ func _shoot_bullet():
 	bullet.global_position = hand.global_position
 	_launch_bullet_from_spawn(bullet)
 	current_target = bullet
+	bullet_sound.play()
 	get_tree().current_scene.add_child(bullet)
 
 func _launch_bullet_from_spawn(bullet: CharacterBody2D):
 	var player_position = player.global_position
 	var player_direction = (player_position - bullet.global_position).normalized()
+	if "launch_sound" in bullet && bullet.launch_sound:
+		bullet.launch_sound.play()
 	bullet.velocity = player_direction * shoot_speed
 
 func _launch_bullet_from_hold(bullet: CharacterBody2D):
 	var player_position = player.global_position
 	bullet.global_position = global_position
 	var player_direction = (player_position - bullet.global_position).normalized()
+	if "launch_sound" in bullet && bullet.launch_sound:
+		bullet.launch_sound.play()
 	bullet.velocity = player_direction * shoot_speed
 
 func start_hurt_player():
 	#health -= 1
 	current_health -= 1
+	
+	hit_sound.play()
 	
 	#play animation
 	hurting = true
@@ -531,6 +574,7 @@ func start_kill_player():
 	#stop player movement, diable input, play death animation of player
 	velocity = Vector2.ZERO
 	dying = true
+	death_sound.play()
 	holding_coin = false
 	if current_target && current_target is CharacterBody2D:
 		current_target.hitbox.set_deferred("disabled", false)

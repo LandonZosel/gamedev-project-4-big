@@ -47,6 +47,12 @@
 [ext_resource type="AudioStream" uid="uid://b5jmrfjk8apqn" path="res://Sounds/push_sound.mp3" id="45_atmnh"]
 [ext_resource type="AudioStream" uid="uid://dfaet217mosxn" path="res://Sounds/pull_sound.mp3" id="46_numad"]
 [ext_resource type="AudioStream" uid="uid://b8gcacxxy2rau" path="res://Sounds/jump_sound.mp3" id="47_bop8i"]
+[ext_resource type="AudioStream" uid="uid://bmdy14qk2c6bk" path="res://Sounds/light_rain.mp3" id="48_7scwd"]
+[ext_resource type="AudioStream" uid="uid://bl40yv7wgfpgl" path="res://Sounds/coin_throw.mp3" id="48_ck4ea"]
+[ext_resource type="AudioStream" uid="uid://cd72s8f38kjds" path="res://Sounds/catch.mp3" id="49_usylf"]
+[ext_resource type="AudioStream" uid="uid://bvkpyvp8rp8mp" path="res://Sounds/hit.mp3" id="50_6f6io"]
+[ext_resource type="AudioStream" uid="uid://cfno7hfs8shsj" path="res://Sounds/death.mp3" id="51_3q2eo"]
+[ext_resource type="AudioStream" uid="uid://c73tvw68fh02t" path="res://Sounds/gain_item.mp3" id="52_dpjl7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vs0ra"]
 radius = 1.0
@@ -294,6 +300,29 @@ volume_db = -5.0
 [node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=150684491]
 stream = ExtResource("47_bop8i")
 volume_db = -10.0
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="." unique_id=108963416]
+stream = ExtResource("48_ck4ea")
+volume_db = -10.0
+
+[node name="CatchSound" type="AudioStreamPlayer" parent="." unique_id=807678283]
+stream = ExtResource("49_usylf")
+volume_db = -10.0
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=844281207]
+stream = ExtResource("50_6f6io")
+volume_db = 1.0
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=2082430081]
+stream = ExtResource("51_3q2eo")
+
+[node name="GainItemSound" type="AudioStreamPlayer" parent="." unique_id=781314260]
+stream = ExtResource("52_dpjl7")
+
+[node name="LightRain" type="AudioStreamPlayer" parent="." unique_id=1955028160]
+stream = ExtResource("48_7scwd")
+volume_db = -30.0
+parameters/looping = true
 
 [connection signal="area_entered" from="Detection Hitbox" to="." method="_on_detection_hitbox_area_entered"]
 [connection signal="area_exited" from="Detection Hitbox" to="." method="_on_detection_hitbox_area_exited"]

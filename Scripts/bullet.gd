@@ -3,6 +3,8 @@ extends CharacterBody2D
 @onready var lifetime_timer : Timer = $LifetimeTimer
 @onready var detection_area : Area2D = $ButtonDetectionArea
 @onready var hitbox : CollisionShape2D = $Hitbox
+@onready var anchor_sound : AudioStreamPlayer = $AnchorSound
+@onready var launch_sound : AudioStreamPlayer = $LaunchSound
 
 @export var turn_speed : float = 20
 @export var braking : float = 10
@@ -15,6 +17,7 @@ var deadly : bool = true
 var current_state : State = State.Moving
 var current_alignment : Alignment = Alignment.Enemy
 var current_hand : Node2D = null
+var was_colliding : bool = false
 
 func _ready():
 	lifetime_timer.timeout.connect(fade_and_destroy)
@@ -23,7 +26,10 @@ func _process(_delta):
 	if current_state == State.Moving:
 		rotation = Vector2.RIGHT.angle_to(velocity)
 	elif current_state == State.Anchoring:
-		global_rotation = 0
+		if global_rotation != 0:
+			if !anchor_sound.playing:
+				anchor_sound.play()
+			global_rotation = 0
 	elif current_state == State.Holding:
 		if current_hand && current_alignment == Alignment.Enemy && deadly:
 			global_rotation = current_hand.global_rotation + deg_to_rad(45)
@@ -54,6 +60,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			# On floor, set flat and apply friction
 			if (global_rotation != 0):
+				if !anchor_sound.playing:
+					anchor_sound.play()
 				global_rotation = 0
 			if (velocity.x != 0):
 				velocity.x = lerp(velocity.x, 0.0, braking * delta)
@@ -65,6 +73,12 @@ func _physics_process(delta: float) -> void:
 	velocity = velocity.limit_length(500)
 	
 	move_and_slide()
+	
+	var is_colliding := get_slide_collision_count() > 0
+	if is_colliding and not was_colliding:
+		#if !anchor_sound.playing:
+		anchor_sound.play()
+	was_colliding = is_colliding
 	
 	if current_state != State.None && get_slide_collision_count() > 0:
 		current_state = State.None

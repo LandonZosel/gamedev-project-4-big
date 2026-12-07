@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://du5d6jxg7wyp4" path="res://Scripts/play_button.gd" id="7_trj04"]
 [ext_resource type="Script" uid="uid://bticm0lj1mami" path="res://Scripts/exit_button.gd" id="9_16hvj"]
 [ext_resource type="PackedScene" uid="uid://c1v32t7qbyxs7" path="res://Scenes/UI/screen_wipe.tscn" id="10_16hvj"]
+[ext_resource type="AudioStream" uid="uid://bmdy14qk2c6bk" path="res://Sounds/light_rain.mp3" id="11_vr1f0"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_opfnp"]
 particle_flag_disable_z = true
@@ -133,6 +134,12 @@ layout_mode = 2
 
 [node name="ScreenWipe" parent="." unique_id=241428321 instance=ExtResource("10_16hvj")]
 layer = 99
+
+[node name="LightRain" type="AudioStreamPlayer" parent="." unique_id=1088338643]
+stream = ExtResource("11_vr1f0")
+volume_db = -30.0
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="ButtonRow/PlayButton" to="ButtonRow/PlayButton" method="_on_pressed"]
 [connection signal="pressed" from="ButtonRow/ExitButton" to="ButtonRow/ExitButton" method="_on_pressed"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dj8starvme5g6" path="res://Scripts/screen_wipe.gd" id="1_pfwlw"]
 [ext_resource type="Script" uid="uid://de72ptbq3u7g3" path="res://Scripts/screen.gd" id="2_b8xy3"]
+[ext_resource type="AudioStream" uid="uid://ce8ksl3l2keex" path="res://Sounds/woosh.mp3" id="3_ggunf"]
 
 [node name="ScreenWipe" type="CanvasLayer" unique_id=241428321]
 scale = Vector2(2, 1)
@@ -19,3 +20,8 @@ script = ExtResource("2_b8xy3")
 
 [node name="DelayTimer" type="Timer" parent="." unique_id=1282402905]
 one_shot = true
+
+[node name="WooshSound" type="AudioStreamPlayer" parent="." unique_id=41045172]
+stream = ExtResource("3_ggunf")
+volume_db = 10.0
+pitch_scale = 0.5

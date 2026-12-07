@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var screen : ColorRect = $ColorRect
 @onready var delay_timer : Timer = $DelayTimer
+@onready var woosh_sound : AudioStreamPlayer = $WooshSound
 
 @export var start_covered : bool = false
 
@@ -16,6 +17,8 @@ func cover_screen(cover: bool, delay: bool):
 		delay_timer.start()
 		return
 	else:
+		if cover:
+			woosh_sound.play()
 		await screen.cover_screen(cover)
 
 func _delay_timer_finish():

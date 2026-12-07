@@ -1036,9 +1036,6 @@ position = Vector2(0, 350)
 [node name="Lantern4" parent="3-6/Metal" unique_id=317078785 instance=ExtResource("4_3dryh")]
 position = Vector2(240, 142)
 
-[node name="Lantern5" parent="3-6/Metal" unique_id=1572934512 instance=ExtResource("4_3dryh")]
-position = Vector2(0, 101)
-
 [node name="Lantern6" parent="3-6/Metal" unique_id=876115045 instance=ExtResource("4_3dryh")]
 position = Vector2(240, -188)
 
@@ -1290,7 +1287,8 @@ position = Vector2(1, 167.00488)
 [node name="Borders" type="Node2D" parent="F-1" unique_id=181077800]
 
 [node name="Player" parent="." unique_id=795748463 groups=["Block"] instance=ExtResource("7_1l0tm")]
-position = Vector2(-129, 148)
+position = Vector2(3992, -4520)
+unlocked_coins = true
 
 [node name="ScreenWipe" parent="." unique_id=241428321 instance=ExtResource("7_v158k")]
 layer = 99
@@ -1371,6 +1369,7 @@ script = ExtResource("16_22asu")
 stream = ExtResource("31_8m3t6")
 volume_db = -10.0
 autoplay = true
+parameters/looping = true
 
 [editable path="1-0/Metal/Lantern"]
 [editable path="1-4/Metal/Lantern3"]

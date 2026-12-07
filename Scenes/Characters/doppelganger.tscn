@@ -33,6 +33,13 @@
 [ext_resource type="Texture2D" uid="uid://gfo475oen1mn" path="res://Sprites/Custom/doppelganger/run/run5.png" id="31_yhj18"]
 [ext_resource type="Texture2D" uid="uid://opx6n5qvu3oc" path="res://Sprites/Custom/doppelganger/run/run6.png" id="32_uga5t"]
 [ext_resource type="Texture2D" uid="uid://cqagmp5rgbc5y" path="res://Sprites/Custom/doppelganger/run/run7.png" id="33_4kgcu"]
+[ext_resource type="AudioStream" uid="uid://ewtlumux8oif" path="res://Sounds/enemy_walk.mp3" id="34_81di8"]
+[ext_resource type="AudioStream" uid="uid://divc41w6hs3is" path="res://Sounds/enemy_death.mp3" id="34_b4miv"]
+[ext_resource type="AudioStream" uid="uid://dfaet217mosxn" path="res://Sounds/pull_sound.mp3" id="36_l5rfv"]
+[ext_resource type="AudioStream" uid="uid://b5jmrfjk8apqn" path="res://Sounds/push_sound.mp3" id="37_85q3q"]
+[ext_resource type="AudioStream" uid="uid://bvkpyvp8rp8mp" path="res://Sounds/hit.mp3" id="38_urt56"]
+[ext_resource type="AudioStream" uid="uid://dr047270c3ofk" path="res://Sounds/bullet_launch.mp3" id="39_urt56"]
+[ext_resource type="AudioStream" uid="uid://cd72s8f38kjds" path="res://Sounds/catch.mp3" id="40_vrfc5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vs0ra"]
 radius = 1.0
@@ -244,6 +251,35 @@ one_shot = true
 [node name="ReactionTime" type="Timer" parent="." unique_id=55945477]
 wait_time = 0.5
 one_shot = true
+
+[node name="WalkingSound" type="AudioStreamPlayer" parent="." unique_id=226796578]
+stream = ExtResource("34_81di8")
+volume_db = -20.0
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=986565128]
+stream = ExtResource("34_b4miv")
+volume_db = -20.0
+
+[node name="PullSound" type="AudioStreamPlayer" parent="." unique_id=286081523]
+stream = ExtResource("36_l5rfv")
+volume_db = -5.0
+
+[node name="PushSound" type="AudioStreamPlayer" parent="." unique_id=681913110]
+stream = ExtResource("37_85q3q")
+volume_db = -5.0
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=263422423]
+stream = ExtResource("38_urt56")
+volume_db = 1.0
+pitch_scale = 1.5
+
+[node name="BulletSound" type="AudioStreamPlayer" parent="." unique_id=14347522]
+stream = ExtResource("39_urt56")
+volume_db = -10.0
+
+[node name="CatchSound" type="AudioStreamPlayer" parent="." unique_id=322258181]
+stream = ExtResource("40_vrfc5")
+volume_db = -10.0
 
 [connection signal="area_entered" from="Detection Hitbox" to="." method="_on_detection_hitbox_area_entered"]
 [connection signal="area_exited" from="Detection Hitbox" to="." method="_on_detection_hitbox_area_exited"]

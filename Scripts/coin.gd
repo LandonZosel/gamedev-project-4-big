@@ -5,6 +5,8 @@ extends CharacterBody2D
 
 @onready var detection_area : Area2D = $ButtonDetectionArea
 @onready var hitbox : CollisionShape2D = $Hitbox
+@onready var anchor_sound : AudioStreamPlayer = $AnchorSound
+@onready var launch_sound : AudioStreamPlayer = $LaunchSound
 
 const State = Enums.State
 const Alignment = Enums.Alignment
@@ -13,12 +15,16 @@ var current_state : State = State.None
 var current_alignment : Alignment = Alignment.Player
 var current_hand : Node2D = null
 var deadly : bool = false
+var was_colliding : bool = false
 
 func _process(_delta):
 	if current_state == State.Moving:
 		rotation = Vector2.RIGHT.angle_to(velocity)
 	elif current_state == State.Anchoring:
-		global_rotation = 0
+		if global_rotation != 0:
+			if !anchor_sound.playing:
+				anchor_sound.play()
+			global_rotation = 0
 	elif current_state == State.Holding:
 		if current_hand && current_alignment == Alignment.Enemy && deadly:
 			global_rotation = current_hand.global_rotation + deg_to_rad(45)
@@ -45,6 +51,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			# On floor, set flat and apply friction
 			if (global_rotation != 0):
+				if !anchor_sound.playing:
+					anchor_sound.play()
 				global_rotation = 0
 			if (velocity.x != 0):
 				velocity.x = lerp(velocity.x, 0.0, braking * delta)
@@ -52,6 +60,12 @@ func _physics_process(delta: float) -> void:
 	velocity = velocity.limit_length(500)
 	
 	move_and_slide()
+	
+	var is_colliding := get_slide_collision_count() > 0
+	if is_colliding and not was_colliding:
+		#if !anchor_sound.playing:
+		anchor_sound.play()
+	was_colliding = is_colliding
 	
 	if current_state != State.None && get_slide_collision_count() > 0:
 		current_state = State.None

@@ -18,6 +18,9 @@
 [ext_resource type="Texture2D" uid="uid://ddnw2wk7qb02j" path="res://Sprites/Custom/sword_guy/run_no_sword/run5.png" id="15_f575u"]
 [ext_resource type="Texture2D" uid="uid://ctt2tuj2nux0b" path="res://Sprites/Custom/sword_guy/run_no_sword/run6.png" id="16_2timo"]
 [ext_resource type="Texture2D" uid="uid://cfy352yw8irmq" path="res://Sprites/Custom/sword_guy/run_no_sword/run7.png" id="17_4qom3"]
+[ext_resource type="AudioStream" uid="uid://dgursebj1sp6n" path="res://Sounds/sword_swing.mp3" id="19_471s0"]
+[ext_resource type="AudioStream" uid="uid://ewtlumux8oif" path="res://Sounds/enemy_walk.mp3" id="20_ilj6r"]
+[ext_resource type="AudioStream" uid="uid://divc41w6hs3is" path="res://Sounds/enemy_death.mp3" id="21_06usb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h3qtf"]
 radius = 4.0
@@ -280,6 +283,18 @@ shape = SubResource("CapsuleShape2D_6wdhb")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=378701060]
 libraries/ = SubResource("AnimationLibrary_725tx")
+
+[node name="SwingSound" type="AudioStreamPlayer" parent="." unique_id=887501846]
+stream = ExtResource("19_471s0")
+volume_db = -20.0
+
+[node name="WalkingSound" type="AudioStreamPlayer" parent="." unique_id=1352128904]
+stream = ExtResource("20_ilj6r")
+volume_db = -20.0
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=136320545]
+stream = ExtResource("21_06usb")
+volume_db = -20.0
 
 [connection signal="body_entered" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_entered"]
 [connection signal="body_exited" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_exited"]

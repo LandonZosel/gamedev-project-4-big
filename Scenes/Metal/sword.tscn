@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://br54pqlnu8x4q" path="res://Scripts/sword.gd" id="1_6wdhb"]
 [ext_resource type="Texture2D" uid="uid://ykl3abyx37uk" path="res://Sprites/Custom/sword/sword.png" id="1_goa0h"]
+[ext_resource type="AudioStream" uid="uid://djfp1v7ea4bpd" path="res://Sounds/metal_anchor.mp3" id="3_3krlv"]
+[ext_resource type="AudioStream" uid="uid://dgursebj1sp6n" path="res://Sounds/sword_swing.mp3" id="3_muqr3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d6wag"]
 radius = 3.0
@@ -44,3 +46,12 @@ position = Vector2(14, 0)
 [node name="Hitbox" type="CollisionShape2D" parent="DetectionArea" unique_id=1493333673]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_d6wag")
+
+[node name="AnchorSound" type="AudioStreamPlayer" parent="." unique_id=434523588]
+stream = ExtResource("3_3krlv")
+volume_db = -20.0
+pitch_scale = 2.0
+
+[node name="LaunchSound" type="AudioStreamPlayer" parent="." unique_id=1603875630]
+stream = ExtResource("3_muqr3")
+volume_db = -10.0

@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 @onready var detection_area : Area2D = $DetectionArea
 @onready var hitbox : CollisionShape2D = $Hitbox
+@onready var launch_sound : AudioStreamPlayer = $LaunchSound
+@onready var anchor_sound : AudioStreamPlayer = $AnchorSound
 
 @export var turn_speed : float = 4
 @export var braking : float = 10.0
@@ -15,6 +17,8 @@ var current_alignment : Alignment = Alignment.Enemy
 var floored : bool = false
 var current_hand : Node2D = null
 var deadly : bool = true
+var was_colliding : bool = false
+var anchor_sound_played : bool = false
 
 func _process(_delta: float) -> void:
 	if current_state == State.Moving:
@@ -64,6 +68,12 @@ func _physics_process(delta: float) -> void:
 	
 	velocity = velocity.limit_length(500.0)
 	move_and_slide()
+	
+	var is_colliding := get_slide_collision_count() > 0
+	if is_colliding and not was_colliding:
+		#if !no_sound: #!anchor_sound.playing && 
+		anchor_sound.play()
+	was_colliding = is_colliding
 	
 	if current_state != State.None && current_state != State.Holding && get_slide_collision_count() > 0:
 		if current_state != State.Enemy:

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://odupnpjeslvg" path="res://Sprites/Custom/test/testvial.png" id="1_uf4sx"]
 [ext_resource type="Script" uid="uid://dtline8x0jijs" path="res://Scripts/orange_vial.gd" id="1_wofiu"]
+[ext_resource type="AudioStream" uid="uid://dcbm1qyv3mi7l" path="res://Sounds/item_woosh.mp3" id="3_6lxgp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vs0ra"]
 radius = 3.0
@@ -30,3 +31,7 @@ position = Vector2(14, 0)
 [node name="Hitbox" type="CollisionShape2D" parent="DetectionArea" unique_id=1206743722]
 position = Vector2(-14, 0)
 shape = SubResource("CapsuleShape2D_wofiu")
+
+[node name="ItemWooshSound" type="AudioStreamPlayer" parent="." unique_id=25276213]
+stream = ExtResource("3_6lxgp")
+volume_db = 20.0
