@@ -4,10 +4,12 @@ extends StaticBody2D
 @onready var enemies_node : Node2D = $"../Enemies"
 @onready var level : Node2D = $"../LevelArea"
 @onready var open_sound : AudioStreamPlayer = $OpenSound
+@onready var skull_sprite : Sprite2D = $Skull
 
 @export var transition_time : float = 1
 @export var sideways : bool = false
 @export var move_otherway : bool = false
+@export var enemy_door : bool = false
 
 var spawn_position : Vector2
 var open : bool = false
@@ -16,6 +18,16 @@ var open_offset : float
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	spawn_position = position
+	if enemy_door:
+		if sideways:
+			skull_sprite.rotation = deg_to_rad(-90)
+			if move_otherway:
+				skull_sprite.rotation = deg_to_rad(90)
+		else:
+			if move_otherway:
+				skull_sprite.rotation = deg_to_rad(180)
+	else:
+		skull_sprite.visible = false
 
 func check_open_door():
 	if open:
