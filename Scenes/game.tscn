@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://ccr1s3pnxdxcg" path="res://Sprites/Clouds 8/3.png" id="19_22asu"]
 [ext_resource type="PackedScene" uid="uid://cmfgfix8f0s3a" path="res://Scenes/UI/coins_ui.tscn" id="19_tgy6u"]
 [ext_resource type="Texture2D" uid="uid://b4qn2ve8ad4q6" path="res://Sprites/Clouds 8/4.png" id="20_fkdbe"]
+[ext_resource type="PackedScene" uid="uid://i4113sb02ugu" path="res://Scenes/UI/pause_menu.tscn" id="20_oeip8"]
 [ext_resource type="Texture2D" uid="uid://cm2bi8no4nqc6" path="res://Sprites/Clouds 8/5.png" id="21_81klo"]
 [ext_resource type="Texture2D" uid="uid://d3nw8lqre31ak" path="res://Sprites/Clouds 8/6.png" id="22_tgy6u"]
 [ext_resource type="PackedScene" uid="uid://mi8plusq0vnx" path="res://Scenes/Characters/gun_guy.tscn" id="26_fkdbe"]
@@ -1270,7 +1271,7 @@ position = Vector2(3360, -6824)
 [node name="LevelArea" type="Area2D" parent="F-1" unique_id=9828415 groups=["Level"]]
 script = ExtResource("2_1l0tm")
 respawn_facing_left = true
-level_name = "F-1: TODO (this is the end of v0.3)"
+level_name = "F-1: TODO (this is the end of v0.4)"
 
 [node name="AreaShape" type="CollisionShape2D" parent="F-1/LevelArea" unique_id=1902886]
 shape = SubResource("RectangleShape2D_ese38")
@@ -1287,8 +1288,12 @@ position = Vector2(1, 167.00488)
 [node name="Borders" type="Node2D" parent="F-1" unique_id=181077800]
 
 [node name="Player" parent="." unique_id=795748463 groups=["Block"] instance=ExtResource("7_1l0tm")]
-position = Vector2(3992, -4520)
-unlocked_coins = true
+position = Vector2(-129, 149)
+unlocked_push = false
+
+[node name="PauseMenu" parent="." unique_id=59621055 instance=ExtResource("20_oeip8")]
+layer = 101
+visible = false
 
 [node name="ScreenWipe" parent="." unique_id=241428321 instance=ExtResource("7_v158k")]
 layer = 99

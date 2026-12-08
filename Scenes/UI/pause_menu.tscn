@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://i4113sb02ugu"]
+
+[ext_resource type="Script" uid="uid://dv2e7alqn3p2p" path="res://Scripts/pause_menu.gd" id="1_rrvs5"]
+[ext_resource type="Texture2D" uid="uid://d0u6i8i3oxywl" path="res://Sprites/Clouds 3/pause_menu.png" id="2_8rf44"]
+[ext_resource type="Texture2D" uid="uid://cq786jsnj3yqp" path="res://Sprites/Clouds 3/play_button.png" id="3_23me3"]
+[ext_resource type="Texture2D" uid="uid://c7464n12hkjxt" path="res://Sprites/Clouds 3/menu_button.png" id="4_deree"]
+[ext_resource type="Texture2D" uid="uid://qetkggevr4sr" path="res://Sprites/Clouds 3/level_1-9_button.png" id="5_yq7um"]
+[ext_resource type="Texture2D" uid="uid://c1xa3j7i0waud" path="res://Sprites/Clouds 3/level_2-9_button.png" id="6_nqqw2"]
+[ext_resource type="Texture2D" uid="uid://rk71tx85y4tl" path="res://Sprites/Clouds 3/level_3-7_button.png" id="7_hanoc"]
+[ext_resource type="Texture2D" uid="uid://bkkme7q2k28q8" path="res://Sprites/Clouds 3/level_F-1_button.png" id="8_kxh81"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_my6iw"]
+texture = ExtResource("3_23me3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pimxd"]
+texture = ExtResource("3_23me3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bca7a"]
+texture = ExtResource("3_23me3")
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_svk1p"]
+texture = ExtResource("4_deree")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rmfd2"]
+texture = ExtResource("4_deree")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l0wpn"]
+texture = ExtResource("4_deree")
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k6cgp"]
+texture = ExtResource("5_yq7um")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6xmaw"]
+texture = ExtResource("5_yq7um")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_olo8q"]
+texture = ExtResource("5_yq7um")
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3x8nh"]
+texture = ExtResource("6_nqqw2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_somet"]
+texture = ExtResource("6_nqqw2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bfkko"]
+texture = ExtResource("6_nqqw2")
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hmhu2"]
+texture = ExtResource("7_hanoc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p60fi"]
+texture = ExtResource("7_hanoc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aio2j"]
+texture = ExtResource("7_hanoc")
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vs0ra"]
+texture = ExtResource("8_kxh81")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oli7j"]
+texture = ExtResource("8_kxh81")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ctlxi"]
+texture = ExtResource("8_kxh81")
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=59621055]
+process_mode = 3
+script = ExtResource("1_rrvs5")
+
+[node name="Control" type="Control" parent="." unique_id=568514536]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=651213831]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=155100822]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -304.0
+offset_top = -256.0
+offset_right = 304.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8rf44")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1193855115]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -304.0
+offset_top = 73.0
+offset_right = 304.0
+offset_bottom = -71.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/VBoxContainer" unique_id=291812300]
+custom_minimum_size = Vector2(213, 192)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="Control/VBoxContainer/VBoxContainer" unique_id=2054977858]
+custom_minimum_size = Vector2(213, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_my6iw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pimxd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bca7a")
+
+[node name="MenuButton" type="Button" parent="Control/VBoxContainer/VBoxContainer" unique_id=1523998786]
+custom_minimum_size = Vector2(213, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_svk1p")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rmfd2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l0wpn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1440717683]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="One-NineButton" type="Button" parent="Control/VBoxContainer/HBoxContainer" unique_id=2124133341]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_k6cgp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6xmaw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_olo8q")
+
+[node name="Two-NineButton" type="Button" parent="Control/VBoxContainer/HBoxContainer" unique_id=2019785499]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_3x8nh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_somet")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bfkko")
+
+[node name="Three-SevenButton" type="Button" parent="Control/VBoxContainer/HBoxContainer" unique_id=1236814326]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_hmhu2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_p60fi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_aio2j")
+
+[node name="Final-OneButton" type="Button" parent="Control/VBoxContainer/HBoxContainer" unique_id=867444032]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_vs0ra")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_oli7j")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ctlxi")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer" unique_id=1545375308]
+layout_mode = 2
+
+[connection signal="pressed" from="Control/VBoxContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/HBoxContainer/One-NineButton" to="." method="_on_one_nine_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/HBoxContainer/Two-NineButton" to="." method="_on_two_nine_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/HBoxContainer/Three-SevenButton" to="." method="_on_three_seven_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/HBoxContainer/Final-OneButton" to="." method="_on_final_one_button_pressed"]
