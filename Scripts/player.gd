@@ -23,6 +23,10 @@ extends CharacterBody2D
 @onready var gain_item_sound : AudioStreamPlayer = $GainItemSound
 @onready var rain_sound : AudioStreamPlayer = $LightRain
 
+@onready var pull_book : CanvasLayer = $"../PullBook"
+@onready var push_book : CanvasLayer = $"../PushBook"
+@onready var coin_book : CanvasLayer = $"../CoinBook"
+
 @export var move_speed : float = 160
 @export var air_move_speed : float = 20
 @export var acceleration : float = 50
@@ -58,7 +62,9 @@ var no_power : bool = false
 var max_health : int = 3
 var current_health : int = 3
 var _time := 0.0
+var cant_move : bool = false
 
+@export var unlocked_pull : bool = false
 @export var unlocked_push : bool = false
 @export var unlocked_coins : bool = false
 
@@ -77,7 +83,7 @@ func _process(_delta):
 		else:
 			arm.position.x = 4
 	
-	if Input.is_action_pressed("Pull") && current_target && priority_action == Action.Pull && !holding_coin:
+	if Input.is_action_pressed("Pull") && current_target && priority_action == Action.Pull && !holding_coin && unlocked_pull:
 		arm.look_at(current_target.global_position)
 	elif Input.is_action_pressed("Push") && current_target && priority_action == Action.Push && unlocked_push:
 		arm.look_at(current_target.global_position)
@@ -99,6 +105,15 @@ func _process(_delta):
 	_handle_sound()
 
 func _physics_process(delta: float) -> void:
+	if cant_move:
+		if pull_sound.playing:
+			pull_sound.stop()
+		if push_sound.playing:
+			push_sound.stop()
+		if run_sound.playing:
+			run_sound.stop()
+		return
+	
 	if dying:
 		if pull_sound.playing:
 			pull_sound.stop()
@@ -121,7 +136,7 @@ func _physics_process(delta: float) -> void:
 		handle_drop()
 	
 	if !no_power:
-		if Input.is_action_just_released("Pull"):
+		if Input.is_action_just_released("Pull") && unlocked_pull:
 			if current_target is CharacterBody2D:
 				if holding_coin:
 					holding_coin = false
@@ -140,7 +155,7 @@ func _physics_process(delta: float) -> void:
 			current_target = _get_best_target()
 		
 		# set priority
-		if Input.is_action_just_pressed("Pull"):
+		if Input.is_action_just_pressed("Pull") && unlocked_pull:
 			priority_action = Action.Pull
 			if current_target is CharacterBody2D:
 				current_target.set_state(State.Moving, Alignment.Player)
@@ -476,6 +491,9 @@ func end_kill_player():
 	await screen.cover_screen(false, false)
 	
 
+func allow_move():
+	cant_move = false
+
 func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Level"):
 		if current_level != area:
@@ -519,15 +537,26 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		if current_target is CharacterBody2D:
 			current_target.hitbox.set_deferred("disabled", false)
 			current_target.set_state(State.None, Alignment.None)
+	elif area.is_in_group("BlueVial"):
+		unlocked_pull = true
+		cant_move = true
+		gain_item_sound.play()
+		await pull_book.open_tutorial()
+		var parent = area.get_parent()
+		parent.queue_free()
 	elif area.is_in_group("OrangeVial"):
 		unlocked_push = true
+		cant_move = true
 		gain_item_sound.play()
+		await push_book.open_tutorial()
 		var parent = area.get_parent()
 		parent.queue_free()
 	elif area.is_in_group("BagOCoins"):
 		unlocked_coins = true
+		cant_move = true
 		gain_item_sound.play()
 		coins_ui.visible = true
+		await coin_book.open_tutorial()
 		var parent = area.get_parent()
 		parent.queue_free()
 

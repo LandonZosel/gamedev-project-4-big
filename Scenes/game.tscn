@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://d3jx2x0w3losk" path="res://Scenes/Characters/player.tscn" id="7_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://bcqf173icx0nr" path="res://Scenes/Characters/sword_guy.tscn" id="7_o5yvi"]
 [ext_resource type="PackedScene" uid="uid://c1v32t7qbyxs7" path="res://Scenes/UI/screen_wipe.tscn" id="7_v158k"]
+[ext_resource type="PackedScene" uid="uid://7pvy7s6vdvr3" path="res://Scenes/Pickups/blue_vial.tscn" id="8_d3cha"]
 [ext_resource type="PackedScene" uid="uid://7oy6b3pqr252" path="res://Scenes/Map/metal_wall.tscn" id="8_rku1e"]
 [ext_resource type="PackedScene" uid="uid://cl37808qvfg5c" path="res://Scenes/UI/health_bar.tscn" id="8_v158k"]
 [ext_resource type="PackedScene" uid="uid://clvknaldhwnxw" path="res://Scenes/UI/level_name.tscn" id="9_h4fw4"]
@@ -31,11 +32,17 @@
 [ext_resource type="PackedScene" uid="uid://i4113sb02ugu" path="res://Scenes/UI/pause_menu.tscn" id="20_oeip8"]
 [ext_resource type="Texture2D" uid="uid://cm2bi8no4nqc6" path="res://Sprites/Clouds 8/5.png" id="21_81klo"]
 [ext_resource type="Texture2D" uid="uid://d3nw8lqre31ak" path="res://Sprites/Clouds 8/6.png" id="22_tgy6u"]
+[ext_resource type="PackedScene" uid="uid://dicgy1pgsq7xw" path="res://Scenes/UI/pull_book.tscn" id="24_i26dy"]
+[ext_resource type="PackedScene" uid="uid://dbsvmtgnn5ab7" path="res://Scenes/UI/push_book.tscn" id="24_lmoi6"]
+[ext_resource type="PackedScene" uid="uid://x50uxt1ccafy" path="res://Scenes/UI/coin_book.tscn" id="25_lmoi6"]
 [ext_resource type="PackedScene" uid="uid://mi8plusq0vnx" path="res://Scenes/Characters/gun_guy.tscn" id="26_fkdbe"]
 [ext_resource type="AudioStream" uid="uid://c8opy2im3eopi" path="res://Sounds/mystery_music.mp3" id="31_8m3t6"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i26dy"]
+size = Vector2(752, 944)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vs0ra"]
-size = Vector2(672, 368)
+size = Vector2(1576, 368)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h4fw4"]
 radius = 260.0
@@ -92,18 +99,35 @@ script = ExtResource("1_ese38")
 
 [node name="Walls" parent="Tiles" unique_id=818664044 instance=ExtResource("2_vm72l")]
 
+[node name="0-0" type="Node2D" parent="." unique_id=891049605]
+position = Vector2(194.5, -344)
+
+[node name="LevelArea" type="Area2D" parent="0-0" unique_id=1151561824 groups=["Level"]]
+script = ExtResource("2_1l0tm")
+first_level = true
+level_name = "1-0: Cave"
+
+[node name="AreaShape" type="CollisionShape2D" parent="0-0/LevelArea" unique_id=1823106965]
+position = Vector2(-1058.5, -288)
+shape = SubResource("RectangleShape2D_i26dy")
+
+[node name="Metal" type="Node2D" parent="0-0" unique_id=1398458377]
+
+[node name="RespawnPoint" type="Marker2D" parent="0-0" unique_id=1190843617]
+position = Vector2(-1249.5, -739)
+
+[node name="Enemies" type="Node2D" parent="0-0" unique_id=1564446192]
+
 [node name="1-0" type="Node2D" parent="." unique_id=132494984]
 position = Vector2(0, 56)
 
 [node name="LevelArea" type="Area2D" parent="1-0" unique_id=932864530 groups=["Level"]]
-visible = false
 script = ExtResource("2_1l0tm")
-left_cam_offset = 48
-right_cam_offset = 48
 first_level = true
 level_name = "1-0: Cave"
 
 [node name="AreaShape" type="CollisionShape2D" parent="1-0/LevelArea" unique_id=1452841781]
+position = Vector2(-452, 0)
 shape = SubResource("RectangleShape2D_vs0ra")
 
 [node name="Metal" type="Node2D" parent="1-0" unique_id=86459825]
@@ -115,15 +139,22 @@ position = Vector2(0, -152)
 shape = SubResource("CircleShape2D_h4fw4")
 
 [node name="RespawnPoint" type="Marker2D" parent="1-0" unique_id=1905726932]
-position = Vector2(-129, 93)
+position = Vector2(-1052, 137)
 
 [node name="Enemies" type="Node2D" parent="1-0" unique_id=756291618]
+
+[node name="Chest" parent="1-0" unique_id=721551308 node_paths=PackedStringArray("item") instance=ExtResource("10_ewbju")]
+position = Vector2(-687, 104)
+item = NodePath("../BlueVial")
+
+[node name="BlueVial" parent="1-0" unique_id=460105641 instance=ExtResource("8_d3cha")]
+position = Vector2(-687, 113)
+rotation = 1.5707964
 
 [node name="1-1" type="Node2D" parent="." unique_id=1397305016]
 position = Vector2(0, -344)
 
 [node name="LevelArea" type="Area2D" parent="1-1" unique_id=1599075381 groups=["Level"]]
-visible = false
 script = ExtResource("2_1l0tm")
 level_name = "1-1: Moving Metal"
 
@@ -444,7 +475,7 @@ position = Vector2(-287, 156)
 
 [node name="Enemies" type="Node2D" parent="1-9" unique_id=2095761579]
 
-[node name="Chest" parent="1-9" unique_id=721551308 node_paths=PackedStringArray("item") instance=ExtResource("10_ewbju")]
+[node name="Chest" parent="1-9" unique_id=1340098232 node_paths=PackedStringArray("item") instance=ExtResource("10_ewbju")]
 position = Vector2(1, 104)
 item = NodePath("../OrangeVial")
 
@@ -1296,7 +1327,7 @@ position = Vector2(1, 167.00488)
 [node name="Borders" type="Node2D" parent="F-1" unique_id=181077800]
 
 [node name="Player" parent="." unique_id=795748463 groups=["Block"] instance=ExtResource("7_1l0tm")]
-position = Vector2(-129, 149)
+position = Vector2(-1055, -1083)
 unlocked_push = false
 
 [node name="PauseMenu" parent="." unique_id=59621055 instance=ExtResource("20_oeip8")]
@@ -1307,6 +1338,12 @@ visible = false
 layer = 99
 start_covered = true
 
+[node name="PullBook" parent="." unique_id=480429673 instance=ExtResource("24_i26dy")]
+
+[node name="PushBook" parent="." unique_id=2031559451 instance=ExtResource("24_lmoi6")]
+
+[node name="CoinBook" parent="." unique_id=609132033 instance=ExtResource("25_lmoi6")]
+
 [node name="HealthBar" parent="." unique_id=2026910741 instance=ExtResource("8_v158k")]
 
 [node name="CoinsUi" parent="." unique_id=1413829077 instance=ExtResource("19_tgy6u")]
@@ -1314,10 +1351,10 @@ visible = false
 
 [node name="LevelName" parent="." unique_id=1124000545 instance=ExtResource("9_h4fw4")]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1673819732]
+[node name="Background" type="CanvasLayer" parent="." unique_id=1673819732]
 layer = -1
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1045978535]
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1045978535]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1325,7 +1362,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_mg4q0")
 
-[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=696836688]
+[node name="TextureRect2" type="TextureRect" parent="Background" unique_id=696836688]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1333,7 +1370,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("18_mg4q0")
 
-[node name="TextureRect3" type="TextureRect" parent="CanvasLayer" unique_id=1025394609]
+[node name="TextureRect3" type="TextureRect" parent="Background" unique_id=1025394609]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -1342,7 +1379,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("19_22asu")
 
-[node name="TextureRect4" type="TextureRect" parent="CanvasLayer" unique_id=1142133367]
+[node name="TextureRect4" type="TextureRect" parent="Background" unique_id=1142133367]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -1351,7 +1388,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("20_fkdbe")
 
-[node name="TextureRect5" type="TextureRect" parent="CanvasLayer" unique_id=1923049486]
+[node name="TextureRect5" type="TextureRect" parent="Background" unique_id=1923049486]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -1360,7 +1397,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("21_81klo")
 
-[node name="TextureRect6" type="TextureRect" parent="CanvasLayer" unique_id=1357795597]
+[node name="TextureRect6" type="TextureRect" parent="Background" unique_id=1357795597]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0

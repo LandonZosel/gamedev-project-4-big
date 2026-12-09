@@ -9,6 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://rk71tx85y4tl" path="res://Sprites/Clouds 3/level_3-7_button.png" id="7_hanoc"]
 [ext_resource type="Texture2D" uid="uid://bkkme7q2k28q8" path="res://Sprites/Clouds 3/level_F-1_button.png" id="8_kxh81"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_vs0ra"]
+font_size = 68
+font_color = Color(0.078431375, 0.09411765, 0.18039216, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_my6iw"]
 texture = ExtResource("3_23me3")
 
@@ -120,6 +124,12 @@ grow_vertical = 2
 theme_override_constants/separation = 20
 alignment = 1
 
+[node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=809609218]
+layout_mode = 2
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_vs0ra")
+horizontal_alignment = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/VBoxContainer" unique_id=291812300]
 custom_minimum_size = Vector2(213, 192)
 layout_mode = 2
@@ -145,7 +155,6 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_rmfd2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_l0wpn")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1440717683]
-visible = false
 layout_mode = 2
 theme_override_constants/separation = 48
 alignment = 1

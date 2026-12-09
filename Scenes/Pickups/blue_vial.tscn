@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://7pvy7s6vdvr3"]
+
+[ext_resource type="Script" uid="uid://dtline8x0jijs" path="res://Scripts/orange_vial.gd" id="1_ekcb8"]
+[ext_resource type="Texture2D" uid="uid://chuel5eq5xwaa" path="res://Sprites/Custom/blue_vial.png" id="2_ekcb8"]
+[ext_resource type="AudioStream" uid="uid://dcbm1qyv3mi7l" path="res://Sounds/item_woosh.mp3" id="3_66ap4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vs0ra"]
+radius = 3.0
+height = 12.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wofiu"]
+radius = 3.0
+height = 12.0
+
+[node name="BlueVial" type="CharacterBody2D" unique_id=460105641]
+z_index = -1
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_ekcb8")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=191586816]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ekcb8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775031968]
+shape = SubResource("CapsuleShape2D_vs0ra")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1494231032 groups=["BlueVial"]]
+position = Vector2(14, 0)
+
+[node name="Hitbox" type="CollisionShape2D" parent="DetectionArea" unique_id=1206743722]
+position = Vector2(-14, 0)
+shape = SubResource("CapsuleShape2D_wofiu")
+
+[node name="ItemWooshSound" type="AudioStreamPlayer" parent="." unique_id=25276213]
+stream = ExtResource("3_66ap4")
+volume_db = 20.0

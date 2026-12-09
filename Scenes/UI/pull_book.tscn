@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://dicgy1pgsq7xw"]
+
+[ext_resource type="Script" uid="uid://bthuib1cc0fsw" path="res://Scripts/pull_book.gd" id="1_jlyw4"]
+[ext_resource type="Texture2D" uid="uid://cq84drocop0bi" path="res://Sprites/Custom/book_cover.png" id="2_qc3ma"]
+[ext_resource type="Texture2D" uid="uid://ce2ydchmlsuwn" path="res://Sprites/Custom/book_page_left.png" id="3_7onlf"]
+[ext_resource type="Texture2D" uid="uid://sj6bjcvjos7c" path="res://Sprites/Custom/book_page_right.png" id="4_e3v08"]
+[ext_resource type="Texture2D" uid="uid://chuel5eq5xwaa" path="res://Sprites/Custom/blue_vial.png" id="5_e3v08"]
+[ext_resource type="PackedScene" uid="uid://dol42q1nh51n8" path="res://Scenes/UI/pull_tutorial.tscn" id="6_0tuoe"]
+[ext_resource type="Texture2D" uid="uid://dyd04fwx7yv00" path="res://Sprites/Clouds 3/exit_button.png" id="7_omis3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vs0ra"]
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pimxd"]
+font_size = 28
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vs0ra"]
+texture = ExtResource("7_omis3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pimxd"]
+texture = ExtResource("7_omis3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bca7a"]
+texture = ExtResource("7_omis3")
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[node name="PullBook" type="CanvasLayer" unique_id=480429673]
+script = ExtResource("1_jlyw4")
+
+[node name="Cover" type="TextureRect" parent="." unique_id=1721760235]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = 56.0
+offset_right = -56.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qc3ma")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Cover" unique_id=1654143184]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -244.0
+offset_bottom = 244.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Cover/HBoxContainer" unique_id=1671207387]
+layout_mode = 2
+theme_override_constants/margin_right = 64
+
+[node name="Left" type="TextureRect" parent="Cover/HBoxContainer" unique_id=1770822890]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_7onlf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Cover/HBoxContainer/Left" unique_id=1075994270]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -202.5
+offset_top = 4.0
+offset_right = 209.5
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="ItemText" type="Label" parent="Cover/HBoxContainer/Left/VBoxContainer" unique_id=1776180249]
+custom_maximum_size = Vector2(404, -1)
+layout_mode = 2
+text = "Gained Pull!"
+label_settings = SubResource("LabelSettings_vs0ra")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DescriptionText" type="Label" parent="Cover/HBoxContainer/Left/VBoxContainer" unique_id=785175263]
+custom_maximum_size = Vector2(404, -1)
+layout_mode = 2
+text = "Select an object with the Mouse. Use LMB to pull objects towards you. If an object is against a wall or is immovable, it will pull you towards it instead."
+label_settings = SubResource("LabelSettings_pimxd")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Right" type="TextureRect" parent="Cover/HBoxContainer" unique_id=1767476804]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("4_e3v08")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Cover/HBoxContainer/Right" unique_id=576663122]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = 4.0
+offset_right = 256.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="MarginContainer" type="MarginContainer" parent="Cover/HBoxContainer/Right/VBoxContainer" unique_id=189687659]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Cover/HBoxContainer/Right/VBoxContainer" unique_id=2030582017]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("5_e3v08")
+expand_mode = 5
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Cover/HBoxContainer/Right/VBoxContainer" unique_id=833020381]
+custom_minimum_size = Vector2(416, 224)
+custom_maximum_size = Vector2(416, 224)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Cover/HBoxContainer/Right/VBoxContainer/SubViewportContainer" unique_id=1637985642]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(416, 224)
+render_target_update_mode = 4
+
+[node name="PullTutorial" parent="Cover/HBoxContainer/Right/VBoxContainer/SubViewportContainer/SubViewport" unique_id=1287192540 instance=ExtResource("6_0tuoe")]
+
+[node name="Button" type="Button" parent="Cover/HBoxContainer/Right/VBoxContainer" unique_id=1579077549]
+custom_minimum_size = Vector2(106.5, 48)
+custom_maximum_size = Vector2(106.5, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_vs0ra")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pimxd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bca7a")
+
+[node name="MarginContainer3" type="MarginContainer" parent="Cover/HBoxContainer/Right/VBoxContainer" unique_id=1984048029]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Cover/HBoxContainer" unique_id=1037640442]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+
+[connection signal="pressed" from="Cover/HBoxContainer/Right/VBoxContainer/Button" to="." method="_on_button_pressed"]

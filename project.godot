@@ -20,6 +20,7 @@ config/icon="uid://mcmgb8jutr35"
 
 window/size/mode=2
 window/stretch/mode="viewport"
+mouse_cursor/custom_image="uid://c3uk3saq5vlr7"
 
 [global_group]
 
@@ -39,6 +40,8 @@ Coin=""
 Sword=""
 BagOCoins=""
 PlayerWall=""
+EndZone=""
+BlueVial=""
 
 [input]
 
@@ -103,4 +106,3 @@ Escape={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
-environment/defaults/default_clear_color=Color(0, 0, 0, 1)
