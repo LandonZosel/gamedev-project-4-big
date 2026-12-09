@@ -27,6 +27,9 @@ extends CharacterBody2D
 @onready var push_book : CanvasLayer = $"../PushBook"
 @onready var coin_book : CanvasLayer = $"../CoinBook"
 
+@onready var deaths_label : Label = $"../F-1/DeathCount"
+@onready var time_label : Label = $"../F-1/Time"
+
 @export var move_speed : float = 160
 @export var air_move_speed : float = 20
 @export var acceleration : float = 50
@@ -63,6 +66,9 @@ var max_health : int = 3
 var current_health : int = 3
 var _time := 0.0
 var cant_move : bool = false
+var death_count : int = 0
+var finished : bool = false
+var elapsed_time: float = 0.0
 
 @export var unlocked_pull : bool = false
 @export var unlocked_push : bool = false
@@ -74,7 +80,9 @@ func _ready() -> void:
 	line_drawer.draw.connect(_draw_lines)
 	immunity_timer.timeout.connect(_on_immunity_ends)
 
-func _process(_delta):
+func _process(delta):
+	if !finished:
+		elapsed_time += delta
 	# flip sprite to face movement direction
 	if velocity.x != 0:
 		body_sprite.flip_h = velocity.x < 0
@@ -99,7 +107,7 @@ func _process(_delta):
 		if velocity.y < 0:
 			fall_started = false
 	
-	_time += _delta * 4
+	_time += delta * 4
 	line_drawer.queue_redraw()
 	_manage_animation()
 	_handle_sound()
@@ -446,6 +454,7 @@ func start_kill_player():
 	dying = true
 	holding_coin = false
 	death_sound.play()
+	death_count += 1
 	if current_target && current_target is CharacterBody2D:
 		if current_target.current_alignment == Alignment.Player:
 			current_target.hitbox.set_deferred("disabled", false)
@@ -494,8 +503,19 @@ func end_kill_player():
 func allow_move():
 	cant_move = false
 
+func format_time(total_seconds: float) -> String:
+	@warning_ignore("integer_division")
+	var minutes: int = int(total_seconds) / 60
+	var seconds: int = int(total_seconds) % 60
+	var milliseconds: int = int((total_seconds - int(total_seconds)) * 1000)
+	return "%02d:%02d.%03d" % [minutes, seconds, milliseconds]
+
 func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Level"):
+		if area.name == "Fin" && !finished:
+			finished = true
+			deaths_label.text = "Deaths: " + str(death_count)
+			time_label.text = "Time: " + format_time(elapsed_time)
 		if current_level != area:
 			clear_coins()
 			current_health = max_health

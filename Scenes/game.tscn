@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://cjg21qepv5rqu" path="res://Sprites/Clouds 3/2.png" id="18_mg4q0"]
 [ext_resource type="Texture2D" uid="uid://ccr1s3pnxdxcg" path="res://Sprites/Clouds 8/3.png" id="19_22asu"]
 [ext_resource type="PackedScene" uid="uid://cmfgfix8f0s3a" path="res://Scenes/UI/coins_ui.tscn" id="19_tgy6u"]
+[ext_resource type="Texture2D" uid="uid://d0u6i8i3oxywl" path="res://Sprites/Clouds 3/pause_menu.png" id="20_6uxt2"]
 [ext_resource type="Texture2D" uid="uid://b4qn2ve8ad4q6" path="res://Sprites/Clouds 8/4.png" id="20_fkdbe"]
 [ext_resource type="PackedScene" uid="uid://i4113sb02ugu" path="res://Scenes/UI/pause_menu.tscn" id="20_oeip8"]
 [ext_resource type="Texture2D" uid="uid://cm2bi8no4nqc6" path="res://Sprites/Clouds 8/5.png" id="21_81klo"]
@@ -76,6 +77,19 @@ size = Vector2(1520, 1232)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ese38"]
 size = Vector2(1520, 368)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vs0ra"]
+font_size = 36
+font_color = Color(0.078431375, 0.09411765, 0.18039216, 1)
+outline_color = Color(0.6627451, 0.47058824, 0.90588236, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lmoi6"]
+load_path = "res://.godot/imported/title (4).png-1727219f5752dba3bb14e4cf7d714c01.ctex"
+
+[sub_resource type="LabelSettings" id="LabelSettings_6uxt2"]
+font_size = 24
+font_color = Color(0.078431375, 0.09411765, 0.18039216, 1)
+outline_color = Color(0.6627451, 0.47058824, 0.90588236, 1)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fkdbe"]
 particle_flag_disable_z = true
@@ -1307,12 +1321,12 @@ position = Vector2(704, 576)
 [node name="F-1" type="Node2D" parent="." unique_id=1340871511]
 position = Vector2(3360, -6824)
 
-[node name="LevelArea" type="Area2D" parent="F-1" unique_id=9828415 groups=["Level"]]
+[node name="Fin" type="Area2D" parent="F-1" unique_id=9828415 groups=["Level"]]
 script = ExtResource("2_1l0tm")
 respawn_facing_left = true
-level_name = "F-1: TODO (this is the end of v0.4)"
+level_name = "Roof"
 
-[node name="AreaShape" type="CollisionShape2D" parent="F-1/LevelArea" unique_id=1902886]
+[node name="AreaShape" type="CollisionShape2D" parent="F-1/Fin" unique_id=1902886]
 shape = SubResource("RectangleShape2D_ese38")
 
 [node name="Metal" type="Node2D" parent="F-1" unique_id=1466759718]
@@ -1325,6 +1339,45 @@ position = Vector2(1, 167.00488)
 [node name="Enemies" type="Node2D" parent="F-1" unique_id=1412662559]
 
 [node name="Borders" type="Node2D" parent="F-1" unique_id=181077800]
+
+[node name="PauseMenu2" type="Sprite2D" parent="F-1" unique_id=1539592493]
+position = Vector2(0.99999976, 1.999999)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("20_6uxt2")
+
+[node name="Label" type="Label" parent="F-1" unique_id=192179972]
+offset_left = -160.0
+offset_top = -190.0
+offset_right = 160.0
+offset_bottom = -58.0
+text = "Thanks for 
+Playing"
+label_settings = SubResource("LabelSettings_vs0ra")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title(4)" type="Sprite2D" parent="F-1" unique_id=1056164454]
+position = Vector2(-1, 0)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CompressedTexture2D_lmoi6")
+
+[node name="DeathCount" type="Label" parent="F-1" unique_id=1720232401]
+offset_left = -151.0
+offset_top = 18.0
+offset_right = 205.0
+offset_bottom = 150.0
+text = "Deaths: "
+label_settings = SubResource("LabelSettings_6uxt2")
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="F-1" unique_id=729451248]
+offset_left = -152.0
+offset_top = 71.0
+offset_right = 150.0
+offset_bottom = 203.0
+text = "Time:"
+label_settings = SubResource("LabelSettings_6uxt2")
+vertical_alignment = 1
 
 [node name="Player" parent="." unique_id=795748463 groups=["Block"] instance=ExtResource("7_1l0tm")]
 position = Vector2(-1055, -1083)
