@@ -60,14 +60,14 @@ func _physics_process(delta: float) -> void:
 	if attacking:
 		if target:
 			var direction = global_position.direction_to(target.global_position)
-			velocity.x = 60 * direction.x
+			velocity.x = 100 * direction.x
 	else:
 		if target:
 			if global_position.distance_to(target.global_position) < 20:
 				attacking = true
 			else:
 				var direction = global_position.direction_to(target.global_position)
-				velocity.x = 60 * direction.x
+				velocity.x = 100 * direction.x
 		else:
 			velocity.x = 0
 	

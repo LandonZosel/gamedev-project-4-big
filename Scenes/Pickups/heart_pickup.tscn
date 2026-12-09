@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b2n5lwosdabl0"]
+
+[ext_resource type="Texture2D" uid="uid://o0qorjnuujlw" path="res://Sprites/Custom/heart/heart_full.png" id="1_su60w"]
+[ext_resource type="Script" uid="uid://by4n07la1ctp4" path="res://Scripts/pickup.gd" id="1_yxm20"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vs0ra"]
+radius = 7.0
+
+[node name="HeartPickup" type="Area2D" unique_id=1573621258 groups=["HeartPickup"]]
+script = ExtResource("1_yxm20")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1623588365]
+shape = SubResource("CircleShape2D_vs0ra")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=334071105]
+texture = ExtResource("1_su60w")

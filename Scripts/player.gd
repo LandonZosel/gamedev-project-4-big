@@ -43,6 +43,8 @@ const Action = Enums.Action
 const State = Enums.State
 const Alignment = Enums.Alignment
 const coin_scene = preload("res://Scenes/Metal/coin.tscn")
+const full_heart_scene = preload("res://Scenes/UI/heart.tscn")
+const empty_heart_scene = preload("res://Scenes/UI/empty_heart.tscn")
 
 var move_input : float
 var targets : Array[TargetData] = []
@@ -579,6 +581,15 @@ func _on_detection_hitbox_area_entered(area: Area2D) -> void:
 		await coin_book.open_tutorial()
 		var parent = area.get_parent()
 		parent.queue_free()
+	elif area.is_in_group("HeartPickup"):
+		max_health += 1
+		current_health += 1
+		gain_item_sound.play()
+		var full_heart = full_heart_scene.instantiate()
+		var empty_heart = empty_heart_scene.instantiate()
+		empty_hearts.add_child(empty_heart)
+		full_hearts.add_child(full_heart)
+		area.queue_free()
 
 func _on_detection_hitbox_area_exited(area: Area2D) -> void:
 	if area.is_in_group("Level"):

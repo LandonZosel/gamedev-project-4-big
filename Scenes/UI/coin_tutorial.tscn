@@ -70,4 +70,5 @@ coin_tutorial = true
 [node name="LevelName" parent="." unique_id=1124000545 instance=ExtResource("6_wmovf")]
 
 [node name="Mouse" parent="." unique_id=1191250616 instance=ExtResource("7_1degu")]
-label_text = "Hold LMB to Pull"
+visible = false
+label_text = ""
