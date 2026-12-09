@@ -155,6 +155,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_rmfd2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_l0wpn")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1440717683]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 48
 alignment = 1
